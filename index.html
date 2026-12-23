@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中風步態評估與實作指南｜吱吱復健</title>
+<style>
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-warm: #F3EFE7;
+  --border: #E5DDD0;
+  --ink: #1F2825;
+  --ink-muted: #55615C;
+  --teal: #2B5D5A;
+  --teal-dark: #1E4441;
+  --teal-soft: #EBF3F2;
+  --terra: #A85B32;
+  --terra-dark: #854321;
+  --terra-soft: #FBF3EA;
+  --alert: #9B2C2C;
+  --alert-soft: #FDF2F2;
+  --ok: #276749;
+  --ok-soft: #F0FFF4;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 10px rgba(31, 40, 37, 0.05);
+  --shadow-lg: 0 12px 32px rgba(31, 40, 37, 0.12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.72;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+body.mode-family {
+  --accent: var(--terra);
+  --accent-dark: var(--terra-dark);
+  --accent-soft: var(--terra-soft);
+}
+body.mode-therapist {
+  --accent: var(--teal);
+  --accent-dark: var(--teal-dark);
+  --accent-soft: var(--teal-soft);
+}
+
+a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--terra); }
+button { font-family: inherit; cursor: pointer; }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 248, 244, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+  cursor: pointer;
+}
+.brand-title { font-size: 16.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11.5px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.main-nav { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.nav-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.nav-btn:hover { color: var(--accent); background: var(--accent-soft); }
+.nav-btn.active { background: var(--accent); color: #FFFFFF; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* Dual Mode Switch */
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.mode-btn.active-th { background: var(--teal); color: #fff; }
+.mode-btn.active-fm { background: var(--terra); color: #fff; }
+
+.drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+.drawer-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.mobile-menu-btn {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+.mobile-nav-panel {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 12px 20px 16px;
+}
+.mobile-nav-panel.open { display: flex; flex-direction: column; gap: 8px; }
+.mobile-nav-panel .nav-btn { text-align: left; border-radius: var(--radius-sm); }
+
+/* Mode Banner */
+.mode-banner {
+  border-bottom: 1px solid var(--border);
+  padding: 7px 20px;
+  font-size: 13px;
+}
+body.mode-therapist .mode-banner { background: var(--teal-soft); color: var(--teal-dark); }
+body.mode-family .mode-banner { background: var(--terra-soft); color: var(--terra-dark); }
+.mode-banner-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mode-banner-switch {
+  border: 1px solid currentColor;
+  background: rgba(255,255,255,0.75);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.mode-banner-switch:hover { background: #fff; }
+
+/* Return bar */
+.return-bar {
+  display: none;
+  background: #FFF6E5;
+  border-bottom: 1px solid #E8D0A7;
+  padding: 8px 20px;
+  font-size: 13.5px;
+}
+.return-bar.visible { display: block; }
+.return-bar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.return-btn {
+  border: 1px solid var(--terra);
+  background: var(--surface);
+  color: var(--terra);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.return-btn:hover { background: var(--terra); color: #fff; }
+
+/* Main container */
+.main-wrap { max-width: 1140px; margin: 0 auto; padding: 26px 20px 56px; }
+
+/* Hero */
+.hero-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.hero-box h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.3; color: var(--ink); }
+.hero-lead { margin: 0; color: var(--ink-muted); font-size: 15.5px; max-width: 840px; }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+.entry-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.entry-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.entry-num { font-size: 12px; font-weight: 700; color: var(--terra); letter-spacing: 0.04em; }
+.entry-title { font-size: 18px; font-weight: 700; color: var(--ink); margin: 0; }
+.entry-q { font-size: 13.5px; font-weight: 600; color: var(--accent); margin: 0; }
+.entry-desc { font-size: 13.5px; color: var(--ink-muted); margin: 0; }
+
+/* Section Header & Subtabs */
+.page-head { margin-bottom: 18px; }
+.page-head h2 { margin: 0 0 6px; font-size: 23px; color: var(--ink); }
+.page-head p { margin: 0; color: var(--ink-muted); font-size: 14.5px; }
+
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--surface-warm);
+  padding: 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+.subtab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+}
+.subtab-btn:hover { background: var(--surface); color: var(--accent); }
+.subtab-btn.active { background: var(--accent); color: #FFFFFF; }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 110px;
+}
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.card h3 { margin: 0; font-size: 18px; color: var(--ink); line-height: 1.4; }
+.card h4 { margin: 16px 0 8px; font-size: 15.5px; color: var(--accent-dark); }
+.card p { margin: 0 0 10px; }
+.card ul, .card ol { margin: 6px 0 12px; padding-left: 20px; }
+.card li { margin-bottom: 6px; }
+
+/* Tier badges */
+.tier-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tier { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.tier-mech { background: #EBF3F2; color: #1E4441; }
+.tier-evid { background: #E8F1FA; color: #1E4D7B; }
+.tier-hand { background: #F1ECF8; color: #543782; }
+.tier-fam  { background: #FBF3EA; color: #8A4620; }
+.tier-safe { background: #FDF2F2; color: #9B2C2C; }
+
+.save-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.save-btn:hover { border-color: var(--accent); color: var(--accent); }
+.save-btn.saved { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* Callouts */
+.callout {
+  border-left: 4px solid var(--teal);
+  background: var(--teal-soft);
+  padding: 13px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 12px 0;
+  font-size: 14.5px;
+}
+.callout-warn { border-left-color: var(--terra); background: var(--terra-soft); }
+.callout-alert { border-left-color: var(--alert); background: var(--alert-soft); color: #5C1A1A; }
+.callout-ok { border-left-color: var(--ok); background: var(--ok-soft); color: #1E4620; }
+
+/* Video Card */
+.video-box {
+  background: #FCFBF8;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--terra);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+.video-box.cert { border-left-color: var(--teal); }
+.video-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.video-title { font-weight: 700; font-size: 15px; color: var(--ink); }
+.video-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--terra);
+  color: #fff !important;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.video-link.teal { background: var(--teal); }
+.video-link:hover { opacity: 0.9; }
+
+/* Tables */
+.table-wrap { width: 100%; overflow-x: auto; margin: 12px 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-warm); font-weight: 700; color: var(--ink); }
+tr:last-child td { border-bottom: none; }
+
+/* Cross-links */
+.xlink-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+.xlink-label { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+.xlink-btn {
+  border: 1px solid #C6D8D6;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.xlink-btn:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+/* Widgets */
+.widget-box {
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 14px 0;
+}
+.chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.choice-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+}
+.choice-chip:hover { border-color: var(--accent); color: var(--accent); }
+.choice-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.widget-result {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 15px 18px;
+}
+
+/* SVG Figures */
+.svg-figure {
+  background: #FCFBF8;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin: 14px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+.svg-caption { font-size: 12.5px; color: var(--ink-muted); margin-top: 8px; line-height: 1.5; }
+
+/* Cue Compare Cards */
+.cue-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 10px 0; }
+.cue-ng { background: var(--alert-soft); border: 1px solid #E5B8B8; border-radius: var(--radius-sm); padding: 12px 14px; }
+.cue-ok { background: var(--ok-soft); border: 1px solid #B7DEC5; border-radius: var(--radius-sm); padding: 12px 14px; }
+
+/* Drawer */
+.drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(31, 40, 37, 0.35); z-index: 200; }
+.drawer-backdrop.open { display: block; }
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 92vw);
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  z-index: 210;
+  transform: translateX(100%);
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+.drawer-panel.open { transform: translateX(0); }
+.drawer-head {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drawer-head h3 { margin: 0; font-size: 16.5px; }
+.drawer-close { border: 1px solid var(--border); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 4px 11px; font-size: 13px; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 14px 18px; }
+.privacy-note { font-size: 12px; color: var(--ink-muted); background: var(--surface-warm); padding: 8px 10px; border-radius: var(--radius-sm); margin-bottom: 12px; }
+.saved-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.saved-item-link { border: none; background: none; padding: 0; text-align: left; color: var(--teal-dark); font-weight: 600; font-size: 13.5px; }
+.saved-item-link:hover { text-decoration: underline; }
+.saved-item-meta { font-size: 11.5px; color: var(--ink-muted); display: block; margin-top: 2px; }
+.remove-item-btn { border: none; background: none; color: var(--ink-muted); font-size: 12px; padding: 2px 6px; }
+.remove-item-btn:hover { color: var(--alert); }
+.notes-area {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13.5px;
+  resize: vertical;
+  background: var(--surface);
+  color: var(--ink);
+}
+.drawer-foot { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface); display: flex; gap: 8px; }
+.btn-primary { flex: 1; border: none; background: var(--teal); color: #fff; font-size: 13.5px; font-weight: 600; padding: 9px 12px; border-radius: var(--radius-sm); }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-size: 13px; font-weight: 600; padding: 9px 12px; border-radius: var(--radius-sm); }
+.btn-ghost.confirming { border-color: var(--alert); color: var(--alert); background: var(--alert-soft); }
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 300;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Footer */
+.site-footer { margin-top: 40px; border-top: 1px solid var(--border); background: var(--surface-warm); padding: 28px 20px 24px; }
+.footer-inner { max-width: 1140px; margin: 0 auto; }
+.footer-brand { margin-bottom: 14px; }
+.footer-brand strong { font-size: 15px; color: var(--ink); display: block; }
+.footer-brand span { font-size: 13px; color: var(--ink-muted); }
+.footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.footer-card { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+.footer-card h4 { margin: 0 0 8px; font-size: 13px; color: var(--ink); }
+.footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.footer-links a { font-size: 13px; color: var(--ink-muted); text-decoration: none; }
+.footer-links a:hover { color: var(--teal); text-decoration: underline; }
+.footer-disclaimer { border-top: 1px solid var(--border); padding-top: 14px; font-size: 12px; color: var(--ink-muted); line-height: 1.65; }
+
+@media (max-width: 960px) {
+  .main-nav { display: none; }
+  .mobile-menu-btn { display: inline-flex; }
+  .grid-2, .grid-3, .footer-grid, .cue-grid { grid-template-columns: 1fr; }
+  .hero-box { padding: 22px 18px; }
+  .hero-box h1 { font-size: 22px; }
+  .brand-sub { display: none; }
+  .drawer-toggle span.dt-label { display: none; }
+}
+</style>
+</head>
+<body class="mode-therapist">
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-block" id="brandHome" role="button" tabindex="0">
+      <span class="brand-title">中風步態評估與實作指南</span>
+      <span class="brand-sub">吱吱復健｜從八時期力學到治療室與居家實作</span>
+    </div>
+    <nav class="main-nav" aria-label="主要導覽">
+      <button class="nav-btn active" data-tab="home">首頁</button>
+      <button class="nav-btn" data-tab="m1">步態地圖</button>
+      <button class="nav-btn" data-tab="m2">八時期實戰</button>
+      <button class="nav-btn" data-tab="m3">異常步態反查</button>
+      <button class="nav-btn" data-tab="m4">實作工具箱</button>
+      <button class="nav-btn" data-tab="m5">輔具與社區步行</button>
+    </nav>
+    <div class="header-actions">
+      <div class="mode-switch" role="group" aria-label="切換閱讀版本">
+        <button class="mode-btn active-th" id="btnModeTh" type="button" data-set-mode="therapist">治療師版</button>
+        <button class="mode-btn" id="btnModeFm" type="button" data-set-mode="family">家屬版</button>
+      </div>
+      <button class="drawer-toggle" id="openDrawerBtn" type="button">
+        <span class="dt-label">重點複習</span> <span class="badge-count" id="savedCount">0</span>
+      </button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button">選單 ☰</button>
+    </div>
+  </div>
+  <div class="mobile-nav-panel" id="mobileNavPanel">
+    <button class="nav-btn active" data-tab="home">首頁｜指南總覽</button>
+    <button class="nav-btn" data-tab="m1">步態地圖｜八時期總覽與滾動原理</button>
+    <button class="nav-btn" data-tab="m2">八時期實戰｜分期評估與影片示範</button>
+    <button class="nav-btn" data-tab="m3">異常步態反查｜因果倒推速查</button>
+    <button class="nav-btn" data-tab="m4">實作工具箱｜徒手引導、口令與道具</button>
+    <button class="nav-btn" data-tab="m5">輔具與社區步行｜AFO、挑鞋與樓梯</button>
+  </div>
+</header>
+
+<div class="mode-banner" id="modeBanner">
+  <div class="mode-banner-inner">
+    <span id="modeBannerText">目前檢視：<strong>治療師專業版</strong>（含 Rancho 八時期力學、肌肉張力表、快速測試與認證講師實作影片）</span>
+    <button class="mode-banner-switch" id="quickSwitchMode" type="button">切換為家屬衛教版 ⇄</button>
+  </div>
+</div>
+
+<div class="return-bar" id="returnBar">
+  <div class="return-bar-inner">
+    <span id="returnText">目前檢視關聯時期</span>
+    <button class="return-btn" id="returnBtn" type="button">← 返回上一閱讀位置</button>
+  </div>
+</div>
+
+<main class="main-wrap" id="appRoot"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>吱吱復健｜楊昀霖 職能治療師</strong>
+      <span>把神經復健的步態科學與實作手感，轉成治療師與家庭都用得上的臨床參考。</span>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-card">
+        <h4>復健指南與線上課程</h4>
+        <ul class="footer-links">
+          <li><a href="https://reliveot.github.io/stroke-rehab-guide/" target="_blank" rel="noopener">中風復健全指南</a></li>
+          <li><a href="https://reliveot.github.io/parkinsons-rehab-guide/" target="_blank" rel="noopener">巴金森氏症復健指南</a></li>
+          <li><a href="https://reliveot.github.io/stroke-hand-course/" target="_blank" rel="noopener">中風上肢復健線上課程</a></li>
+        </ul>
+      </div>
+      <div class="footer-card">
+        <h4>出版書籍、輔具與影音</h4>
+        <ul class="footer-links">
+          <li><a href="https://reurl.cc/a5vNvY" target="_blank" rel="noopener">出版書籍《中風復健這樣做》</a></li>
+          <li><a href="https://shopee.tw/peter72401" target="_blank" rel="noopener">吱吱復健蝦皮賣場</a></li>
+          <li><a href="https://www.youtube.com/playlist?list=PLYhYZRJq80tqVBohsxQh9XkC1cUZw-QXT" target="_blank" rel="noopener">YouTube 復健教學播放清單</a></li>
+        </ul>
+      </div>
+      <div class="footer-card">
+        <h4>聯絡與官方資源</h4>
+        <ul class="footer-links">
+          <li><a href="https://lin.ee/4HnOdD4" target="_blank" rel="noopener">吱吱復健官方 LINE</a></li>
+          <li><a href="https://reliveot.github.io/card/" target="_blank" rel="noopener">治療師名片與全部連結</a></li>
+          <li><a href="https://relive.tw/" target="_blank" rel="noopener">吱吱復健官方網站</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      臨床免責聲明：本網站為職能治療與復健專業人員之臨床參考與衛教溝通工具。實際評估、診斷、矯具（AFO）調校與步行訓練處方仍須由合格醫療專業人員依個案病史、張力狀態與防跌安全條件個別化決定；居家練習務必優先確保環境防滑、穩固扶手與安全保護。
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer-panel" id="drawerPanel" aria-label="重點複習筆記區">
+  <div class="drawer-head">
+    <h3>重點複習筆記區</h3>
+    <button class="drawer-close" id="closeDrawerBtn" type="button">關閉</button>
+  </div>
+  <div class="drawer-body">
+    <div class="privacy-note">
+      筆記僅儲存於本機瀏覽器（localStorage），不會上傳外部伺服器；請勿輸入任何個案姓名、病歷號等個人識別資訊。
+    </div>
+    <div id="savedList"></div>
+    <label for="freeNotes" style="display:block;font-size:13px;font-weight:700;margin:14px 0 6px;">隨手補充（步態觀察／治療備忘）</label>
+    <textarea id="freeNotes" class="notes-area" placeholder="記錄步態觀察卡點、想測試的道具（毛巾／低踏板）或想與家屬說明的重點..."></textarea>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn-primary" id="copyNotesBtn" type="button">複製重點文字</button>
+    <button class="btn-ghost" id="clearNotesBtn" type="button">清空全部</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "stroke_gait_guide_v2_review";
+  const TAB_LABELS = {
+    home: "首頁",
+    m1: "步態地圖",
+    m2: "八時期實戰",
+    m3: "異常步態反查",
+    m4: "實作工具箱",
+    m5: "輔具與社區步行"
+  };
+
+  const state = {
+    mode: "therapist",
+    tab: "home",
+    m2Sub: "p21",
+    m3Diag: "circ",
+    m4Filter: "all",
+    historyStack: [],
+    saved: [],
+    notes: "",
+    confirmClear: false
+  };
+
+  function loadStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (Array.isArray(p.saved)) state.saved = p.saved;
+        if (typeof p.notes === "string") state.notes = p.notes;
+      }
+    } catch (e) {}
+  }
+
+  function saveStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ saved: state.saved, notes: state.notes }));
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  function badge(type, label) {
+    const map = { mech: "tier-mech", evid: "tier-evid", hand: "tier-hand", fam: "tier-fam", safe: "tier-safe" };
+    return `<span class="tier ${map[type] || "tier-mech"}">${label}</span>`;
+  }
+
+  function saveBtn(id, title, tab, sub) {
+    const isSaved = state.saved.some(x => x.id === id);
+    return `<button class="save-btn ${isSaved ? "saved" : ""}" type="button" data-save-id="${id}" data-save-title="${title}" data-save-tab="${tab}" data-save-sub="${sub || ""}">${isSaved ? "★ 已收藏" : "☆ 加入複習"}</button>`;
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    document.body.classList.toggle("mode-therapist", m === "therapist");
+    document.body.classList.toggle("mode-family", m === "family");
+    document.getElementById("btnModeTh").className = "mode-btn" + (m === "therapist" ? " active-th" : "");
+    document.getElementById("btnModeFm").className = "mode-btn" + (m === "family" ? " active-fm" : "");
+
+    const bannerText = document.getElementById("modeBannerText");
+    const quickBtn = document.getElementById("quickSwitchMode");
+    if (m === "therapist") {
+      bannerText.innerHTML = `目前檢視：<strong>治療師專業版</strong>（含 Rancho 八時期力學、肌肉張力表、快速測試與認證講師實作影片）`;
+      quickBtn.textContent = "切換為家屬衛教版 ⇄";
+    } else {
+      bannerText.innerHTML = `目前檢視：<strong>家屬與個案衛教版</strong>（白話解析、在家陪走安全練習、影片示範與正確口令）`;
+      quickBtn.textContent = "切回治療師專業版 ⇄";
+    }
+    render();
+    showToast(m === "therapist" ? "已切換為：治療師專業版" : "已切換為：家屬衛教版");
+  }
+
+  function navigate(tab, sub, opts) {
+    const o = opts || {};
+    if (o.pushReturn) {
+      state.historyStack.push({ tab: state.tab, m2Sub: state.m2Sub, m3Diag: state.m3Diag, scrollY: window.scrollY });
+      document.getElementById("returnText").textContent = `目前檢視：${o.label || TAB_LABELS[tab] || ""}`;
+      document.getElementById("returnBar").classList.add("visible");
+    } else if (tab === "home") {
+      state.historyStack = [];
+      document.getElementById("returnBar").classList.remove("visible");
+    }
+    state.tab = tab;
+    if (tab === "m2" && sub) state.m2Sub = sub;
+    document.getElementById("mobileNavPanel").classList.remove("open");
+    render();
+    if (o.anchor) {
+      const el = document.getElementById(o.anchor);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ================= SVG DIAGRAMS ================= */
+  function svgGaitOverview() {
+    return `
+    <div class="svg-figure">
+      <svg viewBox="0 0 820 230" width="100%" style="max-width:800px;height:auto;" aria-label="步態四大階段與八時期全景圖">
+        <rect x="10" y="12" width="145" height="34" rx="8" fill="#2B5D5A"/>
+        <text x="82" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">著地吸震期</text>
+
+        <rect x="163" y="12" width="295" height="34" rx="8" fill="#3B7A75"/>
+        <text x="310" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">單腳支撐期（重心往前過）</text>
+
+        <rect x="466" y="12" width="110" height="34" rx="8" fill="#A85B32"/>
+        <text x="521" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">推蹬準備期</text>
+
+        <rect x="584" y="12" width="226" height="34" rx="8" fill="#C47B4E"/>
+        <text x="697" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">擺盪跨步期（淨空不絆倒）</text>
+
+        <g font-size="11.5" text-anchor="middle">
+          <rect x="10" y="58" width="68" height="84" rx="8" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
+          <text x="44" y="79" font-weight="800" fill="#1E4441">① IC</text>
+          <text x="44" y="97" fill="#1F2825">初期著地</text>
+          <text x="44" y="114" font-size="10.5" fill="#55615C">腳跟碰地</text>
+          <text x="44" y="131" font-size="10" fill="#2B5D5A">0–2%</text>
+
+          <rect x="85" y="58" width="70" height="84" rx="8" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
+          <text x="120" y="79" font-weight="800" fill="#1E4441">② LR</text>
+          <text x="120" y="97" fill="#1F2825">承重反應</text>
+          <text x="120" y="114" font-size="10.5" fill="#55615C">膝微彎吸震</text>
+          <text x="120" y="131" font-size="10" fill="#2B5D5A">0–12%</text>
+
+          <rect x="163" y="58" width="142" height="84" rx="8" fill="#EBF3F2" stroke="#3B7A75" stroke-width="1.5"/>
+          <text x="234" y="79" font-weight="800" fill="#1E4441">③ MSt 站立中期</text>
+          <text x="234" y="98" fill="#1F2825">單腳撐穩・小腿前傾</text>
+          <text x="234" y="115" font-size="10.5" fill="#55615C">臀中肌穩骨盆</text>
+          <text x="234" y="131" font-size="10" fill="#2B5D5A">12–31%</text>
+
+          <rect x="313" y="58" width="145" height="84" rx="8" fill="#EBF3F2" stroke="#3B7A75" stroke-width="1.5"/>
+          <text x="385" y="79" font-weight="800" fill="#1E4441">④ TSt 站立後期</text>
+          <text x="385" y="98" fill="#1F2825">腳跟離地・髖伸展</text>
+          <text x="385" y="115" font-size="10.5" fill="#55615C">拉長跟腱儲能</text>
+          <text x="385" y="131" font-size="10" fill="#2B5D5A">31–50%</text>
+
+          <rect x="466" y="58" width="110" height="84" rx="8" fill="#FBF3EA" stroke="#A85B32" stroke-width="2"/>
+          <text x="521" y="79" font-weight="800" fill="#854321">⑤ PSw</text>
+          <text x="521" y="97" fill="#1F2825">擺盪前期</text>
+          <text x="521" y="114" font-size="10.5" fill="#A85B32" font-weight="700">推蹬＋拉大腿</text>
+          <text x="521" y="131" font-size="10" fill="#A85B32">50–62%</text>
+
+          <rect x="584" y="58" width="70" height="84" rx="8" fill="#FBF3EA" stroke="#C47B4E" stroke-width="1.5"/>
+          <text x="619" y="79" font-weight="800" fill="#854321">⑥ ISw</text>
+          <text x="619" y="97" fill="#1F2825">擺盪初期</text>
+          <text x="619" y="114" font-size="10.5" fill="#55615C">膝彎約60°</text>
+          <text x="619" y="131" font-size="10" fill="#854321">62–75%</text>
+
+          <rect x="662" y="58" width="70" height="84" rx="8" fill="#FBF3EA" stroke="#C47B4E" stroke-width="1.5"/>
+          <text x="697" y="79" font-weight="800" fill="#854321">⑦ MSw</text>
+          <text x="697" y="97" fill="#1F2825">擺盪中期</text>
+          <text x="697" y="114" font-size="10.5" fill="#9B2C2C" font-weight="700">最易踢地</text>
+          <text x="697" y="131" font-size="10" fill="#854321">75–87%</text>
+
+          <rect x="740" y="58" width="70" height="84" rx="8" fill="#FBF3EA" stroke="#C47B4E" stroke-width="1.5"/>
+          <text x="775" y="79" font-weight="800" fill="#854321">⑧ TSw</text>
+          <text x="775" y="97" fill="#1F2825">擺盪後期</text>
+          <text x="775" y="114" font-size="10.5" fill="#55615C">伸膝減速</text>
+          <text x="775" y="131" font-size="10" fill="#854321">87–100%</text>
+        </g>
+
+        <rect x="10" y="158" width="566" height="28" rx="6" fill="#2B5D5A"/>
+        <text x="293" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">站立期 Stance Phase（約佔 60%）— 踩地承重・問題多半藏在這裡</text>
+        <rect x="584" y="158" width="226" height="28" rx="6" fill="#A85B32"/>
+        <text x="697" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">擺盪期 Swing（約 40%）</text>
+
+        <text x="410" y="212" text-anchor="middle" font-size="12" fill="#55615C">臨床心法：擺盪期（40%）跨不好，多半要先回頭檢查前面的站立期（60%）與 ⑤ 擺盪前期</text>
+      </svg>
+      <div class="svg-caption">步態週期四大階段 × Rancho 八時期全景時間軸（60% 站立期 vs. 40% 擺盪期）。</div>
+    </div>`;
+  }
+
+  function svgThreeRockers() {
+    return `
+    <div class="svg-figure">
+      <svg viewBox="0 0 760 185" width="100%" style="max-width:740px;height:auto;" aria-label="走路三支點滾動原理圖">
+        <rect x="10" y="12" width="225" height="160" rx="10" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.5"/>
+        <text x="122" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">① 腳跟滾動 Heel Rocker</text>
+        <line x1="35" y1="115" x2="210" y2="115" stroke="#55615C" stroke-width="2"/>
+        <line x1="95" y1="55" x2="108" y2="105" stroke="#2B5D5A" stroke-width="6" stroke-linecap="round"/>
+        <path d="M108,108 L158,92" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="108" cy="112" r="6" fill="#A85B32"/>
+        <path d="M135,76 Q155,84 156,104" fill="none" stroke="#A85B32" stroke-width="2"/>
+        <text x="122" y="138" text-anchor="middle" font-size="11.5" fill="#1F2825">著地吸震・腳掌平順放下</text>
+        <text x="122" y="156" text-anchor="middle" font-size="11" fill="#9B2C2C">最怕：小腿緊→腳尖先著地</text>
+
+        <text x="250" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#A85B32">→</text>
+
+        <rect x="267" y="12" width="225" height="160" rx="10" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.5"/>
+        <text x="379" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">② 腳踝滾動 Ankle Rocker</text>
+        <line x1="292" y1="115" x2="467" y2="115" stroke="#55615C" stroke-width="2"/>
+        <line x1="382" y1="52" x2="365" y2="106" stroke="#2B5D5A" stroke-width="6" stroke-linecap="round"/>
+        <line x1="365" y1="110" x2="420" y2="110" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="365" cy="107" r="6" fill="#A85B32"/>
+        <path d="M350,62 Q378,52 400,64" fill="none" stroke="#A85B32" stroke-width="2"/>
+        <text x="379" y="138" text-anchor="middle" font-size="11.5" fill="#1F2825">小腿前傾・身體越過腳踝</text>
+        <text x="379" y="156" text-anchor="middle" font-size="11" fill="#9B2C2C">最怕：比目魚肌緊→膝過伸</text>
+
+        <text x="507" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#A85B32">→</text>
+
+        <rect x="524" y="12" width="225" height="160" rx="10" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.5"/>
+        <text x="636" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#A85B32">③ 前足滾動 Forefoot Rocker</text>
+        <line x1="549" y1="115" x2="724" y2="115" stroke="#55615C" stroke-width="2"/>
+        <line x1="652" y1="52" x2="622" y2="96" stroke="#A85B32" stroke-width="6" stroke-linecap="round"/>
+        <path d="M622,96 L675,110" stroke="#A85B32" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="674" cy="112" r="6" fill="#2B5D5A"/>
+        <text x="636" y="138" text-anchor="middle" font-size="11.5" fill="#1F2825">腳跟離地・大拇趾推蹬出發</text>
+        <text x="636" y="156" text-anchor="middle" font-size="11" fill="#9B2C2C">最怕：脛後肌緊→足內翻蹬不動</text>
+      </svg>
+      <div class="svg-caption">走路「三支點滾動」原理（Three Rockers）：腳跟 → 腳踝 → 前足順暢滾動，任一支點卡死都會迫使上方膝蓋或骨盆代償。</div>
+    </div>`;
+  }
+
+  function svgKneeLanding() {
+    return `
+    <div class="svg-figure">
+      <svg viewBox="0 0 680 205" width="100%" style="max-width:660px;height:auto;" aria-label="著地瞬間膝控制與低踏板對照圖">
+        <rect x="10" y="10" width="315" height="185" rx="10" fill="#F6FAF9" stroke="#C6D8D6"/>
+        <text x="167" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">✓ 正常避震：重心從腳跟順移腳尖</text>
+        <line x1="40" y1="162" x2="295" y2="162" stroke="#55615C" stroke-width="2"/>
+        <line x1="150" y1="52" x2="172" y2="104" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="172" y1="104" x2="154" y2="156" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="154" y1="158" x2="208" y2="158" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="172" cy="104" r="6" fill="#FFFFFF" stroke="#2B5D5A" stroke-width="2.5"/>
+        <line x1="184" y1="158" x2="158" y2="54" stroke="#276749" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <text x="235" y="92" font-size="11.5" fill="#276749" font-weight="700">膝微彎約 15°</text>
+        <text x="235" y="109" font-size="11" fill="#55615C">股四頭肌離心吸震</text>
+        <text x="167" y="182" text-anchor="middle" font-size="11.5" fill="#2B5D5A">重心往前過 → 膝蓋自然微前移不鎖死</text>
+
+        <rect x="355" y="10" width="315" height="185" rx="10" fill="#FDF2F2" stroke="#E5B8B8"/>
+        <text x="512" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9B2C2C">✗ 膝過伸鎖死：重心死壓腳跟／小腿緊</text>
+        <line x1="385" y1="162" x2="640" y2="162" stroke="#55615C" stroke-width="2"/>
+        <line x1="510" y1="52" x2="495" y2="105" stroke="#9B2C2C" stroke-width="7" stroke-linecap="round"/>
+        <line x1="495" y1="105" x2="515" y2="156" stroke="#9B2C2C" stroke-width="7" stroke-linecap="round"/>
+        <line x1="515" y1="158" x2="568" y2="158" stroke="#9B2C2C" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="495" cy="105" r="6" fill="#FFFFFF" stroke="#9B2C2C" stroke-width="2.5"/>
+        <line x1="525" y1="158" x2="525" y2="52" stroke="#9B2C2C" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <text x="435" y="106" font-size="11.5" fill="#9B2C2C" font-weight="700">← 往後頂死</text>
+        <text x="580" y="92" font-size="11" fill="#9B2C2C">反作用力落膝前</text>
+        <text x="512" y="182" text-anchor="middle" font-size="11.5" fill="#9B2C2C">解法：放鬆比目魚肌＋低踏板重心移腳尖</text>
+      </svg>
+      <div class="svg-caption">承重反應（LR）力線對照：重心從腳跟移往腳尖時膝蓋自然微彎避震；死壓腳跟或小腿過緊會把膝蓋往後頂成膝過伸。</div>
+    </div>`;
+  }
+
+  function svgPelvisAnkle() {
+    return `
+    <div class="svg-figure">
+      <svg viewBox="0 0 680 195" width="100%" style="max-width:660px;height:auto;" aria-label="單腳支撐骨盆穩定與小腿前傾圖">
+        <rect x="10" y="10" width="315" height="175" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="167" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">③ 站立中期：臀中肌撐穩骨盆</text>
+        <line x1="55" y1="84" x2="145" y2="84" stroke="#2B5D5A" stroke-width="6" stroke-linecap="round"/>
+        <line x1="72" y1="84" x2="72" y2="152" stroke="#2B5D5A" stroke-width="6" stroke-linecap="round"/>
+        <line x1="128" y1="84" x2="128" y2="132" stroke="#99A8A3" stroke-width="5" stroke-dasharray="4 3"/>
+        <text x="100" y="68" text-anchor="middle" font-size="11.5" fill="#276749" font-weight="700">✓ 骨盆水平</text>
+        <text x="100" y="170" text-anchor="middle" font-size="11" fill="#55615C">臀中肌有力撐住</text>
+
+        <line x1="190" y1="78" x2="280" y2="104" stroke="#9B2C2C" stroke-width="6" stroke-linecap="round"/>
+        <line x1="205" y1="82" x2="205" y2="152" stroke="#9B2C2C" stroke-width="6" stroke-linecap="round"/>
+        <line x1="265" y1="100" x2="265" y2="146" stroke="#C79999" stroke-width="5" stroke-dasharray="4 3"/>
+        <text x="238" y="68" text-anchor="middle" font-size="11.5" fill="#9B2C2C" font-weight="700">✗ 骨盆下墜</text>
+        <text x="238" y="170" text-anchor="middle" font-size="11" fill="#9B2C2C">患腳撐不住→健腳跨短</text>
+
+        <rect x="355" y="10" width="315" height="175" rx="10" fill="#F6FAF9" stroke="#C6D8D6"/>
+        <text x="512" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">④ 站立後期：小腿前傾 → 帶出髖伸展</text>
+        <line x1="395" y1="152" x2="635" y2="152" stroke="#55615C" stroke-width="2"/>
+        <line x1="535" y1="50" x2="528" y2="92" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="528" y1="92" x2="482" y2="144" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="482" y1="144" x2="522" y2="150" stroke="#A85B32" stroke-width="7" stroke-linecap="round"/>
+        <text x="578" y="75" font-size="11.5" fill="#2B5D5A" font-weight="700">核心穩・不折腰</text>
+        <text x="415" y="115" font-size="11.5" fill="#A85B32" font-weight="700">髖伸展 10–20°</text>
+        <text x="512" y="172" text-anchor="middle" font-size="11.5" fill="#1E4441">腳踝背屈 10° 儲能，為下一步推蹬做準備</text>
+      </svg>
+      <div class="svg-caption">站立中期（MSt）至站立後期（TSt）兩大關鍵：正面靠臀中肌防骨盆下墜；側面靠小腿前傾順暢帶出髖伸展與跟腱儲能。</div>
+    </div>`;
+  }
+
+  function svgPushPullTowel() {
+    return `
+    <div class="svg-figure">
+      <svg viewBox="0 0 680 195" width="100%" style="max-width:660px;height:auto;" aria-label="擺盪前期推蹬拉動雙引擎與毛巾回饋圖">
+        <rect x="10" y="10" width="320" height="175" rx="10" fill="#FBF3EA" stroke="#E7CEB5"/>
+        <text x="170" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#854321">雙引擎啟動屈膝（不靠小腿硬勾）</text>
+        <line x1="35" y1="152" x2="305" y2="152" stroke="#55615C" stroke-width="2"/>
+        <line x1="155" y1="54" x2="188" y2="104" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="188" y1="104" x2="145" y2="142" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="145" y1="142" x2="188" y2="150" stroke="#A85B32" stroke-width="7" stroke-linecap="round"/>
+        <text x="240" y="80" font-size="11.5" fill="#2B5D5A" font-weight="700">② Pull-off →</text>
+        <text x="240" y="96" font-size="10.5" fill="#55615C">髂腰肌往前帶大腿</text>
+        <text x="72" y="132" font-size="11.5" fill="#A85B32" font-weight="700">① Push-off ↗</text>
+        <text x="72" y="147" font-size="10.5" fill="#55615C">大拇趾側輕蹬</text>
+        <text x="170" y="174" text-anchor="middle" font-size="11" fill="#9B2C2C">警示：股直肌太緊會把膝蓋扯直 → 被迫劃圈</text>
+
+        <rect x="350" y="10" width="320" height="175" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="510" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">超實用設定：後腳跟墊折疊毛巾</text>
+        <line x1="375" y1="150" x2="645" y2="150" stroke="#55615C" stroke-width="2"/>
+        <rect x="415" y="138" width="52" height="12" rx="4" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
+        <text x="441" y="147" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E4441">毛巾</text>
+        <line x1="455" y1="72" x2="442" y2="122" stroke="#A85B32" stroke-width="7" stroke-linecap="round"/>
+        <line x1="442" y1="122" x2="495" y2="146" stroke="#A85B32" stroke-width="7" stroke-linecap="round"/>
+        <line x1="565" y1="72" x2="565" y2="144" stroke="#7A8A85" stroke-width="6" stroke-linecap="round"/>
+        <line x1="565" y1="146" x2="610" y2="136" stroke="#7A8A85" stroke-width="6" stroke-linecap="round"/>
+        <text x="598" y="122" text-anchor="middle" font-size="10.5" fill="#55615C">前腳尖微勾</text>
+        <text x="442" y="114" text-anchor="middle" font-size="11" fill="#A85B32" font-weight="700">↓ 慢放踩毛巾</text>
+        <text x="510" y="174" text-anchor="middle" font-size="11.5" fill="#2B5D5A">解決後腳視線死角＋大拇趾側承重不內翻</text>
+      </svg>
+      <div class="svg-caption">擺盪前期（PSw）Push-off × Pull-off 雙引擎機制與後腳跟墊毛巾回饋設定。</div>
+    </div>`;
+  }
+
+  function svgSwingClearance() {
+    return `
+    <div class="svg-figure">
+      <svg viewBox="0 0 680 185" width="100%" style="max-width:660px;height:auto;" aria-label="擺盪期足尖淨空三環節圖">
+        <line x1="25" y1="145" x2="655" y2="145" stroke="#55615C" stroke-width="2"/>
+        <rect x="20" y="12" width="195" height="118" rx="10" fill="#FBF3EA" stroke="#E7CEB5"/>
+        <text x="117" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#854321">⑥ 擺盪初期 ISw</text>
+        <text x="117" y="58" text-anchor="middle" font-size="12" fill="#1F2825">膝屈曲達最高（約 60°）</text>
+        <text x="117" y="78" text-anchor="middle" font-size="11.5" fill="#55615C">縮短腿長、腳尖離地</text>
+        <text x="117" y="106" text-anchor="middle" font-size="11" fill="#9B2C2C" font-weight="700">卡點：股直肌緊→僵硬膝</text>
+
+        <text x="230" y="75" text-anchor="middle" font-size="18" font-weight="700" fill="#A85B32">→</text>
+
+        <rect x="244" y="12" width="195" height="118" rx="10" fill="#FDF2F2" stroke="#E5B8B8"/>
+        <text x="341" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#9B2C2C">⑦ 擺盪中期 MSw</text>
+        <text x="341" y="58" text-anchor="middle" font-size="12" fill="#1F2825" font-weight="700">足尖離地僅 1–2 公分！</text>
+        <text x="341" y="78" text-anchor="middle" font-size="11.5" fill="#55615C">脛前肌勾腳＋健側臀中肌撐穩</text>
+        <text x="341" y="106" text-anchor="middle" font-size="11" fill="#9B2C2C" font-weight="700">卡點：垂足拖地・健側彎腰壓拐</text>
+
+        <text x="453" y="75" text-anchor="middle" font-size="18" font-weight="700" fill="#A85B32">→</text>
+
+        <rect x="466" y="12" width="195" height="118" rx="10" fill="#EBF3F2" stroke="#C6D8D6"/>
+        <text x="563" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#2B5D5A">⑧ 擺盪後期 TSw</text>
+        <text x="563" y="58" text-anchor="middle" font-size="12" fill="#1F2825">小腿伸直・膕旁肌減速</text>
+        <text x="563" y="78" text-anchor="middle" font-size="11.5" fill="#55615C">腳跟對準地面準備再次著地</text>
+        <text x="563" y="106" text-anchor="middle" font-size="11" fill="#9B2C2C" font-weight="700">卡點：膕旁肌緊→步幅變短</text>
+
+        <text x="340" y="170" text-anchor="middle" font-size="11.5" fill="#55615C">垂足造成絆倒風險時，採「運動療法＋電刺激（FES）＋個別化護具（AFO）」三軌並進</text>
+      </svg>
+      <div class="svg-caption">擺盪期三時期（ISw → MSw → TSw）足尖淨空與落地準備關鍵環節。</div>
+    </div>`;
+  }
+
+  function svgUpstreamMap() {
+    return `
+    <div class="svg-figure">
+      <svg viewBox="0 0 720 185" width="100%" style="max-width:700px;height:auto;" aria-label="劃圈步態與膝過伸因果回溯圖">
+        <rect x="12" y="14" width="210" height="66" rx="8" fill="#FDF2F2" stroke="#9B2C2C" stroke-width="1.5"/>
+        <text x="117" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9B2C2C">看到的結果：劃圈／提髖</text>
+        <text x="117" y="63" text-anchor="middle" font-size="11.5" fill="#55615C">（出現在 ⑥–⑦ 擺盪期）</text>
+
+        <text x="255" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#A85B32">← 回溯</text>
+
+        <rect x="292" y="14" width="416" height="66" rx="8" fill="#FBF3EA" stroke="#A85B32" stroke-width="1.5"/>
+        <text x="500" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#854321">真正該先查的上游：④ 站立後期 ＋ ⑤ 擺盪前期</text>
+        <text x="500" y="61" text-anchor="middle" font-size="11.5" fill="#1F2825">鎖膝承重 → 推蹬內翻無力 → 髖伸切屈卡關（＋健側壓拐彎腰）</text>
+
+        <rect x="12" y="102" width="210" height="66" rx="8" fill="#FDF2F2" stroke="#9B2C2C" stroke-width="1.5"/>
+        <text x="117" y="130" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9B2C2C">看到的結果：膝過伸反折</text>
+        <text x="117" y="151" text-anchor="middle" font-size="11.5" fill="#55615C">（出現在 ②–③ 支撐期）</text>
+
+        <text x="255" y="141" text-anchor="middle" font-size="14" font-weight="800" fill="#2B5D5A">← 回溯</text>
+
+        <rect x="292" y="102" width="416" height="66" rx="8" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
+        <text x="500" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E4441">真正該先查的上游：① 初期著地 ＋ ② 承重反應</text>
+        <text x="500" y="149" text-anchor="middle" font-size="11.5" fill="#1F2825">比目魚肌高張力蹠屈著地 ＋ 重心死壓腳跟不敢移往腳尖</text>
+      </svg>
+      <div class="svg-caption">因果回溯原則（Upstream Thinking）：看到的代償多半是下游結果，治療應優先往回找前 1～2 個時期的上游瓶頸。</div>
+    </div>`;
+  }
+
+  function svgAfoMoment() {
+    return `
+    <div class="svg-figure">
+      <svg viewBox="0 0 680 185" width="100%" style="max-width:660px;height:auto;" aria-label="AFO角度與鞋跟高度影響膝力矩示意圖">
+        <rect x="10" y="10" width="315" height="165" rx="10" fill="#F6FAF9" stroke="#C6D8D6"/>
+        <text x="167" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#2B5D5A">略增背屈／微墊高鞋跟（小腿前傾）</text>
+        <line x1="40" y1="138" x2="295" y2="138" stroke="#55615C" stroke-width="2"/>
+        <line x1="168" y1="62" x2="150" y2="132" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="150" y1="132" x2="202" y2="136" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <rect x="144" y="132" width="22" height="6" fill="#A85B32"/>
+        <line x1="178" y1="136" x2="152" y2="54" stroke="#276749" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <text x="235" y="88" font-size="11.5" fill="#276749" font-weight="700">GRF 落膝後</text>
+        <text x="235" y="105" font-size="11" fill="#55615C">→ 膝屈曲力矩</text>
+        <text x="167" y="160" text-anchor="middle" font-size="11.5" fill="#1E4441">助抑制「膝過伸」（但極弱股四頭肌慎防軟腳）</text>
+
+        <rect x="355" y="10" width="315" height="165" rx="10" fill="#FDF2F2" stroke="#E5B8B8"/>
+        <text x="512" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#9B2C2C">過度蹠屈／鞋跟過低（小腿後傾）</text>
+        <line x1="385" y1="138" x2="640" y2="138" stroke="#55615C" stroke-width="2"/>
+        <line x1="496" y1="62" x2="512" y2="134" stroke="#9B2C2C" stroke-width="7" stroke-linecap="round"/>
+        <line x1="512" y1="134" x2="564" y2="134" stroke="#9B2C2C" stroke-width="7" stroke-linecap="round"/>
+        <line x1="522" y1="136" x2="522" y2="54" stroke="#9B2C2C" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <text x="580" y="88" font-size="11.5" fill="#9B2C2C" font-weight="700">GRF 落膝前</text>
+        <text x="580" y="105" font-size="11" fill="#55615C">→ 膝伸展力矩</text>
+        <text x="512" y="160" text-anchor="middle" font-size="11.5" fill="#9B2C2C">易逼出「膝過伸鎖死」、卡死腳踝滾動</text>
+      </svg>
+      <div class="svg-caption">AFO 角度與鞋跟高度調校（Tuning）如何直接改變膝關節受力——換一雙鞋跟不同的鞋子，走路力線就會跟著改變。</div>
+    </div>`;
+  }
+
+  /* ================= PAGES ================= */
+  function renderHome() {
+    const isTh = state.mode === "therapist";
+    return `
+      <section class="hero-box">
+        <span class="eyebrow">${isTh ? "治療師專業版｜實證定方向 × 實作學手感" : "家屬與個案衛教版｜看懂走路四步驟，陪走更安心"}</span>
+        <h1>中風步態評估與實作指南</h1>
+        <p class="hero-lead">${isTh
+          ? "將 Rancho Los Amigos 步態八時期整合為四大連續階段，結合現代步態實證、各時期主力出力與易緊肌肉表、快速鑑別測試，以及精選 IBITA Bobath、IPNFA PNF、神經專科 PT 與日本臨床實作影片。右上角可一鍵切換為「家屬版」，方便在治療室直接衛教溝通。"
+          : "中風後走路卡關，一直提醒「不要往外甩、腳抬高」常常反而讓身體更緊繃。這份指南用 4 個生活化步驟帶您看懂走路的秘密，並附上在家就能安全跟著做的練習影片、居家小道具、口令提醒與挑鞋護具原則。"
+        }</p>
+      </section>
+
+      <div class="grid-3" style="margin-bottom:22px;">
+        <button class="entry-card" type="button" data-nav-tab="m1">
+          <span class="entry-num">01｜基礎概念</span>
+          <h2 class="entry-title">步態地圖</h2>
+          <p class="entry-q">${isTh ? "八時期出力 vs. 易緊肌肉總覽" : "走路其實像 4 步驟接力賽"}</p>
+          <p class="entry-desc">${isTh ? "Rancho 八時期完整肌肉對照、三支點滾動原理與因果回溯評估原則。" : "用圖解看懂踩地、撐住、輕蹬、跨步 4 步驟，以及陪走先觀察的 3 件事。"}</p>
+        </button>
+
+        <button class="entry-card" type="button" data-nav-tab="m2" data-nav-sub="p21">
+          <span class="entry-num">02｜分期實作</span>
+          <h2 class="entry-title">八時期實戰</h2>
+          <p class="entry-q">${isTh ? "四大階段 × 30+ 支認證講師影片" : "每個步驟卡關在家怎麼練？"}</p>
+          <p class="entry-desc">${isTh ? "依序拆解著地吸震、單腳支撐、推蹬準備與擺盪跨步，整合日本實技、Bobath 與 PNF 示範。" : "從踩下去像避震器、單腳撐穩、後腳踩毛巾推蹬到貼地滑步，搭配示範影片一步一步練。"}</p>
+        </button>
+
+        <button class="entry-card" type="button" data-nav-tab="m3">
+          <span class="entry-num">03｜臨床反查</span>
+          <h2 class="entry-title">異常步態反查</h2>
+          <p class="entry-q">${isTh ? "看到劃圈／膝過伸先查哪裡？" : "看到怪怪的走法，原因在哪？"}</p>
+          <p class="entry-desc">${isTh ? "互動式異常步態反查器：點選 7 種代償現象，立即顯示上游時期、排查 2 步驟與對應練法。" : "白話對照 7 種常見走法背後的真正原因，以及該少說的 NG 話與正確提醒。"}</p>
+        </button>
+
+        <button class="entry-card" type="button" data-nav-tab="m4">
+          <span class="entry-num">04｜現場速查</span>
+          <h2 class="entry-title">${isTh ? "實作工具箱" : "在家陪走 3 大法寶"}</h2>
+          <p class="entry-q">${isTh ? "手放哪裡 × 口令轉換 × 環境道具" : "好道具 × 好口令 × 好節奏"}</p>
+          <p class="entry-desc">${isTh ? "彙整 9 項徒手引導位置、6 大情境有效口令轉換，以及毛巾／低踏板／軌道線環境設定。" : "善用折疊毛巾、矮凳與紙膠帶，搭配 5 句紅綠口令對照卡，陪走不踩雷。"}</p>
+        </button>
+
+        <button class="entry-card" type="button" data-nav-tab="m5">
+          <span class="entry-num">05｜輔具與外出</span>
+          <h2 class="entry-title">${isTh ? "輔具與社區步行" : "穿對鞋與護具走出家門"}</h2>
+          <p class="entry-q">${isTh ? "AFO 力矩調校 × 拐杖與樓梯影片" : "挑鞋 4 原則 × 拐杖樓梯影片"}</p>
+          <p class="entry-desc">${isTh ? "解析 AFO 角度與鞋跟高度如何連動膝力矩，以及拐杖調校、轉彎、變速與上下樓梯訓練。" : "破解戴護具迷思、學會檢查壓紅點與拐杖高度，搭配上下樓梯與四腳拐示範影片。"}</p>
+        </button>
+
+        <div class="entry-card" style="background:var(--accent-soft);border-color:var(--accent);cursor:default;">
+          <span class="entry-num">使用小技巧</span>
+          <h2 class="entry-title">雙版本一鍵切換</h2>
+          <p class="entry-q">${isTh ? "現場衛教不用重新找資料" : "想看更專業的醫學細節？"}</p>
+          <p class="entry-desc">${isTh ? "在任何分頁點選右上角「家屬版」，畫面會立即轉為白話衛教與居家安全練習，直接拿給家屬看或截圖。" : "隨時可點右上角切回「治療師版」，查看完整的肌肉解剖、實證指引與臨床實作影片。"}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderM1() {
+    if (state.mode === "family") {
+      return `
+        <div class="page-head">
+          <h2>步態地圖｜看懂走路的四個步驟，陪走更有效</h2>
+          <p>走路其實就像一場接力賽，只要把焦點放在「患側腳」怎麼完成這 4 步，就能看懂真正的卡關點。</p>
+        </div>
+
+        <div class="card" id="m1-fm-4steps">
+          <div class="card-head">
+            <div><div class="tier-row">${badge("fam", "家屬衛教版")}</div><h3>走路的 4 個連續步驟（接力賽原理）</h3></div>
+            ${saveBtn("m1-fm-4steps", "家屬版：走路四步驟與陪走觀察", "m1")}
+          </div>
+          ${svgGaitOverview()}
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="widget-result">
+              <strong>第一步｜踩下去、接住身體</strong>
+              <p style="font-size:14px;margin:6px 0 4px;"><strong>正常怎麼做：</strong>腳跟先輕碰地、腳掌平放，膝蓋微微彎曲像避震器一樣接住體重。</p>
+              <p style="font-size:13.5px;margin:0;color:var(--alert);"><strong>常見卡關：</strong>腳尖或外側先著地，或一踩下去膝蓋就用力往後頂死（鎖死）。</p>
+            </div>
+            <div class="widget-result">
+              <strong>第二步｜撐住、讓身體往前過</strong>
+              <p style="font-size:14px;margin:6px 0 4px;"><strong>正常怎麼做：</strong>患側腳穩穩撐住，讓小腿與身體順利往前移動，好腳才能安心往前跨。</p>
+              <p style="font-size:13.5px;margin:0;color:var(--alert);"><strong>常見卡關：</strong>患側腳不敢放重量，一踩就急著把好腳收回來，導致好腳跨得很小步。</p>
+            </div>
+            <div class="widget-result">
+              <strong>第三步｜蹬一下、準備出腳</strong>
+              <p style="font-size:14px;margin:6px 0 4px;"><strong>正常怎麼做：</strong>重心移到好腳時，患側腳掌順勢輕輕蹬地，膝蓋自然放鬆彎曲準備起步。</p>
+              <p style="font-size:13.5px;margin:0;color:var(--alert);"><strong>常見卡關：</strong>最容易被忽略！後腳蹬不起來或大腿太緊，膝蓋就會彎不起來。</p>
+            </div>
+            <div class="widget-result">
+              <strong>第四步｜跨出去、不絆倒</strong>
+              <p style="font-size:14px;margin:6px 0 4px;"><strong>正常怎麼做：</strong>膝蓋順暢彎曲、腳尖微微勾起，筆直往前跨過去而不踢到地板。</p>
+              <p style="font-size:13.5px;margin:0;color:var(--alert);"><strong>常見卡關：</strong>前面沒準備好導致膝蓋打不彎，大腦怕絆倒只好抬屁股往旁甩（劃圈）。</p>
+            </div>
+          </div>
+          ${svgThreeRockers()}
+        </div>
+
+        <div class="card">
+          <div class="callout callout-warn" style="margin-top:0;">
+            <strong>為什麼一直提醒「不要往外甩、腳抬高」反而沒用？</strong><br>
+            「往外甩（劃圈）」通常不是壞習慣，而是身體怕絆倒的<strong>保護動作</strong>。如果前面的「踩穩」跟「蹬地準備」沒有練起來，硬叫家人走直一點只會讓身體更緊張、張力飆高。<strong>想把腳跨得漂亮，秘密其實藏在「出腳之前的那一步」。</strong>
+          </div>
+          <h4>在家陪走時，家屬可以先幫忙觀察的 3 件事</h4>
+          <ul>
+            <li><strong>觀察一（安全優先）</strong>：腳尖會不會常勾到地板？腳踝會不會往外側翻？若有明顯垂足或翻腳刀，請與治療師討論合適的護具（AFO）或鞋子調整。</li>
+            <li><strong>觀察二（放慢與停頓）</strong>：不要催促「走快一點」。改提醒「患側腳先踩穩、吐口氣，再慢慢跨出另一隻腳」。</li>
+            <li><strong>觀察三（記錄卡點給治療師）</strong>：留意是在「踩下去時歪掉」還是「跨出去時卡住」，甚至側錄一小段走路影片，回診能幫治療師更快抓到重點。</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="page-head">
+        <h2>步態地圖｜八時期總覽與滾動原理</h2>
+        <p>把 Rancho Los Amigos 八時期整合進四大連續階段，一眼掌握各時期主力出力肌群、張力卡點與因果回溯邏輯。</p>
+      </div>
+
+      <div class="card" id="m1-th-map">
+        <div class="card-head">
+          <div><div class="tier-row">${badge("mech", "基礎力學")}${badge("evid", "步態分期")}</div><h3>1. Rancho Los Amigos 八時期全景與肌肉拆解</h3></div>
+          ${saveBtn("m1-th-map", "八時期出力與易緊肌肉總表", "m1")}
+        </div>
+        ${svgGaitOverview()}
+        <div class="table-wrap"><table>
+          <thead><tr><th style="min-width:165px;">階段與步態時期</th><th style="min-width:170px;">核心任務</th><th style="min-width:200px;">關鍵要出力的肌肉（主力與收縮）</th><th style="min-width:210px;">中風最容易太緊／卡住的肌肉</th></tr></thead>
+          <tbody>
+            <tr><td><strong>著地吸震期</strong><br>① 初期著地（IC, 0–2%）</td><td>腳跟輕碰地、膝近伸直、踝中立，準備接住體重。</td><td>脛前肌（勾腳不垂）、股四頭肌、臀大肌（預備承重防前傾）。</td><td>小腿後側（腓腸／比目魚肌）與脛後肌（腳尖或外側先落地）；膕旁肌（膝伸不直）。</td></tr>
+            <tr><td><strong>著地吸震期</strong><br>② 承重反應（LR, 0–12%）</td><td>全腳掌平貼、膝微彎（約 15°）避震接住體重。</td><td>脛前肌（離心防拍地）、股四頭肌（離心控微彎防軟腳）、臀大／臀中肌。</td><td><strong>比目魚肌與腓腸肌</strong>（把小腿往後推→一踩就膝過伸鎖死）；髖內收肌（夾腳）。</td></tr>
+            <tr><td><strong>單腳支撐期</strong><br>③ 站立中期（MSt, 12–31%）</td><td>單腳撐穩、小腿前傾（踝背屈）讓重心越過腳踝。</td><td>臀中肌（額狀面穩骨盆不掉）、比目魚肌（離心煞車控小腿前傾）。</td><td><strong>比目魚肌、腓腸肌與跟腱</strong>（最大卡點：擋小腿前傾→膝過伸或提早抬跟）；脛後肌（內翻）。</td></tr>
+            <tr><td><strong>單腳支撐期</strong><br>④ 站立後期（TSt, 31–50%）</td><td>重心過前足、腳跟離地、做出髖伸展（10–20°）儲能。</td><td>小腿三頭肌（離心轉等長拉長跟腱儲能）、臀肌與腹部核心（防折腰）。</td><td><strong>髖屈肌群（髂腰肌、股直肌）</strong>（拉不回後方→折腰代償）；小腿後側（提早離地儲能不足）。</td></tr>
+            <tr><td><strong>推蹬準備期</strong><br>⑤ 擺盪前期（PSw, 50–62%）</td><td>雙支撐轉換：大拇趾推蹬＋啟動拉大腿，膝自然開始彎。</td><td>小腿三頭肌＋<strong>腓骨肌</strong>（向心推蹬 Push-off 且外翻防內翻）、髂腰肌（Pull-off）。</td><td>脛後肌與小腿三頭肌（推蹬變足內翻偏小趾側）；<strong>股直肌</strong>（一邊拉大腿一邊扯直膝蓋）。</td></tr>
+            <tr><td><strong>擺盪跨步期</strong><br>⑥ 擺盪初期（ISw, 62–75%）</td><td>腳尖離地、大腿加速帶小腿因慣性彎曲達最高（約 60°）。</td><td>髂腰肌（主力前拉大腿）、脛前肌（主動背屈）、膕旁肌（輔助屈膝）。</td><td><strong>股直肌</strong>（最經典「僵硬膝」卡點）；小腿後側與脛後肌（垂足內翻）。</td></tr>
+            <tr><td><strong>擺盪跨步期</strong><br>⑦ 擺盪中期（MSw, 75–87%）</td><td>通過支撐腳旁，離地僅 1–2 公分，最易踢到地板。</td><td>脛前肌（維持背屈淨空）、髖屈肌、<strong>對側（健側）臀中肌</strong>（穩骨盆）。</td><td>小腿後側與脛後肌（垂足內翻）；股直肌（持續卡住迫使提髖、劃圈或健腳踮腳）。</td></tr>
+            <tr><td><strong>擺盪跨步期</strong><br>⑧ 擺盪後期（TSw, 87–100%）</td><td>小腿擺直伸膝並減速煞車，腳跟對準地面準備著地。</td><td><strong>膕旁肌</strong>（離心煞車減速小腿）、股四頭肌（伸膝到位）、脛前肌（踝中立）。</td><td>膕旁肌（過緊限制伸膝、步幅縮短）；小腿後側（落地前提前墊腳）。</td></tr>
+          </tbody>
+        </table></div>
+        ${svgThreeRockers()}
+        <div class="video-box">
+          <div class="video-head">
+            <span class="video-title">延伸教學｜走路「三支點滾動（Rocker Function）」完整解析</span>
+            <a class="video-link" href="http://www.youtube.com/watch?v=1G4fg0m5kSM" target="_blank" rel="noopener">▶ すなリハチャンネル（11分）</a>
+          </div>
+          <p style="font-size:14px;margin:0;">分章節詳解腳跟滾動（0:08）、腳踝滾動（3:02）、前足滾動（5:33）與足趾滾動（7:13）的力學銜接。</p>
+        </div>
+      </div>
+
+      <div class="card" id="m1-th-upstream">
+        <div class="card-head">
+          <div><div class="tier-row">${badge("mech", "臨床推理")}</div><h3>2. 因果回溯原則（Upstream Thinking）</h3></div>
+          ${saveBtn("m1-th-upstream", "因果回溯原則（Upstream Thinking）", "m1")}
+        </div>
+        <ul>
+          <li><strong>擺盪期的問題，常要回溯到站立中期／後期與擺盪前期</strong>：膝蓋彎曲靠的是站立後期不鎖膝承重、跟腱儲能、足部推蹬（Push-off）與髖屈肌快速切換（Pull-off）；直接叫患者「腳抬高」只會誘發張力與代償。</li>
+          <li><strong>單腳支撐期的問題，常要回溯到承重反應與踝足排列</strong>：中期膝過伸常源於著地本體覺不清提早鎖膝，或比目魚肌擋住脛骨前移。</li>
+          <li><strong>對側腳的異常，常反映患側腳的卡點</strong>：健側步長變短或健側踮腳（Vaulting），多半是因為患側單腳撐不久或擺盪淨空不足，而非健側本身有問題。</li>
+        </ul>
+        <div class="xlink-row">
+          <span class="xlink-label">前往各時期實戰：</span>
+          <button class="xlink-btn" type="button" data-nav-tab="m2" data-nav-sub="p21">著地吸震期（IC/LR）→</button>
+          <button class="xlink-btn" type="button" data-nav-tab="m2" data-nav-sub="p22">單腳支撐期（MSt/TSt）→</button>
+          <button class="xlink-btn" type="button" data-nav-tab="m2" data-nav-sub="p23">推蹬準備期（PSw）→</button>
+          <button class="xlink-btn" type="button" data-nav-tab="m2" data-nav-sub="p24">擺盪跨步期（ISw–TSw）→</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderM2() {
+    const isTh = state.mode === "therapist";
+    const sub = state.m2Sub;
+    const tabs = [
+      { id: "p21", label: isTh ? "著地吸震期（①IC ＋ ②LR）" : "步驟 1｜踩下去像避震器" },
+      { id: "p22", label: isTh ? "單腳支撐期（③MSt ＋ ④TSt）" : "步驟 2｜單腳撐穩往前送" },
+      { id: "p23", label: isTh ? "推蹬準備期（⑤PSw）" : "步驟 3｜後腳輕蹬自然彎" },
+      { id: "p24", label: isTh ? "擺盪跨步期（⑥ISw–⑧TSw）" : "步驟 4｜直直跨不絆倒" }
+    ];
+    let body = "";
+
+    if (sub === "p21") {
+      if (isTh) {
+        body = `
+          <div class="card" id="m21-core">
+            <div class="card-head">
+              <div><div class="tier-row">${badge("mech", "基礎力學")}${badge("evid", "臨床方向")}</div><h3>著地吸震期（① 初期著地 IC ＋ ② 承重反應 LR）</h3></div>
+              ${saveBtn("m21-core", "著地吸震期（IC/LR）實戰與影片", "m2", "p21")}
+            </div>
+            <ul>
+              <li><strong>① 初期著地（IC, 0–2%）</strong>：足跟輕碰地面，膝近伸直（0–5°）、踝中立（0°），啟動<strong>腳跟滾動（Heel Rocker）</strong>。</li>
+              <li><strong>② 承重反應（LR, 0–12%）</strong>：脛前肌離心煞車防拍地，股四頭肌離心控制膝微彎（約 15°）避震，將動量導向前方。</li>
+              <li><strong>實證定位</strong>：徒手抑制與誘發為過渡期工具，最終須銜接至主動承重、重心由足跟移往足尖、高重複任務導向步態練習；嚴重垂足內翻同步評估 AFO／FES。</li>
+            </ul>
+            ${svgKneeLanding()}
+            <h4>中風常見偏離與快速測試確認法</h4>
+            <ul>
+              <li><strong>一踩就膝過伸（Back knee）</strong>：常因比目魚肌高張力致前足著地、股四頭肌無力鎖膝或重心卡腳跟。<em>快速測試</em>：測被動踝背屈，並觀察患腳踩低踏板將重心移往腳尖時，膝蓋能否自然微前移。</li>
+              <li><strong>一踩就軟腳（Knee buckling）</strong>：股四頭肌離心／向心控制不足、疼痛或疲勞。<em>快速測試</em>：扶穩高桌做微蹲 10–20° 維持測試。</li>
+              <li><strong>足尖先著地／拍地（Foot slap）</strong>：脛前肌無力疊加小腿後側／脛後肌張力。<em>快速測試</em>：坐姿或扶站練腳跟碰地、慢速放平足底。</li>
+            </ul>
+          </div>
+
+          <div class="card" id="m21-videos">
+            <div class="card-head">
+              <div><div class="tier-row">${badge("hand", "認證講師與臨床實作影片")}</div><h3>精選實作技巧與示範影片（6 支）</h3></div>
+            </div>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">實作 1｜針對「膝過伸」：仰臥撥開腓腸肌抑制比目魚肌＋起坐離心控制</span>
+                <a class="video-link" href="http://www.youtube.com/watch?v=UuK05fdswp8" target="_blank" rel="noopener">▶ STROKE LAB 影片</a>
+              </div>
+              <ul>
+                <li><strong>步驟一（仰臥位徒手抑制）</strong>：雙手將<strong>腓腸肌內側頭與外側頭往兩側撥開</strong>，直接對深層<strong>比目魚肌</strong>給予抑制刺激並溫和引導背屈。</li>
+                <li><strong>步驟二（銜接起立動作）</strong>：移至起坐練習，在站起過程誘發比目魚肌離心活動，特別盯緊<strong>伸膝最後階段</strong>不出現鎖死。</li>
+              </ul>
+            </div>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">實作 2｜針對「軟腳（膝折れ）」：股四頭肌排列修正＋踏板雙手引導承重</span>
+                <a class="video-link" href="http://www.youtube.com/watch?v=f54VeLP2P9o" target="_blank" rel="noopener">▶ STROKE LAB 影片</a>
+              </div>
+              <ul>
+                <li><strong>步驟一（仰臥位誘發）</strong>：先調整股四頭肌排列，在伸膝動作中反覆誘發收縮。</li>
+                <li><strong>步驟二（患側踩踏板承重）</strong>：患腳放低踏板上；治療師<strong>一手固定／引導股四頭肌，另一手從內側托起膕旁肌</strong>協助穩定與協同，反覆練承重控制。</li>
+              </ul>
+            </div>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">實作 3｜針對「重心卡在腳跟」：改變「力量方向」三階段練法</span>
+                <a class="video-link" href="http://www.youtube.com/watch?v=u7cOIlMoiBk" target="_blank" rel="noopener">▶ 腦與脊髓復健研究中心（福岡）</a>
+              </div>
+              <p style="font-size:14px;margin-bottom:6px;">許多膝過伸不是沒力，而是<strong>力量的方向不對</strong>（死壓腳跟把膝蓋往後推）。學會把重心從腳跟移到腳尖，膝蓋自然微前移：</p>
+              <ol>
+                <li><strong>平地足底感覺</strong>：站姿用腳尖感受地板硬度，體會腳跟→腳尖移動時踝膝連動。</li>
+                <li><strong>患腳踩低踏板重心前移</strong>：不必真的爬上去，重點把重心從患側腳跟移往腳尖，直到下方健側腳跟自然微浮。</li>
+                <li><strong>階梯進階（安全防護下）</strong>：抓緊扶手有人保護下，刻意練<strong>患腳先踩上一階</strong>遷移至真實樓梯。</li>
+              </ol>
+            </div>
+            <div class="video-box cert">
+              <div class="video-head">
+                <span class="video-title">實作 4｜針對「足部拍地（Foot slap）」：脛前肌等長→離心三階訓練</span>
+                <a class="video-link teal" href="http://www.youtube.com/watch?v=_q9_nGKjeV8" target="_blank" rel="noopener">▶ Rehab Science（DPT）</a>
+              </div>
+              <p style="font-size:14px;margin:0;">清楚拆解脛前肌著地離心煞車功能：<strong>① 繩帶輔助等長→離心慢放（02:57）</strong>、<strong>② 腳跟墊高全角度勾腳（04:54）</strong>、<strong>③ 彈力帶阻力背屈（06:17）</strong>；並強調嚴重無力者應優先搭配電刺激。</p>
+            </div>
+            <div class="video-box cert">
+              <div class="video-head">
+                <span class="video-title">實作 5｜無法腳跟著地？破除異常協同（Out-of-Synergy）分離訓練</span>
+                <a class="video-link teal" href="http://www.youtube.com/watch?v=UTs7I-3uXKQ" target="_blank" rel="noopener">▶ Rehab HQ（神經專科 PT）</a>
+              </div>
+              <p style="font-size:14px;margin:0;">腳跟落不了地常因卡在異常協同（想勾腳膝就彎、想伸膝腳就踮）。實作包含伸膝位牽張小腿、鎖直膝蓋練踝背屈，以及健腳站 5 公分墊、患腳<strong>保持伸膝前後擺動髖關節</strong>（初期可搭膝固定套破除協同）。</p>
+            </div>
+            <div class="video-box cert">
+              <div class="video-head">
+                <span class="video-title">實作 6｜彈力帶控制膝過伸與防軟腳進階</span>
+                <div class="video-links">
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=HLf8WUpKZis" target="_blank" rel="noopener">▶ 彈力帶防膝過伸</a>
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=wNZxiTXTz7Q" target="_blank" rel="noopener">▶ 消除軟腳完整課</a>
+                </div>
+              </div>
+              <p style="font-size:14px;margin:0;">由神經專科 PT 示範利用彈力帶訓練膝關節離心／向心微控，改善著地瞬間膝反折或突然軟腳。</p>
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="card">
+            <div class="card-head"><div><div class="tier-row">${badge("fam", "家屬衛教版")}</div><h3>步驟 1｜踩下去的第一瞬間：膝蓋要像避震器</h3></div></div>
+            <p>正常的踩地順序是：<strong>「腳跟先輕碰地 → 腳掌慢慢放平 → 膝蓋微微彎曲當避震器」</strong>，接著把重量順順往前帶。</p>
+            ${svgKneeLanding()}
+            <div class="grid-2" style="margin:12px 0;">
+              <div class="widget-result"><strong>一踩就往後頂死（膝過伸）</strong><p style="font-size:13.5px;margin:4px 0 0;">常因小腿太緊，或太緊張把重量死壓在腳跟不敢往前移。久了膝後方易痛且更難跨出下一步。</p></div>
+              <div class="widget-result"><strong>一踩就突然軟腳</strong><p style="font-size:13.5px;margin:4px 0 0;">大腿前側還抓不住膝微彎的角度，跌倒風險高，須優先扶穩練承重。</p></div>
+            </div>
+            <h4>在家可以安全做的 2 個基礎練習（務必扶穩流理台或重桌子）</h4>
+            <ol>
+              <li><strong>感受「腳跟 → 腳尖」重心移動</strong>：站穩後慢慢把重量從腳跟移到腳尖（感覺腳趾輕壓地板）再退回。口令改成：「<strong>慢慢把重量移到腳尖，感覺膝蓋自然往前一點點</strong>」。</li>
+              <li><strong>患側腳踩低矮凳（5–10 公分）</strong>：患側腳踩在穩固矮凳或捆緊厚書上（先不用爬上去），練習把體重慢慢往前移到前半腳掌，直到後面好腳的腳跟自然輕輕浮起即可退回。</li>
+            </ol>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">居家示範影片｜重心移腳尖、腳跟點地與勾腳慢放</span>
+                <div class="video-links">
+                  <a class="video-link" href="http://www.youtube.com/watch?v=u7cOIlMoiBk" target="_blank" rel="noopener">▶ 低踏板重心前移</a>
+                  <a class="video-link" href="http://www.youtube.com/watch?v=V5x7XLmr2cw" target="_blank" rel="noopener">▶ 腳跟點地短片</a>
+                  <a class="video-link" href="http://www.youtube.com/watch?v=_q9_nGKjeV8" target="_blank" rel="noopener">▶ 繩帶勾腳慢放</a>
+                </div>
+              </div>
+              <p style="font-size:13.5px;margin:0;">建議先看示範再練習；若有嚴重垂足或容易翻腳刀，請不要赤腳硬練，務必穿上合腳包鞋或經治療師評估的護具（AFO）。</p>
+            </div>
+          </div>
+        `;
+      }
+    } else if (sub === "p22") {
+      if (isTh) {
+        body = `
+          <div class="card" id="m22-core">
+            <div class="card-head">
+              <div><div class="tier-row">${badge("mech", "單腳支撐期")}${badge("evid", "臨床方向")}</div><h3>單腳支撐期（③ 站立中期 MSt ＋ ④ 站立後期 TSt）</h3></div>
+              ${saveBtn("m22-core", "單腳支撐期（MSt/TSt）實戰與影片", "m2", "p22")}
+            </div>
+            <ul>
+              <li><strong>③ 站立中期（MSt, 12–31%）</strong>：啟動第二支點<strong>腳踝滾動（Ankle Rocker）</strong>，小腿前傾（背屈 5–10°）讓重心越過腳踝，<strong>臀中肌</strong>額狀面穩住骨盆不向健側下墜。</li>
+              <li><strong>④ 站立後期（TSt, 31–50%）</strong>：進入<strong>前足滾動（Forefoot Rocker）</strong>，腳跟離地、做出<strong>髖伸展（10–20°）</strong>，同時拉長跟腱儲存彈性位能。</li>
+            </ul>
+            ${svgPelvisAnkle()}
+            <h4>中風常見偏離與快速測試確認法</h4>
+            <ul>
+              <li><strong>骨盆下墜（Trendelenburg）或軀幹歪向患側</strong>：臀中肌無力或啟動慢。<em>快速測試</em>：扶桿讓患腳站穩、健腳輕點低踏板，觀察骨盆是否立刻掉下。</li>
+              <li><strong>身體過不去腳踝（小腿前傾受限）</strong>：比目魚肌／跟腱緊縮或距骨前移卡住。<em>快速測試</em>：承重位弓箭步測腳跟不離地時膝蓋能否超過腳尖。</li>
+              <li><strong>做不出髖伸展（健腳跨不遠或折腰）</strong>：參考 <a href="http://www.youtube.com/watch?v=usQ7MjGyhDo" target="_blank" rel="noopener">JMR 協會整理 4 原因</a>：① 髖屈肌（髂腰肌／股直肌）緊縮、② 踝背屈受限、③ 腓腸肌無力無法抬跟爭取時間、④ 髖痛閃避。<em>快速測試</em>：分腿站姿（患側在後）觀察腳跟微抬時能否不折腰留腿在後。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><div class="tier-row">${badge("hand", "認證講師與臨床實作影片")}</div><h3>精選實作技巧與示範影片（9 支）</h3></div></div>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">實作 1｜臀中肌徒手促通＋健腳跨步（防骨盆下墜）</span>
+                <a class="video-link" href="http://www.youtube.com/watch?v=H72m9OetcKU" target="_blank" rel="noopener">▶ STROKE LAB 影片</a>
+              </div>
+              <ul>
+                <li><strong>手擺位置</strong>：站患側旁，<strong>食指放於後上髂棘（PSIS）</strong>，食指與拇指微收後往<strong>大轉子方向</strong>引導。</li>
+                <li><strong>口令與等長保持</strong>：「<strong>用臀部往外推我的手、再推一點……好，停在那裡維持住！</strong>」。穩住後請健側腳反覆往前跨出與退回。</li>
+              </ul>
+            </div>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">實作 2｜橋式腳跟承重＋核心抑制折腰（誘發臀肌）</span>
+                <a class="video-link" href="http://www.youtube.com/watch?v=pk4MenladKU" target="_blank" rel="noopener">▶ STROKE LAB 影片</a>
+              </div>
+              <p style="font-size:14px;margin:0;">仰臥屈膝強調<strong>重心落在腳跟</strong>；若腰椎前凸（折腰），可搭毛巾或以手<strong>由下往上順著腹直肌肌纖維輕托</strong>誘發核心，讓臀肌在核心微收下發力，再遷移回站立伸髖。</p>
+            </div>
+            <div class="video-box cert">
+              <div class="video-head">
+                <span class="video-title">實作 3｜IBITA Bobath 認證講師：骨盆後傾穩核心→促通髖伸展與單腳支撐</span>
+                <div class="video-links">
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=_twVN1EMrgQ" target="_blank" rel="noopener">▶ 雙側髖伸展促通</a>
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=QH7Am_MlzpI" target="_blank" rel="noopener">▶ 站姿單腳支撐促通</a>
+                </div>
+              </div>
+              <ul>
+                <li><strong>髖伸展促通</strong>：大拇指誘發下腹肌、其餘手指由後方引導骨盆後傾穩定防折腰；穩住後雙手滑至近端膕旁肌肌腱，用虎口（不捏掐）順肌纖維輕柔促通髖伸展。</li>
+                <li><strong>站姿步態促通</strong>：先建立患側單腳支撐，再控制股骨排列阻斷「外展＋旋轉＋足內翻」代償，帶出膝放鬆（knee release）後引導足部最小位移前滑著地。</li>
+              </ul>
+            </div>
+            <div class="video-box cert">
+              <div class="video-head">
+                <span class="video-title">實作 4｜IPNFA PNF 課程講師：從骨盆建立站姿穩定與間接誘發臀中肌</span>
+                <div class="video-links">
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=Jpj3bpHZCMQ" target="_blank" rel="noopener">▶ 從骨盆啟動步行</a>
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=L8eNzsZnxlg" target="_blank" rel="noopener">▶ 跨步前重心轉移</a>
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=ZViad2vB6ns" target="_blank" rel="noopener">▶ 側臥骨盆後上舉</a>
+                </div>
+              </div>
+              <p style="font-size:14px;margin:0;">示範 PNF 步態順序（站穩 → 前後左右重心轉移 → 踏步 → 步行），透過骨盆徒手接觸與阻力建立下軀幹穩定；另以側臥<strong>骨盆後上舉（等張組合）</strong>間接誘發對側臀中肌收縮。</p>
+            </div>
+            <div class="video-box cert">
+              <div class="video-head">
+                <span class="video-title">實作 5｜解開卡死的踝背屈（距骨後滑）與重建「髖伸展×踝背屈」協調</span>
+                <div class="video-links">
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=F3xxTFUhQVc" target="_blank" rel="noopener">▶ 距骨後滑解背屈</a>
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=nJ7kWUeKlnM" target="_blank" rel="noopener">▶ 髖伸×背屈協調</a>
+                </div>
+              </div>
+              <p style="font-size:14px;margin:0;">坐姿屈膝（膝高於髖放鬆腓腸肌）以彈力帶或虎口將前滑的<strong>距骨往後推</strong>同時前壓；接著以患腳支撐、健腳前後跨步重建重心前移時的髖伸展與踝背屈同步協調。</p>
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="card">
+            <div class="card-head"><div><div class="tier-row">${badge("fam", "家屬衛教版")}</div><h3>步驟 2｜單腳撐穩、把身體往前送：好腳才跨得遠</h3></div></div>
+            ${svgPelvisAnkle()}
+            <div class="callout callout-warn">
+              <strong>家屬最常問：「明明好腳很有力，為什麼走起來好腳只跨一小步就趕快落地？」</strong><br>
+              其實不是好腳沒力，而是<strong>患側腳單腳撐不住或不敢放重量</strong>，好腳只好趕快落地幫忙救火！
+            </div>
+            <h4>在家可以安全做的 2 個基礎練習（務必扶穩桌子或扶手）</h4>
+            <ol>
+              <li><strong>跨步站姿「好腳踮腳、患腳撐高」</strong>：扶穩流理台，<strong>患側腳往前跨一小步</strong>（膝蓋微彎）。慢慢抬起後面好腳的腳跟，把重量穩穩交給前面的患側腳，身體往天花板方向輕輕長高，停 2 秒再慢慢放下（8–10 次）。口令：「<strong>重量慢慢交給前面這隻腳，身體往上長高、屁股不要往旁邊歪掉</strong>」。</li>
+              <li><strong>好腳輕點前方低目標／階梯承重</strong>：扶穩桌面、患側腳踩平，練習把好腳往前輕點地上的毛巾或穩固矮凳再收回。盯緊患側膝蓋不往後鎖死、身體不歪向患側。</li>
+            </ol>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">居家示範影片｜跨步撐高、階梯承重與站姿平衡</span>
+                <div class="video-links">
+                  <a class="video-link" href="http://www.youtube.com/watch?v=gnuE3k1daWY" target="_blank" rel="noopener">▶ 跨步向上延伸</a>
+                  <a class="video-link" href="http://www.youtube.com/watch?v=fez8JTCB5vE" target="_blank" rel="noopener">▶ 患腳踩階梯承重</a>
+                  <a class="video-link" href="http://www.youtube.com/watch?v=csHbGJwiTu0" target="_blank" rel="noopener">▶ 跨步重心轉移</a>
+                  <a class="video-link" href="http://www.youtube.com/watch?v=azUUHxtm3BQ" target="_blank" rel="noopener">▶ 併腳平衡練習</a>
+                </div>
+              </div>
+              <p style="font-size:13.5px;margin:0;">所有站姿練習務必在廚房流理台、穩固扶手旁進行，由家屬在旁保護安全。</p>
+            </div>
+          </div>
+        `;
+      }
+    } else if (sub === "p23") {
+      if (isTh) {
+        body = `
+          <div class="card" id="m23-core">
+            <div class="card-head">
+              <div><div class="tier-row">${badge("mech", "雙引擎機制")}${badge("evid", "Bloks & Krajewski 2025")}</div><h3>推蹬準備期（⑤ 擺盪前期 PSw，50–62%）</h3></div>
+              ${saveBtn("m23-core", "推蹬準備期（PSw）實戰與影片", "m2", "p23")}
+            </div>
+            <p>雙支撐轉換期，是決定擺盪期膝蓋能否順利彎曲（約 35–40° 啟動屈膝）的<strong>隱形起點</strong>。依 <a href="https://pubmed.ncbi.nlm.nih.gov/40517561/" target="_blank" rel="noopener">Bloks (2025)</a> 與 <a href="https://pubmed.ncbi.nlm.nih.gov/39815400/" target="_blank" rel="noopener">Krajewski (2025)</a>，屈膝不足高度仰賴以下雙引擎：</p>
+            <ul>
+              <li><strong>① 足部推蹬（Push-off）</strong>：小腿三頭肌＋<strong>腓骨肌</strong>將重心導向<strong>大拇趾側</strong>蹬離地面（腓骨肌負責外翻防內翻）。</li>
+              <li><strong>② 髖屈肌拉動（Pull-off）</strong>：<strong>髂腰肌</strong>由伸展瞬間切回屈曲加速大腿前擺，小腿因慣性自然彎曲；最怕<strong>股直肌</strong>過度活躍把膝蓋扯直、以及<strong>脛後肌</strong>拉成足內翻。</li>
+            </ul>
+            ${svgPushPullTowel()}
+            <h4>快速測試確認法</h4>
+            <ul>
+              <li><strong>跨步站姿（患側在後）</strong>：檢查後腳是否真有承重、骨盆有無上提、膝蓋有無鎖死；練習踮高後腳跟再慢放，看重心是否歪向小趾側。</li>
+              <li><strong>側臥位測試（患側在上）</strong>：排除平衡難度，先引導髖伸展再請輕彎髖，確認是否仍骨盆後縮或膝繃直。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><div class="tier-row">${badge("hand", "認證講師與臨床實作影片")}</div><h3>精選實作技巧與示範影片（5 支）</h3></div></div>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">實作 1（主力）｜解決劃圈步態「出腳前 3 步驟」（承重 → 推蹬 → 髖切換）</span>
+                <a class="video-link" href="https://www.youtube.com/watch?v=WiD29cHU40o" target="_blank" rel="noopener">▶ STROKE LAB 完整實技</a>
+              </div>
+              <p style="font-size:13.5px;color:var(--ink-muted);margin-bottom:8px;">原則：不需三個全做，評估卡在哪一關就選對應手法，做完務必回實際走路再評估。</p>
+              <ol>
+                <li><strong>步驟一｜跨步承重與防鎖膝（患側在後）</strong>：後腳沒承重時請前腳（健側）腳尖微抬；骨盆上提時雙手包覆臀中／臀大肌肌腹往下引導並確認收縮；膝鎖死時治療師用<strong>自己膝蓋</strong>輕擋防過伸，再練重心前移帶出後膝自然微彎。</li>
+                <li><strong>步驟二｜防內翻推蹬＋離心放腳跟＋毛巾回饋</strong>：
+                  <ul>
+                    <li><em>推蹬</em>：一手放內側腓腸肌、另一手放外側<strong>腓骨肌</strong>，沿肌纖維往上外翻加強引導，將重心導向大拇趾側。</li>
+                    <li><em>離心放腳跟</em>：雙手托住腓腸肌肌腹不往下掉，請慢放腳跟伸展跟腱（強烈內翻者一手沿脛後肌、一手托足弓往外翻慢放）。</li>
+                    <li><em>環境設定亮點</em>：在後腳跟下墊一條<strong>毛巾</strong>，口令：「<strong>用腳跟慢慢踩到毛巾上</strong>」，克服後腳視線死角與感覺障礙。</li>
+                  </ul>
+                </li>
+                <li><strong>步驟三｜側臥位髖伸展切屈曲（Pull-off）</strong>：患側在上側臥（膝微彎），用身體擋骨盆後倒、手放腹部防折腰；一用力就縮骨盆者改給口令「<strong>用一半的力氣輕輕彎就好</strong>」；愛抬骨盆者保持骨盆下壓並微向腹斜肌施壓誘發腹壓，熟練後漸進給阻力再遷移回站姿。</li>
+              </ol>
+            </div>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">實作 2（居家銜接）｜跨步站姿後腳跟推蹬（前腳尖勾起防偷懶）</span>
+                <a class="video-link" href="http://www.youtube.com/watch?v=Z-yGBSAJp-A" target="_blank" rel="noopener">▶ NEURO スタジオ 影片</a>
+              </div>
+              <p style="font-size:14px;margin:0;">扶穩桌面、健側在前並把<strong>前腳腳尖勾起</strong>（防體重全壓前腳偷懶）；保持髖伸展、臀部不後縮，反覆抬起並慢放後方患側腳跟。</p>
+            </div>
+            <div class="video-box cert">
+              <div class="video-head">
+                <span class="video-title">實作 3｜PNF 站姿骨盆前上舉 ＆ 僵硬膝啟動訓練</span>
+                <div class="video-links">
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=9jQwoeGm2gA" target="_blank" rel="noopener">▶ PNF 站姿骨盆前上舉</a>
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=BgkMmSf0bOs" target="_blank" rel="noopener">▶ 僵硬膝啟動短片</a>
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=nxA1mWK6ZBs" target="_blank" rel="noopener">▶ 僵硬腿完整拆解</a>
+                </div>
+              </div>
+              <p style="font-size:14px;margin:0;">透過站姿 PNF 骨盆前上舉引導出腳起始動量；搭配 Rehab HQ 神經專科 PT 針對「膝蓋彎不起來（僵硬膝）」的漸進啟動練習。</p>
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="card">
+            <div class="card-head"><div><div class="tier-row">${badge("fam", "家屬衛教版")}</div><h3>步驟 3｜出腳前的秘密：後腳輕蹬一下，膝蓋才會自然彎</h3></div></div>
+            <p>走路彎膝蓋不是靠大腿硬把小腿「勾」起來，而是在出腳前先靠<strong>後腳大拇趾側輕輕蹬一下地板</strong>（像跳水輕踩跳板），同時大腿順勢往前帶，膝蓋就會像裝了彈簧自然彎起來。</p>
+            ${svgPushPullTowel()}
+            <h4>在家可以安全做的 2 個基礎練習（務必扶穩流理台或扶手）</h4>
+            <ol>
+              <li><strong>後腳踩毛巾（練習腳跟慢慢起落）</strong>：扶穩桌面，好腳在前（可微勾腳尖）、患側腳在後，在<strong>患側腳跟底下放折疊毛巾</strong>。保持挺直、屁股不往後退，把後腳跟輕輕踮起（重量往大拇趾方向推），再「<strong>慢慢放下來踩到毛巾上</strong>」（8–10 次）。墊毛巾能讓眼睛看不到的後腳清楚感覺到距離。</li>
+              <li><strong>側躺練習「用一半力氣輕輕往前彎」</strong>：患側在上側躺、膝自然微彎，先把大腿輕輕往後帶一點（腰不往前挺），再請家人<strong>用一半的力氣輕輕鬆鬆往前彎</strong>，體會不用抬屁股也能順暢出腳的感覺。</li>
+            </ol>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">居家示範影片｜後腳墊腳推蹬與膝蓋彎曲啟動</span>
+                <div class="video-links">
+                  <a class="video-link" href="http://www.youtube.com/watch?v=Z-yGBSAJp-A" target="_blank" rel="noopener">▶ 跨步後腳跟推蹬</a>
+                  <a class="video-link" href="http://www.youtube.com/watch?v=BgkMmSf0bOs" target="_blank" rel="noopener">▶ 膝蓋彎不起來從這開始</a>
+                </div>
+              </div>
+              <p style="font-size:13.5px;margin:0;">提醒家人「用大拇趾那一側輕輕推，不要往小趾那邊翻過去」，動作慢、不憋氣效果最好。</p>
+            </div>
+          </div>
+        `;
+      }
+    } else {
+      if (isTh) {
+        body = `
+          <div class="card" id="m24-core">
+            <div class="card-head">
+              <div><div class="tier-row">${badge("mech", "擺盪肢前移")}${badge("evid", "APTA 2021 / Krajewski 2025")}</div><h3>擺盪跨步期（⑥ 擺盪初期 ISw ＋ ⑦ 擺盪中期 MSw ＋ ⑧ 擺盪後期 TSw）</h3></div>
+              ${saveBtn("m24-core", "擺盪跨步期（ISw–TSw）實戰與影片", "m2", "p24")}
+            </div>
+            <ul>
+              <li><strong>⑥ 擺盪初期（ISw, 62–75%）</strong>：髂腰肌加速前擺，膝屈達高峰（約 60°），脛前肌啟動勾腳；最怕<strong>股直肌</strong>過度活化成僵硬膝。</li>
+              <li><strong>⑦ 擺盪中期（MSw, 75–87%）</strong>：足尖離地僅 <strong>1–2 公分</strong>，最易踢地；仰賴脛前肌維持淨空與<strong>健側臀中肌</strong>撐穩骨盆。</li>
+              <li><strong>⑧ 擺盪後期（TSw, 87–100%）</strong>：<strong>膕旁肌</strong>離心煞車減速小腿、股四頭肌伸膝到位、脛前肌保持踝中立迎接地面的腳跟滾動。</li>
+              <li><strong>實證三軌策略</strong>：依據 <a href="https://pubmed.ncbi.nlm.nih.gov/33675603/" target="_blank" rel="noopener">APTA 2021 指引</a>，垂足影響安全時應採「<strong>運動療法＋電刺激（FES）＋個別化矯具（AFO）</strong>」三軌並進。</li>
+            </ul>
+            ${svgSwingClearance()}
+            <h4>快速測試確認法</h4>
+            <ul>
+              <li><strong>健側撐拐杖干擾測試</strong>：扶穩平行桿讓健側挺直站穩、患腳跨過低軟棒；若減輕健側彎腰壓拐就變好彎，代表健側軀幹排列也是關鍵卡點。</li>
+              <li><strong>坐姿 vs. 站姿勾腳比對</strong>：坐姿勾得起但走路拖地→常涉站姿協同張力或疲勞；坐姿完全無動作→及早評估 FES／AFO。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><div class="tier-row">${badge("hand", "認證講師與臨床實作影片")}</div><h3>精選實作技巧與示範影片（7 支）</h3></div></div>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">實作 1｜別只盯著患腳！調整「健側支撐腿與軀幹」改善劃圈</span>
+                <a class="video-link" href="http://www.youtube.com/watch?v=c6FfPip1NO8" target="_blank" rel="noopener">▶ STROKE LAB 實例影片</a>
+              </div>
+              <ul>
+                <li>長期健手撐拐杖易導致健側軀幹屈曲回旋、健側髖伸展不足，連鎖放大患側劃圈。</li>
+                <li>先於俯臥位調整患側腓腸肌與跟腱柔軟度、引導腳跟離心拉出建立身體圖式；再於側臥位放鬆健側腰椎與骨盆帶、練健側髖微控與軀幹伸展，最後回站姿串聯全身。</li>
+              </ul>
+            </div>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">實作 2｜垂足三軌策略 ＆ 坐姿「微抬臀／手握脛前肌」誘發法</span>
+                <div class="video-links">
+                  <a class="video-link" href="http://www.youtube.com/watch?v=X9Z3KIqG_Jk" target="_blank" rel="noopener">▶ STROKE LAB 垂足</a>
+                  <a class="video-link" href="http://www.youtube.com/watch?v=0EaFIIc7VaU" target="_blank" rel="noopener">▶ プラトー 誘發法</a>
+                </div>
+              </div>
+              <ul>
+                <li><strong>坐姿前傾微抬臀誘發</strong>：雙腳踩穩、軀幹筆直前傾，在雙腳平均承重下將臀部<strong>微微離椅幾公分</strong>，此瞬間會自然高度徵召脛前肌（切忌偏重健側）。</li>
+                <li><strong>手握小腿前外側回饋</strong>：翹腳坐正，用健手輕握患側脛前肌肌腹給觸覺提示，配合意念勾腳 5 秒（完全不動者可結合輕輔助＋動作想像）。</li>
+              </ul>
+            </div>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">實作 3｜打破「一抬腳就劃圈」的擺盪自主訓練 3 步驟</span>
+                <a class="video-link" href="http://www.youtube.com/watch?v=wX4zJdLDFIA" target="_blank" rel="noopener">▶ MiUリハ 自主訓練</a>
+              </div>
+              <ol>
+                <li><strong>患腳「貼地滑行」往前走</strong>：刻意不抬高（一用力抬高就容易甩出去），先找回筆直往前的軌跡感。</li>
+                <li><strong>盯緊腳尖與腳跟成直線跨出</strong>：視覺確認不往外撇。</li>
+                <li><strong>後撤步放鬆膝蓋控制</strong>：患腳退一小步，可控範圍內微彎放鬆膝蓋（防軟腳）。</li>
+              </ol>
+            </div>
+            <div class="video-box cert">
+              <div class="video-head">
+                <span class="video-title">實作 4｜跨低障礙物引導屈膝 ＆ 彈力帶輔助垂足步行</span>
+                <div class="video-links">
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=QXL490_B-wI" target="_blank" rel="noopener">▶ 跨障淨空訓練</a>
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=NxYCM2ZPieE" target="_blank" rel="noopener">▶ 障礙步行示範</a>
+                  <a class="video-link teal" href="http://www.youtube.com/watch?v=6pB52QltWJU" target="_blank" rel="noopener">▶ 彈力帶輔助垂足</a>
+                </div>
+              </div>
+              <p style="font-size:14px;margin:0;">利用低障礙物作為外在目標誘發擺盪屈膝淨空；針對垂足個案亦可在治療室以彈力帶即時輔助背屈，體驗較自然的擺盪步態。</p>
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="card">
+            <div class="card-head"><div><div class="tier-row">${badge("fam", "家屬衛教版")}</div><h3>步驟 4｜跨出去的瞬間：直直跨、不絆倒的 3 個秘訣</h3></div></div>
+            ${svgSwingClearance()}
+            <p>跨步最怕兩件事：<strong>① 腳尖勾不起來踢到地板</strong>；<strong>② 靠好腳那邊彎腰死壓拐杖</strong>，結果反而讓患側腳越甩越歪。</p>
+            <h4>在家可以安全做的 2 個基礎練習（務必扶穩桌子或椅子）</h4>
+            <ol>
+              <li><strong>坐姿「微微離椅」喚醒勾腳肌</strong>：坐穩固椅子前緣、雙腳平放踩穩、扶穩前方桌子。身體打直往前鞠躬，確認兩腳都有踩到重量後，把<strong>屁股微微抬離椅面幾公分</strong>停 1–2 秒再坐回（重複 10 次），自然叫醒小腿前側勾腳肌。</li>
+              <li><strong>「貼地滑步」練筆直往前跨</strong>：扶穩流理台或助行器，先<strong>不要拚命把腳抬高</strong>，改試著讓患側腳輕輕貼著平滑地板「<strong>筆直往前滑一小步</strong>」，眼睛確認腳尖朝正前方。</li>
+            </ol>
+            <div class="video-box">
+              <div class="video-head">
+                <span class="video-title">居家示範影片｜喚醒勾腳肌、貼地滑步與步行三大基礎練習</span>
+                <div class="video-links">
+                  <a class="video-link" href="http://www.youtube.com/watch?v=0EaFIIc7VaU" target="_blank" rel="noopener">▶ 坐姿微離椅喚醒勾腳</a>
+                  <a class="video-link" href="http://www.youtube.com/watch?v=wX4zJdLDFIA" target="_blank" rel="noopener">▶ 貼地滑步 3 步驟</a>
+                  <a class="video-link" href="http://www.youtube.com/watch?v=3USCw_90X2w" target="_blank" rel="noopener">▶ Post Stroke 步行三招</a>
+                </div>
+              </div>
+              <p style="font-size:13.5px;margin:0;">若走路常踢到地板或地毯邊緣，請不要硬撐不戴護具；合適的踝足護具（AFO）能先把安全顧好，讓家人走得更穩、走得更多。</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <div class="page-head">
+        <h2>八時期實戰｜${isTh ? "分期生物力學與認證講師影片" : "走路四步驟居家練習與影片"}</h2>
+        <p>${isTh ? "點選下方四大步態階段，檢視對應時期的力學、快速測試與精選認證講師實作影片。" : "依序點選走路的四個步驟，看懂常見卡關原因並跟著影片做安全基礎練習。"}</p>
+      </div>
+      <div class="subtab-bar">
+        ${tabs.map(t => `<button class="subtab-btn ${sub === t.id ? "active" : ""}" type="button" data-m2-sub="${t.id}">${t.label}</button>`).join("")}
+      </div>
+      ${body}
+    `;
+  }
+
+  function renderM3() {
+    const isTh = state.mode === "therapist";
+    const diagList = {
+      circ: {
+        label: "1. 劃圈步態與提髖",
+        phases: "⑤ 擺盪前期（PSw）、④ 站立後期（TSt）、⑦ 擺盪中期（MSw）",
+        upstream: "擺盪期膝蓋彎不起來（僵硬膝）或垂足，大腦怕絆倒只好繞路；此外，健側撐拐杖過度彎腰側傾也會連鎖放大患側劃圈。",
+        test: "① 跨步站姿（患側在後）測承重、推蹬與膝能否自然微彎；② 側臥位測髖伸切屈是否仍抬骨盆。",
+        links: [{ sub: "p23", label: "前往推蹬準備期（承重／毛巾推蹬／側臥髖切換）" }, { sub: "p24", label: "前往擺盪跨步期（健側軀幹／貼地滑行）" }],
+        fmCause: "膝蓋彎不起來或腳尖垂下來，大腦怕絆倒只好繞路走。",
+        fmNg: "「不要往外甩！直直走！」",
+        fmOk: "先在扶穩下練「後腳踩毛巾輕輕推蹬」，或改練「貼地滑步」找回直線感。"
+      },
+      stiff: {
+        label: "2. 僵硬膝步態",
+        phases: "⑤ 擺盪前期（PSw）、⑥ 擺盪初期（ISw）",
+        upstream: "站立期習慣鎖死膝蓋、擺盪前期 Push-off 推蹬不足，或股直肌過度活躍一邊拉大腿一邊扯直膝蓋。",
+        test: "① 檢查站立後期是否膝過伸鎖死；② 側臥位輕彎髖關節，觀察膝蓋是否一用力就繃直。",
+        links: [{ sub: "p23", label: "前往推蹬準備期（大拇趾推蹬＋「一半力氣」髖切換）" }],
+        fmCause: "一想用力抬腿，大腿前側太緊張反而把膝蓋扯得更直。",
+        fmNg: "「大腿用力抬高、膝蓋彎起來！」",
+        fmOk: "練習「用一半的力氣輕輕往前彎」，並先把後腳輕蹬練起來。"
+      },
+      backknee: {
+        label: "3. 支撐期膝過伸（反張膝）",
+        phases: "② 承重反應（LR）、③ 站立中期（MSt）",
+        upstream: "① 比目魚肌／小腿後側高張力或短縮，致前足著地或擋住小腿前傾；② 重心死壓腳跟不敢移往腳尖；③ 股四頭肌無力／本體覺差鎖膝求穩。",
+        test: "① 測承重位踝背屈（弓箭步）；② 患腳踩低踏板測重心從腳跟移往腳尖時，膝蓋能否自然微前移。",
+        links: [{ sub: "p21", label: "前往著地吸震期（抑制比目魚肌＋低踏板重心前移）" }],
+        fmCause: "小腿太緊，加上緊張把重量死壓在腳跟不敢往前移。",
+        fmNg: "「膝蓋不要頂死！放鬆！」",
+        fmOk: "扶穩練「把重量從腳跟慢慢移到腳尖」，或患腳踩低矮凳感受膝微彎承重。"
+      },
+      buckle: {
+        label: "4. 支撐期軟腳",
+        phases: "② 承重反應（LR）、③ 站立中期（MSt）",
+        upstream: "股四頭肌離心／向心控制不足（守不住微彎 15°）、疼痛抑制、疲勞，或本體覺回饋不足。",
+        test: "① 扶穩平行桿做微蹲（10–20°）測維持能力；② 給鏡子視覺回饋看是否立刻變穩（區分本體覺比重）。",
+        links: [{ sub: "p21", label: "前往著地吸震期（股四頭肌誘發＋踏板承重）" }],
+        fmCause: "大腿前側還抓不住「膝蓋微彎」的力量，容易跌倒。",
+        fmNg: "「用力站直不要軟！」",
+        fmOk: "安全第一！先扶穩桌子或使用穩固助行器，縮小步幅、放慢速度。"
+      },
+      drop: {
+        label: "5. 垂足、足內翻與拍地",
+        phases: "① 初期著地（IC）、② 承重反應（LR）、⑦ 擺盪中期（MSw）",
+        upstream: "脛前肌無力（擺盪勾不起、著地離心煞不住），疊加小腿後側與脛後肌張力過高，或邁步誘發伸直協同。",
+        test: "① 比較坐姿主動勾腳 vs. 站姿走路勾腳；② 坐姿伸膝最後 15° 觀察是否誘發足內翻蹠屈。",
+        links: [{ sub: "p24", label: "前往擺盪跨步期（運動＋FES＋AFO 三軌／微抬臀誘發）" }, { sub: "p21", label: "前往著地吸震期（防拍地離心與破除協同）" }],
+        fmCause: "勾腳尖的肌肉沒力，加上小腿後側太緊把腳往下拉。",
+        fmNg: "「腳尖勾起來！走高一點！」",
+        fmOk: "容易絆倒時不要硬撐不戴護具（AFO）；平時可坐著練「微微離椅」喚醒勾腳肌。"
+      },
+      pelvis: {
+        label: "6. 骨盆下墜與軀幹側傾",
+        phases: "③ 站立中期（MSt）、② 承重反應（LR）",
+        upstream: "支撐側臀中肌無力或啟動太慢、不敢把重心交給患側腳，或失去「髖伸展×踝背屈」協調導致重心卡在後方。",
+        test: "扶桿讓患腳單腳站穩、健腳輕點低踏板，觀察骨盆是否立刻往健側掉下去或軀幹明顯歪斜。",
+        links: [{ sub: "p22", label: "前往單腳支撐期（PSIS 促通臀中肌／PNF 骨盆後上舉）" }],
+        fmCause: "屁股外側撐住身體的肌肉沒力，單腳踩地時身體撐不住往旁歪。",
+        fmNg: "「身體站正！不要歪！」",
+        fmOk: "扶穩桌子練「患腳踩穩、好腳輕點前方毛巾」，提醒身體往上長高。"
+      },
+      asym: {
+        label: "7. 健腳步長短與健腳踮腳",
+        phases: "③ 站立中期（MSt）、④ 站立後期（TSt）、⑤ 擺盪前期（PSw）",
+        upstream: "對側腳的異常幾乎都是患側腳的鏡子：健腳跨小步＝患腳撐不久或做不出髖伸展；健腳踮腳＝患腳擺盪淨空不足，健腳被迫墊高救火。",
+        test: "① 測患側單腳支撐時間與分腿站姿髖伸展（是否折腰）；② 確認患腳擺盪時有無僵硬膝或垂足。",
+        links: [{ sub: "p22", label: "前往單腳支撐期（強化患側單腳承重與髖伸展）" }, { sub: "p23", label: "前往推蹬準備期（解決患腳淨空，勿單叫健腳別踮）" }],
+        fmCause: "不是好腳沒力，而是患側腳還撐不住，好腳只好趕快落地救火。",
+        fmNg: "「好腳跨大步一點！」",
+        fmOk: "扶穩桌子練「患側腳往前跨一小步穩穩撐住」，把好腳腳跟慢慢抬起停 2 秒。"
+      }
+    };
+
+    const cur = diagList[state.m3Diag];
+
+    if (!isTh) {
+      return `
+        <div class="page-head">
+          <h2>異常步態反查｜看到家人這樣走路，背後真正的原因是什麼？</h2>
+          <p>看到的怪異走法多半只是結果，點選下方您看到的樣子，一秒看懂真正原因與最有效的提醒方式。</p>
+        </div>
+
+        <div class="card">
+          ${svgUpstreamMap()}
+          <div class="widget-box">
+            <div style="font-size:13.5px;font-weight:700;color:var(--ink-muted);">點選您看到的走路樣子：</div>
+            <div class="chip-group">
+              ${Object.keys(diagList).map(k => `<button class="choice-chip ${state.m3Diag === k ? "active" : ""}" type="button" data-m3-diag="${k}">${diagList[k].label}</button>`).join("")}
+            </div>
+            <div class="widget-result">
+              <h4 style="margin:0 0 8px;">${cur.label}</h4>
+              <p><strong>背後真正的原因：</strong>${cur.fmCause}</p>
+              <div class="cue-grid">
+                <div class="cue-ng"><strong style="color:var(--alert);">❌ 建議少說（NG 提醒）</strong><p style="margin:5px 0 0;">${cur.fmNg}</p></div>
+                <div class="cue-ok"><strong style="color:var(--ok);">✅ 改成這樣說／這樣練</strong><p style="margin:5px 0 0;">${cur.fmOk}</p></div>
+              </div>
+              <div class="xlink-row">
+                <span class="xlink-label">看對應居家練習與影片：</span>
+                ${cur.links.map(l => `<button class="xlink-btn" type="button" data-jump-tab="m2" data-jump-sub="${l.sub}" data-jump-label="${l.label}">${l.label} →</button>`).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="page-head">
+        <h2>異常步態反查｜臨床現場因果倒推索引</h2>
+        <p>看到異常步態先別急著修當下——點選眼前看到的現象，10 秒內定位上游時期、快速排查 2 步驟並直達對應練法。</p>
+      </div>
+
+      <div class="card" id="m3-diag-widget">
+        <div class="card-head">
+          <div><div class="tier-row">${badge("mech", "互動反查器")}${badge("hand", "臨床診斷")}</div><h3>互動式「代償步態因果倒推」速查器</h3></div>
+          ${saveBtn("m3-diag-widget", "七大代償步態倒推反查器", "m3")}
+        </div>
+        ${svgUpstreamMap()}
+        <div class="widget-box">
+          <div style="font-size:13.5px;font-weight:700;color:var(--ink-muted);">點選現場觀察到的異常步態：</div>
+          <div class="chip-group">
+            ${Object.keys(diagList).map(k => `<button class="choice-chip ${state.m3Diag === k ? "active" : ""}" type="button" data-m3-diag="${k}">${diagList[k].label}</button>`).join("")}
+          </div>
+          <div class="widget-result">
+            <h4 style="margin:0 0 8px;">${cur.label}</h4>
+            <p><strong>優先回溯檢查時期：</strong><span style="color:var(--terra);font-weight:700;">${cur.phases}</span></p>
+            <p><strong>最常被忽略的上游原因：</strong>${cur.upstream}</p>
+            <p style="margin-bottom:0;"><strong>快速排查順序（先測這 2 件事）：</strong>${cur.test}</p>
+            <div class="xlink-row">
+              <span class="xlink-label">直達對應實作與影片：</span>
+              ${cur.links.map(l => `<button class="xlink-btn" type="button" data-jump-tab="m2" data-jump-sub="${l.sub}" data-jump-label="${l.label}">${l.label} →</button>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>治療室 3 步驟快速診斷心法：</strong>① <strong>先抓最危及安全者</strong>（軟腳、嚴重垂足內翻優先於美觀）→ ② <strong>永遠往回看前 1～2 個時期</strong> → ③ <strong>做一個小測試驗證假設</strong>（低踏板、墊毛巾或扶桿減載後若立即改善，就抓到今天最有效率的切入點）。
+        </div>
+      </div>
+    `;
+  }
+
+  function renderM4() {
+    if (state.mode === "family") {
+      return `
+        <div class="page-head">
+          <h2>在家陪走 3 大法寶｜好道具、好口令、好節奏</h2>
+          <p>善用家裡現成的日常用品、換個說法，就能安全又有效地把醫院復健延續到家裡。</p>
+        </div>
+
+        <div class="card" id="m4-fm-tools">
+          <div class="card-head">
+            <div><div class="tier-row">${badge("fam", "居家道具")}</div><h3>1. 家裡就找得到的 4 種復健神隊友</h3></div>
+            ${saveBtn("m4-fm-tools", "家屬版：居家 4 道具與 5 句有效口令", "m4")}
+          </div>
+          <div class="grid-2">
+            <div class="widget-result"><strong>1. 折疊毛巾</strong><p style="font-size:13.5px;margin:5px 0 0;">練前後站姿時墊在後面患側腳跟底下，讓家人「慢慢踩到毛巾上」，就算眼睛看不到後腳也能抓到距離感。</p></div>
+            <div class="widget-result"><strong>2. 穩固矮凳或捆緊厚書（5–10 cm）</strong><p style="font-size:13.5px;margin:5px 0 0;">扶穩流理台時，患腳踩上去練重心移往腳尖（改善膝頂死），或好腳輪流輕點矮凳（練單腳撐穩）。</p></div>
+            <div class="widget-result"><strong>3. 紙膠帶／止滑貼</strong><p style="font-size:13.5px;margin:5px 0 0;">在客廳平滑地板貼直線，練「貼地滑步」時提醒腳尖對準直線往前，避免越走越往外甩。</p></div>
+            <div class="widget-result"><strong>4. 廚房流理台或沉重餐桌</strong><p style="font-size:13.5px;margin:5px 0 0;">高度剛好、不會滑動，是最安全的扶手（切勿扶會滑動的塑膠椅或未煞車輪椅）。</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><div class="tier-row">${badge("fam", "口令對照卡")}</div><h3>2. 家屬最常踩雷的 5 句 NG 話 → 換句話說立刻見效</h3></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th style="width:45%;background:var(--alert-soft);color:var(--alert);">❌ 建議少說（易緊張或無效）</th><th style="background:var(--ok-soft);color:var(--ok);">✅ 改成這樣說（安全又好做）</th></tr></thead>
+            <tbody>
+              <tr><td>「腳抬高一點！不要拖！」</td><td>「先輕輕貼地往前滑直，感覺腳尖朝正前方就好。」</td></tr>
+              <tr><td>「用力踩！不要軟腳！」</td><td>「扶穩桌子，吐口氣，把重量慢慢交給前面這隻腳。」</td></tr>
+              <tr><td>「不要往外甩！直直走！」</td><td>「我們先練後腳踩穩毛巾輕輕推，再慢慢跨出去。」</td></tr>
+              <tr><td>「走快一點！不要停！」</td><td>「不趕時間，患側腳踩穩停一下，好腳再慢慢跨。」</td></tr>
+              <tr><td>「膝蓋不要往後頂死！」</td><td>「把重量從腳跟慢慢往前移到腳尖，膝蓋自然就會微彎。」</td></tr>
+            </tbody>
+          </table></div>
+          <h4>3. 在家陪走的「黃金 3 節奏」</h4>
+          <ol>
+            <li><strong>先顧安全再練動作</strong>：有垂足、翻腳刀或軟腳風險，請穿合腳包鞋或護具（AFO），不要赤腳硬練。</li>
+            <li><strong>動作前先吐氣、好手不要死抓</strong>：看到憋氣、聳肩或好手抓到發白代表太難，立刻停下來吐氣、縮小步幅。</li>
+            <li><strong>少量多餐，累了就收工</strong>：品質變差時硬撐只會練出更多代償；每天 3 次、每次 5–10 分鐘高品質練習效果最好。</li>
+          </ol>
+        </div>
+      `;
+    }
+
+    const handlingRows = [
+      { g: "s1", target: "抑制深層比目魚肌高張力", phase: "①IC / ②LR", how: "仰臥位，雙手將腓腸肌內外側頭往兩側撥開，直接抑制深層比目魚肌並溫和引導背屈。", tip: "放鬆後立刻接起坐練習，盯緊伸膝最後階段不鎖死。" },
+      { g: "s1", target: "防軟腳（股四頭肌＋膕旁肌協同）", phase: "②LR / ③MSt", how: "患腳踩低踏板；一手固定引導股四頭肌，另一手從內側托起膕旁肌協助穩定。", tip: "仰臥先修正股四頭肌排列誘發，再移至踏板反覆練微彎承重。" },
+      { g: "s2", target: "促通臀中肌（防骨盆下墜）", phase: "③MSt", how: "站患側旁，食指置於後上髂棘（PSIS），食指與拇指微收後往大轉子方向引導。", tip: "搭配口令等長維持穩住骨盆後，再請健側腳反覆跨步與退回。" },
+      { g: "s2", target: "橋式誘發臀肌、抑制折腰", phase: "④TSt", how: "仰臥屈膝腳跟承重；若腰椎前凸，以手由下往上順著腹直肌肌纖維輕托誘發核心。", tip: "可搭配毛巾輔助，確保核心微收不折腰下感受臀肌發力。" },
+      { g: "s3", target: "跨步防骨盆上提與鎖膝", phase: "④TSt / ⑤PSw", how: "患腳在後跨步站姿；雙手包覆臀中／臀大肌肌腹往下引導；治療師用自己膝蓋輕擋防過伸。", tip: "修正後站不穩就先縮小步幅或給扶手降階，切勿硬撐。" },
+      { g: "s3", target: "防內翻推蹬（Push-off）", phase: "⑤PSw", how: "一手放內側腓腸肌肌腹、另一手放外側腓骨肌，沿肌纖維往上往外翻方向稍微加強引導。", tip: "將重心導向大拇趾側，避免重心偏小趾外側或出現膝過伸。" },
+      { g: "s3", target: "離心放腳跟（背屈與儲能）", phase: "④TSt / ⑤PSw", how: "雙手托住內外側腓腸肌抬腳跟後，手保持托住肌腹不往下掉，引導慢放腳跟伸展跟腱。", tip: "強烈內翻者改一手沿脛後肌走向、一手托足弓往外翻方向慢放。" },
+      { g: "s3", target: "側臥髖伸展切屈曲（Pull-off）", phase: "⑤PSw / ⑥ISw", how: "患側在上側臥（膝微彎）；治療師用身體頂住骨盆防後倒、手放腹部防折腰。", tip: "愛抬骨盆者保持骨盆下壓並微向腹斜肌施壓誘發腹壓。" },
+      { g: "s4", target: "脛前肌本體覺誘發", phase: "⑥ISw / ⑦MSw", how: "翹腳坐姿（軀幹端正），以健手或治療師手輕握患側小腿前外側（脛前肌肌腹）給觸覺提示。", tip: "配合主動意念勾腳維持 5 秒；完全無動作可結合輕輔助與動作想像。" }
+    ];
+    const filtered = state.m4Filter === "all" ? handlingRows : handlingRows.filter(r => r.g === state.m4Filter);
+
+    return `
+      <div class="page-head">
+        <h2>實作工具箱｜徒手引導、口令轉換與環境道具</h2>
+        <p>把「實證方向」落實為「治療室手感」：徒手引導位置、口令轉換與低成本環境道具一次速查。</p>
+      </div>
+
+      <div class="card" id="m4-th-hand">
+        <div class="card-head">
+          <div><div class="tier-row">${badge("hand", "徒手引導速查")}</div><h3>1. 徒手引導（Handling）四大原則與「手放哪裡」速查表</h3></div>
+          ${saveBtn("m4-th-hand", "9 項徒手引導與口令工具箱", "m4")}
+        </div>
+        <p style="font-size:14px;"><strong>四大原則：</strong>① <strong>引導而非代做</strong>（確認手下有主動收縮）｜② <strong>善用身體力學擋代償</strong>（用膝／骨盆輕擋比雙手硬拉不爆張力）｜③ <strong>先抑張再促通</strong>｜④ <strong>逐步撤除輔助（Fading）</strong>接回自主步行。</p>
+        <div class="chip-group">
+          <button class="choice-chip ${state.m4Filter === "all" ? "active" : ""}" type="button" data-m4-filter="all">全部（9 項）</button>
+          <button class="choice-chip ${state.m4Filter === "s1" ? "active" : ""}" type="button" data-m4-filter="s1">著地吸震期（IC/LR）</button>
+          <button class="choice-chip ${state.m4Filter === "s2" ? "active" : ""}" type="button" data-m4-filter="s2">單腳支撐期（MSt/TSt）</button>
+          <button class="choice-chip ${state.m4Filter === "s3" ? "active" : ""}" type="button" data-m4-filter="s3">推蹬準備期（PSw）</button>
+          <button class="choice-chip ${state.m4Filter === "s4" ? "active" : ""}" type="button" data-m4-filter="s4">擺盪跨步期（ISw–MSw）</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>目標問題／肌群</th><th>時期</th><th>治療師手擺位置與引導方向（How）</th><th>操作關鍵點</th></tr></thead>
+          <tbody>
+            ${filtered.map(r => `<tr><td><strong>${r.target}</strong></td><td style="white-space:nowrap;">${r.phase}</td><td>${r.how}</td><td>${r.tip}</td></tr>`).join("")}
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card" id="m4-th-cue">
+        <div class="card-head"><div><div class="tier-row">${badge("mech", "動作學習口令")}</div><h3>2. 臨床口令轉換表（避開爆張力 NG 口令）</h3></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>訓練情境</th><th>常見 NG 口令</th><th>建議替換的有效口令</th><th>臨床原理</th></tr></thead>
+          <tbody>
+            <tr><td><strong>防膝過伸</strong></td><td>「用力踩下去！膝蓋不要頂！」</td><td>「<strong>慢慢把重量從腳跟移到腳尖，感覺腳趾輕壓地板、膝蓋自然往前一點點。</strong>」</td><td>改變力量方向比加大力量更關鍵。</td></tr>
+            <tr><td><strong>促通臀中肌</strong></td><td>「屁股用力！不要歪掉！」</td><td>「<strong>用臀部往外輕推我的手……再推一點，好，停在那裡維持住！</strong>」</td><td>明確觸覺方向與等長維持目標。</td></tr>
+            <tr><td><strong>離心放腳跟</strong></td><td>「腳跟慢放，不要掉下去！」</td><td>「<strong>用腳跟慢慢去踩下面這條毛巾，感覺到毛巾就好。</strong>」</td><td>克服後腳視線死角（外在焦點）。</td></tr>
+            <tr><td><strong>防僵硬膝切換</strong></td><td>「大腿用力抬！膝蓋彎！」</td><td>「<strong>用一半的力氣，輕輕鬆鬆把大腿往前彎就好。</strong>」</td><td>降力口令避開股直肌緊繃與骨盆後縮。</td></tr>
+            <tr><td><strong>防劃圈擺盪</strong></td><td>「不要往外甩！腳抬高！」</td><td>「<strong>先不要抬高，讓患腳輕輕貼地筆直往前滑，盯著腳尖朝正前方。</strong>」</td><td>降低威脅與出力門檻，重建直線軌跡。</td></tr>
+            <tr><td><strong>易憋氣緊繃</strong></td><td>「加油！撐住！走快一點！」</td><td>「<strong>先吐一口氣、好手放輕，患腳踩穩停兩秒再慢慢跨。</strong>」</td><td>降低交感覺醒與聯帶反應。</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card" id="m4-th-env">
+        <div class="card-head"><div><div class="tier-row">${badge("hand", "環境設定")}</div><h3>3. 治療室 6 大低成本環境設定速查表</h3></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>道具設定</th><th>怎麼擺設與操作</th><th>主要解決卡點</th><th>撤除方式（Fading）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. 折疊毛巾</strong></td><td>墊在跨步站姿的患側後腳跟下方；或仰臥橋式輔助腰部。</td><td>後腳視線死角、本體覺差與離心控制（⑤PSw）。</td><td>厚毛巾 → 薄毛巾 → 移除改靠內在感覺。</td></tr>
+            <tr><td><strong>2. 低踏板（5–10 cm）</strong></td><td>用法 A：患腳踩上練腳跟→腳尖重心前移；用法 B：健腳輪流輕點踏板。</td><td>用法 A 治膝過伸（②LR）；用法 B 練單腳支撐（③MSt）。</td><td>減手扶 → 拉長停留 → 進階真實階梯。</td></tr>
+            <tr><td><strong>3. 地面軌道線</strong></td><td>地上貼兩條平行膠帶（窄通道）或前方直線標記。</td><td>劃圈繞出外線、腳尖外撇（⑦MSw）。</td><td>雙軌道線 → 單點貼紙 → 一般走廊。</td></tr>
+            <tr><td><strong>4. 低矮軟棒</strong></td><td>路徑上擺低矮軟障礙物（如泡棉條）。</td><td>僵硬膝或垂足擺盪淨空不足（⑥ISw）。</td><td>變化高度間距 → 銜接真實門檻。</td></tr>
+            <tr><td><strong>5. 高桌＋前腳尖微勾</strong></td><td>扶穩高桌分腿站（健側在前），請前腳腳尖微勾起。</td><td>防體重全壓前腳偷懶，強制還給後患腳承重推蹬（④TSt/⑤PSw）。</td><td>雙手扶 → 單手觸 → 銜接連續跨步。</td></tr>
+            <tr><td><strong>6. 斜板／弓箭步牆面</strong></td><td>站姿慢速溫和拉長小腿後側 1–3 分鐘。</td><td>比目魚肌／跟腱緊縮卡死腳踝滾動。</td><td>牽張後 5–10 分鐘黃金窗內立刻接主動跨步。</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    `;
+  }
+
+  function renderM5() {
+    if (state.mode === "family") {
+      return `
+        <div class="page-head">
+          <h2>穿對鞋與護具，安全走出家門</h2>
+          <p>一雙好鞋與合適的護具就是最基礎的復健裝備；學會正確挑選、拐杖調整與外出安全口訣，讓每一步走得更踏實。</p>
+        </div>
+
+        <div class="card" id="m5-fm-shoe">
+          <div class="card-head">
+            <div><div class="tier-row">${badge("fam", "挑鞋與護具")}</div><h3>1. 中風家人挑鞋 4 原則</h3></div>
+            ${saveBtn("m5-fm-shoe", "家屬版：挑鞋 4 原則與走出家門安全口訣", "m5")}
+          </div>
+          <div class="grid-2">
+            <div class="widget-result"><strong>1. 寬口魔鬼氈好穿脫</strong><p style="font-size:13.5px;margin:5px 0 0;">方便單手穿脫，若須搭配護具（AFO）也塞得進去（患側腳有時須大半號至一號，可用鞋墊微調）。</p></div>
+            <div class="widget-result"><strong>2. 後跟硬挺包覆腳踝</strong><p style="font-size:13.5px;margin:5px 0 0;">不要穿拖鞋、涼鞋或踩後跟的懶人鞋練走，極易翻腳刀或滑倒。</p></div>
+            <div class="widget-result"><strong>3. 鞋底防滑、軟硬適中</strong><p style="font-size:13.5px;margin:5px 0 0;">避開太厚太軟的氣墊鞋（像踩海綿會讓腳底感覺變模糊），選平整止滑鞋款。</p></div>
+            <div class="widget-result"><strong>4. 注意鞋跟高度一致</strong><p style="font-size:13.5px;margin:5px 0 0;">有穿護具時，換一雙鞋跟高低不同的鞋會直接改變膝蓋受力，換新鞋後建議帶給治療師確認。</p></div>
+          </div>
+          ${svgAfoMoment()}
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><div class="tier-row">${badge("safe", "安全與常見疑問")}</div><h3>2. 關於踝足護具（AFO）與拐杖的 3 個常見疑問</h3></div></div>
+          <ul>
+            <li><strong>「戴護具會不會讓腳的肌肉變懶、退化？」</strong>不會！若因怕絆倒或翻腳刀不敢走，大腿與臀部才會退化。合適的護具能先顧好腳踝安全，讓家人<strong>走得更穩、走得更多、把大肌群練起來</strong>。</li>
+            <li><strong>「每天穿脫要檢查什麼？」</strong>脫下護具與襪子後，務必檢查腳踝骨突、腳背與腳底有無壓紅或破皮。若<strong>紅印超過 15–30 分鐘還沒退</strong>，請回診微調，不要硬穿。</li>
+            <li><strong>「拐杖要調多高才對？」</strong>穿平常走的鞋站直、雙手自然垂下，握把約在<strong>手腕橫紋</strong>高度（手握時手肘微彎）。太高會聳肩僵硬，太低會彎腰駝背。</li>
+          </ul>
+          <h4>3. 走出家門的 3 個安全口訣</h4>
+          <div class="grid-3">
+            <div class="callout callout-ok" style="margin:0;"><strong>上下樓梯「好上壞下」</strong><br>上樓好腳先上、下樓壞腳先下，善用扶手一階一階穩走比勉強交替更安全。</div>
+            <div class="callout callout-ok" style="margin:0;"><strong>轉彎「走圓弧、不硬轉」</strong><br>轉身最易絆倒或扭傷，多走兩小步繞一個小圓弧轉過去，不把患腳釘地硬扭。</div>
+            <div class="callout callout-ok" style="margin:0;"><strong>斜坡門檻先停一下</strong><br>跨門檻前先站穩看距離；下斜坡縮小步幅放慢速度，必要時家屬在下方保護。</div>
+          </div>
+          <div class="video-box" style="margin-top:14px;">
+            <div class="video-head">
+              <span class="video-title">居家安全示範影片｜單拐／四腳拐量測與上下樓梯</span>
+              <div class="video-links">
+                <a class="video-link" href="http://www.youtube.com/watch?v=_S40pp8CWjk" target="_blank" rel="noopener">▶ 單拐高度與步態</a>
+                <a class="video-link" href="http://www.youtube.com/watch?v=Ie2iUsgORyM" target="_blank" rel="noopener">▶ 四腳拐與樓梯</a>
+                <a class="video-link" href="http://www.youtube.com/watch?v=2_byJyqlKUg" target="_blank" rel="noopener">▶ 撐拐上下樓梯（34秒）</a>
+                <a class="video-link" href="http://www.youtube.com/watch?v=1LhHTJn8Rgo" target="_blank" rel="noopener">▶ 樓梯好上壞下（27秒）</a>
+              </div>
+            </div>
+            <p style="font-size:13.5px;margin:0;">包含單拐與中風最常用的四腳拐高度量測、底座擺放方向，以及半分鐘看懂「好上壞下」樓梯順序。</p>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="page-head">
+        <h2>輔具與社區步行｜AFO 力矩調校與進階情境</h2>
+        <p>讓 AFO 與鞋具成為精準的力學調校工具，並安全銜接轉彎、變速、樓梯與真實社區環境。</p>
+      </div>
+
+      <div class="card" id="m5-th-afo">
+        <div class="card-head">
+          <div><div class="tier-row">${badge("evid", "APTA 2021 指引")}${badge("mech", "力矩調校 Tuning")}</div><h3>1. AFO 與鞋跟高度的力學調校（如何連動膝蓋）</h3></div>
+          ${saveBtn("m5-th-afo", "AFO 調校對照與社區進階步行", "m5")}
+        </div>
+        <p>依據 <a href="https://pubmed.ncbi.nlm.nih.gov/33675603/" target="_blank" rel="noopener">APTA 2021 指引</a> 與 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9980585/" target="_blank" rel="noopener">2023 AFO 穩定研究</a>，AFO 應依張力、肌力與步態卡點個別設定，且必須搭配「實際穿的鞋子」一起調校小腿前傾角（SVA）：</p>
+        ${svgAfoMoment()}
+        <div class="table-wrap"><table>
+          <thead><tr><th>輔具／裝置類型</th><th>主要協助時期</th><th>臨床適用對象與力學特點</th><th>調校與使用注意</th></tr></thead>
+          <tbody>
+            <tr><td><strong>後葉彈簧型（PLS AFO）</strong></td><td>⑦MSw / ①IC</td><td>輕中度垂足、無明顯內外翻與張力不穩；保留部分背屈與推蹬彈性。</td><td>強烈馬蹄內翻張力或嚴重膝不穩者支撐力不足。</td></tr>
+            <tr><td><strong>關節型（Hinged AFO）</strong></td><td>①IC / ③MSt / ⑦MSw</td><td>設蹠屈止擋防垂足，同時保留站立中期<strong>腳踝滾動（背屈前傾）</strong>。</td><td>須確認小腿後側無嚴重攣縮才能發揮關節效益。</td></tr>
+            <tr><td><strong>固定式（Solid AFO）</strong></td><td>全站立期 / ⑦MSw</td><td>中重度張力、明顯足內翻、嚴重膝過伸或軟腳；最強三平面控制。</td><td>須靠鞋跟高度與鞋底滾動設計補償腳踝滾動與推蹬。</td></tr>
+            <tr><td><strong>碳纖維動態型（Carbon AFO）</strong></td><td>④TSt / ⑤PSw / ⑦MSw</td><td>具較佳近端控制與步速潛力；藉彈性儲能與釋放輔助 Push-off。</td><td>不適合嚴重痙攣、明顯內翻、水腫或感覺極差者。</td></tr>
+            <tr><td><strong>功能性電刺激（FES）</strong></td><td>⑥ISw / ⑦MSw / ①IC</td><td>具主動步行能力、主因脛前肌無力之垂足；擺盪期即時誘發背屈。</td><td>須確認周邊神經完整、無皮膚過敏或心律調節器禁忌。</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:14px;"><strong>拐杖高度與撤除標準：</strong>穿鞋站直握把約對齊大轉子／手腕橫紋（肘微彎 20–30°）。降階撤除前須先確認患側在 ③ 站立中期（MSt）能穩定承重且不誘發嚴重代償。</p>
+        <div class="video-box cert">
+          <div class="video-head">
+            <span class="video-title">輔具教學影片｜單拐與四腳拐高度量測、步態與上下樓梯</span>
+            <div class="video-links">
+              <a class="video-link teal" href="http://www.youtube.com/watch?v=_S40pp8CWjk" target="_blank" rel="noopener">▶ 單拐量測與步態</a>
+              <a class="video-link teal" href="http://www.youtube.com/watch?v=Ie2iUsgORyM" target="_blank" rel="noopener">▶ 四腳拐完整教學</a>
+            </div>
+          </div>
+          <p style="font-size:14px;margin:0;">完整示範單拐與四腳拐（Quad Cane）高度調校、底座方向、平地步態與上下樓梯安全順序。</p>
+        </div>
+      </div>
+
+      <div class="card" id="m5-th-comm">
+        <div class="card-head"><div><div class="tier-row">${badge("evid", "APTA 2020 / van de Port 2008")}</div><h3>2. 四大進階與社區步行情境拆解</h3></div></div>
+        <p>依據 <a href="https://pubmed.ncbi.nlm.nih.gov/31834165/" target="_blank" rel="noopener">APTA 2020 移動指引</a>（發病逾 6 個月具步行能力者建議中高強度任務特定步行）與 <a href="https://pubmed.ncbi.nlm.nih.gov/18176733/" target="_blank" rel="noopener">van de Port (2008)</a>，社區步行不只看平地步速，更取決於四大適應能力：</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>進階情境</th><th>核心力學與控制挑戰</th><th>臨床訓練切入點與安全原則</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. 轉彎與掉頭</strong></td><td>跌倒最高發瞬間；涉重心內移、足內外翻與視空間／前庭整合。</td><td>練「<strong>小步圓弧轉</strong>」取代原地硬扭樞軸；分練向患側與向健側轉。</td></tr>
+            <tr><td><strong>2. 變速與急停</strong></td><td>加速考驗推蹬與慣性；急停考驗股四頭肌離心煞車與動態平衡。</td><td>安全防護下練「慢 → 快 → 慢」與突發急停；部分僵硬膝提速反可帶出較佳屈膝。</td></tr>
+            <tr><td><strong>3. 上下樓梯</strong></td><td>上樓重向心推進與單腳承重；下樓重離心減速、視覺定位與心理負荷。</td><td>區分日常安全策略（逐階扶欄）與針對性訓練（如防護下練患腳先上改善膝過伸）；不強求一律交替上下。</td></tr>
+            <tr><td><strong>4. 斜坡、門檻與不平地</strong></td><td>上坡增踝背屈需求（小腿緊易膝過伸）；下坡考驗膝離心；門檻考驗淨空。</td><td>從軟棒、斜板、軟墊過渡至真實人行道斜坡與磁磚縫；合併評估過馬路秒數與雙重任務。</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card" id="m5-th-refs">
+        <div class="card-head"><div><div class="tier-row">${badge("evid", "文獻索引")}</div><h3>3. 本指南核心實證文獻</h3></div></div>
+        <ul>
+          <li><strong>Bloks et al. (2025)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/40517561/" target="_blank" rel="noopener">前遊腳期踝關節・股關節働き與膝屈曲（PubMed 40517561）</a></li>
+          <li><strong>Krajewski et al. (2025)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/39815400/" target="_blank" rel="noopener">中風後擺盪期膝屈曲不足（僵硬膝）機制綜述（PubMed 39815400）</a></li>
+          <li><strong>Johnston et al. (2021)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/33675603/" target="_blank" rel="noopener">APTA 中風後 AFO 與 FES 臨床實務指引（PubMed 33675603）</a></li>
+          <li><strong>AFO Gait Stability (2023)</strong>：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9980585/" target="_blank" rel="noopener">AFO 對中風後步態穩定度影響（PMC9980585）</a></li>
+          <li><strong>Hornby et al. (2020)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/31834165/" target="_blank" rel="noopener">APTA 改善中風移動功能臨床實務指引（PubMed 31834165）</a></li>
+          <li><strong>van de Port et al. (2008)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/18176733/" target="_blank" rel="noopener">慢性中風社區步行與步速之關係（PubMed 18176733）</a></li>
+        </ul>
+      </div>
+    `;
+  }
+
+  function syncSaveButtons() {
+    document.querySelectorAll("[data-save-id]").forEach(btn => {
+      const id = btn.getAttribute("data-save-id");
+      const isSaved = state.saved.some(x => x.id === id);
+      btn.classList.toggle("saved", isSaved);
+      btn.textContent = isSaved ? "★ 已收藏" : "☆ 加入複習";
+    });
+  }
+
+  function renderDrawer() {
+    document.getElementById("savedCount").textContent = String(state.saved.length);
+    const listEl = document.getElementById("savedList");
+    if (!state.saved.length) {
+      listEl.innerHTML = `<p style="font-size:13.5px;color:var(--ink-muted);margin:6px 0 12px;">尚未收藏項目。點選任一張知識卡右上角的「☆ 加入複習」即可快速收藏。</p>`;
+    } else {
+      listEl.innerHTML = state.saved.map(item => `
+        <div class="saved-item">
+          <div>
+            <button class="saved-item-link" type="button" data-drawer-jump="${item.id}">${item.title}</button>
+            <span class="saved-item-meta">${TAB_LABELS[item.tab] || item.tab}</span>
+          </div>
+          <button class="remove-item-btn" type="button" data-remove-id="${item.id}">移除</button>
+        </div>
+      `).join("");
+    }
+    const notesEl = document.getElementById("freeNotes");
+    if (notesEl.value !== state.notes) notesEl.value = state.notes;
+    const clearBtn = document.getElementById("clearNotesBtn");
+    clearBtn.textContent = state.confirmClear ? "再次點擊確認清空" : "清空全部";
+    clearBtn.classList.toggle("confirming", state.confirmClear);
+  }
+
+  function render() {
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-tab") === state.tab);
+    });
+    const root = document.getElementById("appRoot");
+    if (state.tab === "home") root.innerHTML = renderHome();
+    else if (state.tab === "m1") root.innerHTML = renderM1();
+    else if (state.tab === "m2") root.innerHTML = renderM2();
+    else if (state.tab === "m3") root.innerHTML = renderM3();
+    else if (state.tab === "m4") root.innerHTML = renderM4();
+    else if (state.tab === "m5") root.innerHTML = renderM5();
+    renderDrawer();
+  }
+
+  function openDrawer() {
+    document.getElementById("drawerBackdrop").classList.add("open");
+    document.getElementById("drawerPanel").classList.add("open");
+  }
+  function closeDrawer() {
+    document.getElementById("drawerBackdrop").classList.remove("open");
+    document.getElementById("drawerPanel").classList.remove("open");
+    state.confirmClear = false;
+    renderDrawer();
+  }
+
+  document.addEventListener("click", function(e) {
+    const t = e.target.closest("button, #brandHome");
+    if (!t) return;
+
+    if (t.id === "brandHome") { navigate("home"); return; }
+    if (t.id === "mobileMenuBtn") { document.getElementById("mobileNavPanel").classList.toggle("open"); return; }
+    if (t.id === "openDrawerBtn") { openDrawer(); return; }
+    if (t.id === "closeDrawerBtn") { closeDrawer(); return; }
+    if (t.id === "quickSwitchMode") { setMode(state.mode === "therapist" ? "family" : "therapist"); return; }
+    if (t.hasAttribute("data-set-mode")) { setMode(t.getAttribute("data-set-mode")); return; }
+
+    if (t.id === "returnBtn") {
+      const prev = state.historyStack.pop();
+      if (!state.historyStack.length) document.getElementById("returnBar").classList.remove("visible");
+      if (prev) {
+        state.tab = prev.tab; state.m2Sub = prev.m2Sub; state.m3Diag = prev.m3Diag;
+        render();
+        window.scrollTo({ top: prev.scrollY || 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (t.hasAttribute("data-tab")) { navigate(t.getAttribute("data-tab")); return; }
+    if (t.hasAttribute("data-nav-tab")) { navigate(t.getAttribute("data-nav-tab"), t.getAttribute("data-nav-sub") || ""); return; }
+    if (t.hasAttribute("data-m2-sub")) { state.m2Sub = t.getAttribute("data-m2-sub"); render(); return; }
+    if (t.hasAttribute("data-m3-diag")) { state.m3Diag = t.getAttribute("data-m3-diag"); render(); return; }
+    if (t.hasAttribute("data-m4-filter")) { state.m4Filter = t.getAttribute("data-m4-filter"); render(); return; }
+
+    if (t.hasAttribute("data-jump-tab")) {
+      navigate(t.getAttribute("data-jump-tab"), t.getAttribute("data-jump-sub") || "", {
+        pushReturn: true,
+        label: t.getAttribute("data-jump-label") || ""
+      });
+      return;
+    }
+
+    if (t.hasAttribute("data-drawer-jump")) {
+      const item = state.saved.find(x => x.id === t.getAttribute("data-drawer-jump"));
+      closeDrawer();
+      if (item) navigate(item.tab, item.sub || "", { anchor: item.id });
+      return;
+    }
+
+    if (t.hasAttribute("data-save-id")) {
+      const id = t.getAttribute("data-save-id");
+      const idx = state.saved.findIndex(x => x.id === id);
+      if (idx >= 0) { state.saved.splice(idx, 1); showToast("已從重點複習移除"); }
+      else {
+        state.saved.push({
+          id,
+          title: t.getAttribute("data-save-title"),
+          tab: t.getAttribute("data-save-tab"),
+          sub: t.getAttribute("data-save-sub") || ""
+        });
+        showToast("已加入重點複習");
+      }
+      saveStorage(); syncSaveButtons(); renderDrawer();
+      return;
+    }
+
+    if (t.hasAttribute("data-remove-id")) {
+      state.saved = state.saved.filter(x => x.id !== t.getAttribute("data-remove-id"));
+      saveStorage(); syncSaveButtons(); renderDrawer();
+      return;
+    }
+
+    if (t.id === "clearNotesBtn") {
+      if (!state.confirmClear) { state.confirmClear = true; renderDrawer(); }
+      else {
+        state.saved = []; state.notes = ""; state.confirmClear = false;
+        saveStorage(); syncSaveButtons(); renderDrawer();
+        showToast("已清空全部複習筆記");
+      }
+      return;
+    }
+
+    if (t.id === "copyNotesBtn") {
+      const lines = ["【中風步態評估與實作指南｜重點複習】"];
+      if (state.saved.length) {
+        lines.push("已收藏主題：");
+        state.saved.forEach((s, i) => lines.push(`${i + 1}. ${s.title}`));
+      }
+      if (state.notes.trim()) lines.push("", "隨手補充：", state.notes.trim());
+      const text = lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已複製重點文字"));
+      }
+      return;
+    }
+  });
+
+  document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+  document.getElementById("freeNotes").addEventListener("input", function(e) {
+    state.notes = e.target.value;
+    saveStorage();
+  });
+
+  loadStorage();
+  render();
+})();
+</script>
+</body>
+</html>
