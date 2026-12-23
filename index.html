@@ -554,6 +554,179 @@ tr:last-child td { border-bottom: none; }
 .footer-links a:hover { color: var(--teal); text-decoration: underline; }
 .footer-disclaimer { border-top: 1px solid var(--border); padding-top: 14px; font-size: 12px; color: var(--ink-muted); line-height: 1.65; }
 
+
+/* Interactive Gait Viewer (v3) */
+.gait-strip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(84px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin: 10px 0 12px;
+}
+.gait-phase-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 4px 7px;
+  color: var(--ink);
+  transition: all 0.15s ease;
+  text-align: center;
+}
+.gait-phase-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+.gait-phase-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 3px 10px rgba(43, 93, 90, 0.14);
+}
+.gait-phase-btn .gp-code { font-size: 12px; font-weight: 800; color: var(--accent-dark); }
+.gait-phase-btn .gp-name { font-size: 11.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.gait-phase-btn .gp-pct { font-size: 10px; color: var(--ink-muted); }
+
+.gait-detail-panel {
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  text-align: left;
+  margin-top: 10px;
+}
+.gait-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+.gait-detail-title { font-size: 16px; font-weight: 800; color: var(--accent-dark); }
+.muscle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.muscle-box-green {
+  background: var(--ok-soft);
+  border: 1px solid #B7DEC5;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.muscle-box-red {
+  background: var(--alert-soft);
+  border: 1px solid #E5B8B8;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.joint-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.joint-pill {
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-warm);
+  color: var(--ink);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.fig-toggle-bar {
+  display: inline-flex;
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.fig-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.fig-toggle-btn.active-norm { background: var(--ok); color: #fff; }
+.fig-toggle-btn.active-abn { background: var(--alert); color: #fff; }
+
+.legend-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+
+/* v4 Muscle Color System: Active = Red (#C53030), Tight/Spastic = Purple-Blue (#5B4B8A) */
+.muscle-box-active {
+  background: #FFF5F5;
+  border: 1.5px solid #E5A9A9;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.muscle-box-tight {
+  background: #F4F1FA;
+  border: 1.5px dashed #8B7BB8;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.adv-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.adv-stage-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 13px 14px;
+  font-size: 13.5px;
+}
+.adv-stage-card.s-comp { border-top: 4px solid var(--terra); }
+.adv-stage-card.s-mid  { border-top: 4px solid #5B4B8A; }
+.adv-stage-card.s-norm { border-top: 4px solid var(--teal); }
+.adv-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.adv-tag.t-comp { background: var(--terra-soft); color: var(--terra-dark); }
+.adv-tag.t-mid  { background: #F4F1FA; color: #4A3B75; }
+.adv-tag.t-norm { background: var(--teal-soft); color: var(--teal-dark); }
+@media (max-width: 860px) {
+  .adv-stage-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .muscle-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 960px) {
   .main-nav { display: none; }
   .mobile-menu-btn { display: inline-flex; }
@@ -680,7 +853,7 @@ tr:last-child td { border-bottom: none; }
 
 <script>
 (function() {
-  const STORAGE_KEY = "stroke_gait_guide_v2_review";
+  const STORAGE_KEY = "stroke_gait_guide_v4_review";
   const TAB_LABELS = {
     home: "首頁",
     m1: "步態地圖",
@@ -696,6 +869,9 @@ tr:last-child td { border-bottom: none; }
     m2Sub: "p21",
     m3Diag: "circ",
     m4Filter: "all",
+    m5Adv: "turn",
+    gaitPhase: "ic",
+    stageView: { p21: "norm", p22: "norm", p23: "norm", p24: "norm" },
     historyStack: [],
     saved: [],
     notes: "",
@@ -778,252 +954,692 @@ tr:last-child td { border-bottom: none; }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* ================= SVG DIAGRAMS ================= */
-  function svgGaitOverview() {
+  /* ================= SVG DIAGRAMS (v4: Active=Red, Tight=Purple-Blue + M3/M4 SVGs) ================= */
+  const GAIT_PHASES = [
+    {
+      id: "ic", num: "①", code: "IC", name: "初期著地", pct: "0–2%", stage: "著地吸震期", sub: "p21", stance: true,
+      joints: ["髖：屈曲約 20°", "膝：接近伸直 0–5°", "踝：中立位 0°（腳跟先碰地）"],
+      taskTh: "足跟輕碰地面啟動「腳跟滾動（Heel Rocker）」，預備平順接住體重。",
+      taskFm: "腳跟先輕輕碰地、腳尖微微勾起，膝蓋伸直準備接住身體重量。",
+      active: "脛前肌（維持勾腳不垂）、股四頭肌與臀大肌（預備承重防前傾）",
+      tight: "小腿後側（腓腸／比目魚肌）與脛後肌（變腳尖或外側先落地）；膕旁肌過緊（膝伸不直）",
+      fmRisk: "小腿太緊把腳尖往下拉，變成腳尖或腳掌外側先踩地、容易翻腳刀。",
+      aff: { k:[48,68], a:[58,92], t:[67,88] },
+      hlth:{ k:[32,69], a:[22,90], t:[31,94] },
+      activeDot: [55,79], tightDot: [50,83]
+    },
+    {
+      id: "lr", num: "②", code: "LR", name: "承重反應", pct: "0–12%", stage: "著地吸震期", sub: "p21", stance: true,
+      joints: ["髖：屈曲約 20°", "膝：微彎約 15° 避震", "踝：微蹠屈 5° 平貼地面"],
+      taskTh: "全腳掌平順貼地，股四頭肌與脛前肌同步離心煞車，膝微彎 15° 吸收衝擊力。",
+      taskFm: "全腳掌平平踩穩，膝蓋像避震器一樣微微彎曲接住體重。",
+      active: "脛前肌（離心防拍地）、股四頭肌（離心控微彎防軟腳）、臀大／臀中肌",
+      tight: "比目魚肌與腓腸肌（把小腿往後推→一踩就膝過伸鎖死）；髖內收肌（夾腳）",
+      fmRisk: "一踩下去膝蓋就用力往後頂死（反折），或大腿抓不住而突然軟腳。",
+      aff: { k:[49,68], a:[45,93], t:[58,94] },
+      hlth:{ k:[32,68], a:[20,88], t:[27,94] },
+      activeDot: [46,56], tightDot: [43,82]
+    },
+    {
+      id: "mst", num: "③", code: "MSt", name: "站立中期", pct: "12–31%", stage: "單腳支撐期", sub: "p22", stance: true,
+      joints: ["髖：接近中立 0°", "膝：微彎漸伸直 0–5°", "踝：背屈 5–10°（小腿前傾）"],
+      taskTh: "患側單腳獨立支撐，啟動「腳踝滾動（Ankle Rocker）」讓小腿前傾、重心越過腳踝。",
+      taskFm: "患側腳單獨撐穩全身，小腿順順往前傾，讓好腳可以放心往前跨。",
+      active: "臀中肌（額狀面穩骨盆不掉）、比目魚肌（離心煞車控小腿平順前傾）",
+      tight: "比目魚肌、腓腸肌與跟腱（最大卡點：擋住小腿前傾→逼出膝過伸）；脛後肌（足內翻）",
+      fmRisk: "患側腳撐不久或屁股歪掉，害好腳只敢跨很小一步就趕快落地救火。",
+      aff: { k:[42,68], a:[40,93], t:[53,94] },
+      hlth:{ k:[46,66], a:[36,84], t:[47,85] },
+      activeDot: [38,44], tightDot: [38,82]
+    },
+    {
+      id: "tst", num: "④", code: "TSt", name: "站立後期", pct: "31–50%", stage: "單腳支撐期", sub: "p22", stance: true,
+      joints: ["髖：伸展 10–20°（腿在後方）", "膝：接近伸直 0–5°", "踝：背屈 10°、腳跟開始離地"],
+      taskTh: "重心越過前足進入「前足滾動」，大腿拉到身體後方做出髖伸展，拉長跟腱儲能。",
+      taskFm: "身體繼續往前走，患側腳留在後方、腳跟慢慢抬起，幫下一步出腳儲備力量。",
+      active: "小腿三頭肌（離心轉等長穩踝並拉長跟腱儲能）、臀大肌與核心（防折腰）",
+      tight: "髖屈肌群（髂腰肌、股直肌過緊→拉不回後方、變折腰代償）；小腿後側提早拉跟",
+      fmRisk: "大腿拉不回身體後面，變成挺肚子用腰硬折，或腳跟太早離地站不穩。",
+      aff: { k:[31,69], a:[23,89], t:[34,94] },
+      hlth:{ k:[50,67], a:[58,92], t:[68,89] },
+      activeDot: [26,80], tightDot: [37,54]
+    },
+    {
+      id: "psw", num: "⑤", code: "PSw", name: "擺盪前期", pct: "50–62%", stage: "推蹬準備期", sub: "p23", stance: true,
+      joints: ["髖：由伸展切回屈曲", "膝：自然啟動彎曲 35–40°", "踝：蹠屈 15°（大拇趾推蹬）"],
+      taskTh: "雙支撐轉換期：Push-off（大拇趾推蹬）＋ Pull-off（髂腰肌前拉）雙引擎啟動屈膝。",
+      taskFm: "重心移到好腳時，後面的患側腳用大拇趾側輕輕蹬一下，膝蓋自然放鬆彎起來。",
+      active: "小腿三頭肌＋腓骨肌（大拇趾向心推蹬防內翻）、髂腰肌（伸展瞬間切屈曲）",
+      tight: "脛後肌與小腿三頭肌（推蹬變足內翻偏小趾側）；股直肌（過度活躍扯直膝蓋）",
+      fmRisk: "劃圈走路的隱形起點！後腳翻向外側蹬不動，或太用力抬腿反而把膝蓋扯直。",
+      aff: { k:[37,70], a:[23,86], t:[32,94] },
+      hlth:{ k:[48,68], a:[48,93], t:[61,94] },
+      activeDot: [28,90], tightDot: [40,58]
+    },
+    {
+      id: "isw", num: "⑥", code: "ISw", name: "擺盪初期", pct: "62–75%", stage: "擺盪跨步期", sub: "p24", stance: false,
+      joints: ["髖：屈曲約 15° 前擺", "膝：屈曲達高峰約 60°", "踝：由蹠屈轉背屈"],
+      taskTh: "足尖離地，大腿前擺加速帶動小腿因慣性彎曲達最高點，縮短下肢長度避免絆倒。",
+      taskFm: "腳離開地面往前帶，膝蓋彎到最高把腿縮短，避免腳尖卡到地板。",
+      active: "髂腰肌（主力前拉大腿）、脛前肌（主動勾腳尖背屈）、膕旁肌（輔助屈膝）",
+      tight: "股直肌（最經典「僵硬膝」卡點，膝蓋彎不起來）；小腿後側與脛後肌（垂足內翻）",
+      fmRisk: "膝蓋打不彎變成整條腿硬梆梆，只好抬高屁股往旁邊甩出去（劃圈）。",
+      aff: { k:[45,67], a:[29,82], t:[38,87] },
+      hlth:{ k:[40,68], a:[39,93], t:[52,94] },
+      activeDot: [41,54], tightDot: [46,58]
+    },
+    {
+      id: "msw", num: "⑦", code: "MSw", name: "擺盪中期", pct: "75–87%", stage: "擺盪跨步期", sub: "p24", stance: false,
+      joints: ["髖：屈曲約 25°", "膝：由 60° 漸放直", "踝：背屈至中立 0°（淨空 1–2 cm）"],
+      taskTh: "擺盪腳通過支撐腳旁，足尖離地僅 1–2 公分，最考驗脛前肌淨空與健側臀中肌穩定。",
+      taskFm: "患側腳在半空中經過好腳旁邊，離地板最近、最容易踢到門檻或地毯。",
+      active: "脛前肌（持續勾腳淨空地板）、髖屈肌（維持高度）、健側臀中肌（撐穩骨盆）",
+      tight: "小腿後側與脛後肌（拉垂腳尖造成垂足拖地）；股直肌（前期沒彎夠此處持續卡住）",
+      fmRisk: "腳尖勾不起來一直拖地絆倒，或好手過度彎腰壓拐杖反而害患腳越甩越歪。",
+      aff: { k:[50,65], a:[42,87], t:[54,87] },
+      hlth:{ k:[38,68], a:[37,93], t:[50,94] },
+      activeDot: [46,78], tightDot: [40,81]
+    },
+    {
+      id: "tsw", num: "⑧", code: "TSw", name: "擺盪後期", pct: "87–100%", stage: "擺盪跨步期", sub: "p24", stance: false,
+      joints: ["髖：維持屈曲約 20°", "膝：擺直伸膝至 0–5°", "踝：維持中立 0° 準備著地"],
+      taskTh: "小腿往前擺直並由膕旁肌離心煞車減速，腳跟精準對準地面迎接下一次初期著地。",
+      taskFm: "落地前把小腿順順往前伸直、煞車放慢，讓腳跟重新對準地板準備踩下。",
+      active: "膕旁肌（離心煞車減速小腿）、股四頭肌（確保伸膝到位）、脛前肌（踝中立）",
+      tight: "膕旁肌（過緊限制伸膝、步幅變短）；小腿後側（落地前就搶先墊腳）",
+      fmRisk: "小腿伸不直導致步伐變短，或腳還沒踩到地就先繃直墊腳尖。",
+      aff: { k:[50,66], a:[59,88], t:[68,84] },
+      hlth:{ k:[33,69], a:[26,92], t:[38,94] },
+      activeDot: [43,58], tightDot: [55,78]
+    }
+  ];
+
+  function renderMiniHuman(p, isActive) {
+    const affColor = p.stance ? "#2B5D5A" : "#A85B32";
+    const bgLeg = "#C9C3B8";
     return `
-    <div class="svg-figure">
-      <svg viewBox="0 0 820 230" width="100%" style="max-width:800px;height:auto;" aria-label="步態四大階段與八時期全景圖">
-        <rect x="10" y="12" width="145" height="34" rx="8" fill="#2B5D5A"/>
-        <text x="82" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">著地吸震期</text>
+      <svg viewBox="0 0 80 104" width="68" height="88" aria-hidden="true">
+        <line x1="6" y1="96" x2="74" y2="96" stroke="#D5CCC0" stroke-width="1.5"/>
+        <polyline points="38,44 ${p.hlth.k[0]},${p.hlth.k[1]} ${p.hlth.a[0]},${p.hlth.a[1]} ${p.hlth.t[0]},${p.hlth.t[1]}" fill="none" stroke="${bgLeg}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="40" cy="12" r="6.5" fill="#55615C"/>
+        <path d="M38,20 L38,44" stroke="#55615C" stroke-width="8.5" stroke-linecap="round"/>
+        <polyline points="38,44 ${p.aff.k[0]},${p.aff.k[1]} ${p.aff.a[0]},${p.aff.a[1]} ${p.aff.t[0]},${p.aff.t[1]}" fill="none" stroke="${affColor}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${p.aff.k[0]}" cy="${p.aff.k[1]}" r="2.6" fill="#FFFFFF"/>
+        ${isActive ? `<circle cx="${p.activeDot[0]}" cy="${p.activeDot[1]}" r="4.2" fill="#C53030" stroke="#fff" stroke-width="1.2"/>
+        <rect x="${p.tightDot[0]-3.6}" y="${p.tightDot[1]-3.6}" width="7.2" height="7.2" rx="1.5" fill="#5B4B8A" stroke="#fff" stroke-width="1.2"/>` : ""}
+      </svg>`;
+  }
 
-        <rect x="163" y="12" width="295" height="34" rx="8" fill="#3B7A75"/>
-        <text x="310" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">單腳支撐期（重心往前過）</text>
+  function svgGaitOverview() {
+    const isTh = state.mode === "therapist";
+    const cur = GAIT_PHASES.find(x => x.id === state.gaitPhase) || GAIT_PHASES[0];
+    return `
+    <div class="svg-figure" style="text-align:left;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <span style="font-size:13.5px;font-weight:700;color:var(--ink);">點選任一個步態時期，檢視姿勢、主力出力肌（紅圓）與過緊張力卡點（紫藍方塊）：</span>
+        <span style="font-size:12px;color:var(--ink-muted);">粗色線＝患側腳｜淺灰線＝健側腳</span>
+      </div>
+      <div class="gait-strip">
+        ${GAIT_PHASES.map(p => `
+          <button class="gait-phase-btn ${p.id === cur.id ? "active" : ""}" type="button" data-gait-phase="${p.id}">
+            <span class="gp-code">${p.num} ${p.code}</span>
+            ${renderMiniHuman(p, p.id === cur.id)}
+            <span class="gp-name">${p.name}</span>
+            <span class="gp-pct">${p.pct}</span>
+          </button>
+        `).join("")}
+      </div>
 
-        <rect x="466" y="12" width="110" height="34" rx="8" fill="#A85B32"/>
-        <text x="521" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">推蹬準備期</text>
-
-        <rect x="584" y="12" width="226" height="34" rx="8" fill="#C47B4E"/>
-        <text x="697" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">擺盪跨步期（淨空不絆倒）</text>
-
-        <g font-size="11.5" text-anchor="middle">
-          <rect x="10" y="58" width="68" height="84" rx="8" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
-          <text x="44" y="79" font-weight="800" fill="#1E4441">① IC</text>
-          <text x="44" y="97" fill="#1F2825">初期著地</text>
-          <text x="44" y="114" font-size="10.5" fill="#55615C">腳跟碰地</text>
-          <text x="44" y="131" font-size="10" fill="#2B5D5A">0–2%</text>
-
-          <rect x="85" y="58" width="70" height="84" rx="8" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
-          <text x="120" y="79" font-weight="800" fill="#1E4441">② LR</text>
-          <text x="120" y="97" fill="#1F2825">承重反應</text>
-          <text x="120" y="114" font-size="10.5" fill="#55615C">膝微彎吸震</text>
-          <text x="120" y="131" font-size="10" fill="#2B5D5A">0–12%</text>
-
-          <rect x="163" y="58" width="142" height="84" rx="8" fill="#EBF3F2" stroke="#3B7A75" stroke-width="1.5"/>
-          <text x="234" y="79" font-weight="800" fill="#1E4441">③ MSt 站立中期</text>
-          <text x="234" y="98" fill="#1F2825">單腳撐穩・小腿前傾</text>
-          <text x="234" y="115" font-size="10.5" fill="#55615C">臀中肌穩骨盆</text>
-          <text x="234" y="131" font-size="10" fill="#2B5D5A">12–31%</text>
-
-          <rect x="313" y="58" width="145" height="84" rx="8" fill="#EBF3F2" stroke="#3B7A75" stroke-width="1.5"/>
-          <text x="385" y="79" font-weight="800" fill="#1E4441">④ TSt 站立後期</text>
-          <text x="385" y="98" fill="#1F2825">腳跟離地・髖伸展</text>
-          <text x="385" y="115" font-size="10.5" fill="#55615C">拉長跟腱儲能</text>
-          <text x="385" y="131" font-size="10" fill="#2B5D5A">31–50%</text>
-
-          <rect x="466" y="58" width="110" height="84" rx="8" fill="#FBF3EA" stroke="#A85B32" stroke-width="2"/>
-          <text x="521" y="79" font-weight="800" fill="#854321">⑤ PSw</text>
-          <text x="521" y="97" fill="#1F2825">擺盪前期</text>
-          <text x="521" y="114" font-size="10.5" fill="#A85B32" font-weight="700">推蹬＋拉大腿</text>
-          <text x="521" y="131" font-size="10" fill="#A85B32">50–62%</text>
-
-          <rect x="584" y="58" width="70" height="84" rx="8" fill="#FBF3EA" stroke="#C47B4E" stroke-width="1.5"/>
-          <text x="619" y="79" font-weight="800" fill="#854321">⑥ ISw</text>
-          <text x="619" y="97" fill="#1F2825">擺盪初期</text>
-          <text x="619" y="114" font-size="10.5" fill="#55615C">膝彎約60°</text>
-          <text x="619" y="131" font-size="10" fill="#854321">62–75%</text>
-
-          <rect x="662" y="58" width="70" height="84" rx="8" fill="#FBF3EA" stroke="#C47B4E" stroke-width="1.5"/>
-          <text x="697" y="79" font-weight="800" fill="#854321">⑦ MSw</text>
-          <text x="697" y="97" fill="#1F2825">擺盪中期</text>
-          <text x="697" y="114" font-size="10.5" fill="#9B2C2C" font-weight="700">最易踢地</text>
-          <text x="697" y="131" font-size="10" fill="#854321">75–87%</text>
-
-          <rect x="740" y="58" width="70" height="84" rx="8" fill="#FBF3EA" stroke="#C47B4E" stroke-width="1.5"/>
-          <text x="775" y="79" font-weight="800" fill="#854321">⑧ TSw</text>
-          <text x="775" y="97" fill="#1F2825">擺盪後期</text>
-          <text x="775" y="114" font-size="10.5" fill="#55615C">伸膝減速</text>
-          <text x="775" y="131" font-size="10" fill="#854321">87–100%</text>
-        </g>
-
-        <rect x="10" y="158" width="566" height="28" rx="6" fill="#2B5D5A"/>
-        <text x="293" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">站立期 Stance Phase（約佔 60%）— 踩地承重・問題多半藏在這裡</text>
-        <rect x="584" y="158" width="226" height="28" rx="6" fill="#A85B32"/>
-        <text x="697" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">擺盪期 Swing（約 40%）</text>
-
-        <text x="410" y="212" text-anchor="middle" font-size="12" fill="#55615C">臨床心法：擺盪期（40%）跨不好，多半要先回頭檢查前面的站立期（60%）與 ⑤ 擺盪前期</text>
+      <svg viewBox="0 0 800 34" width="100%" style="display:block;margin:4px 0 8px;" aria-label="站立期60%與擺盪期40%比例條">
+        <rect x="0" y="3" width="495" height="26" rx="6" fill="#2B5D5A"/>
+        <text x="247" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">站立期 Stance Phase（約 60%：踩地承重・問題多半藏在這裡）</text>
+        <rect x="503" y="3" width="297" height="26" rx="6" fill="#A85B32"/>
+        <text x="651" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">擺盪期 Swing（約 40%：跨步淨空）</text>
       </svg>
-      <div class="svg-caption">步態週期四大階段 × Rancho 八時期全景時間軸（60% 站立期 vs. 40% 擺盪期）。</div>
+
+      <div class="gait-detail-panel">
+        <div class="gait-detail-head">
+          <span class="gait-detail-title">${cur.num} ${cur.name}（${cur.code}，${cur.pct}）｜${cur.stage}</span>
+          <button class="xlink-btn" type="button" data-jump-tab="m2" data-jump-sub="${cur.sub}" data-jump-label="${cur.stage}實戰">查看此階段實戰與影片 →</button>
+        </div>
+        <p style="margin:0 0 8px;font-size:14.5px;"><strong>這個瞬間在做什麼：</strong>${isTh ? cur.taskTh : cur.taskFm}</p>
+        ${isTh ? `
+          <div class="joint-pills">
+            ${cur.joints.map(j => `<span class="joint-pill">${j}</span>`).join("")}
+          </div>
+          <div class="muscle-grid">
+            <div class="muscle-box-active"><strong style="color:#C53030;">● 關鍵主力出力肌（紅圓標記）</strong><p style="margin:4px 0 0;">${cur.active}</p></div>
+            <div class="muscle-box-tight"><strong style="color:#5B4B8A;">■ 容易太緊／張力卡點（紫藍虛線標記）</strong><p style="margin:4px 0 0;">${cur.tight}</p></div>
+          </div>
+        ` : `
+          <div class="muscle-box-tight"><strong style="color:#5B4B8A;">家屬常見觀察警訊：</strong>${cur.fmRisk}</div>
+        `}
+      </div>
     </div>`;
   }
 
   function svgThreeRockers() {
     return `
     <div class="svg-figure">
-      <svg viewBox="0 0 760 185" width="100%" style="max-width:740px;height:auto;" aria-label="走路三支點滾動原理圖">
-        <rect x="10" y="12" width="225" height="160" rx="10" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.5"/>
-        <text x="122" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">① 腳跟滾動 Heel Rocker</text>
-        <line x1="35" y1="115" x2="210" y2="115" stroke="#55615C" stroke-width="2"/>
-        <line x1="95" y1="55" x2="108" y2="105" stroke="#2B5D5A" stroke-width="6" stroke-linecap="round"/>
-        <path d="M108,108 L158,92" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="108" cy="112" r="6" fill="#A85B32"/>
-        <path d="M135,76 Q155,84 156,104" fill="none" stroke="#A85B32" stroke-width="2"/>
-        <text x="122" y="138" text-anchor="middle" font-size="11.5" fill="#1F2825">著地吸震・腳掌平順放下</text>
-        <text x="122" y="156" text-anchor="middle" font-size="11" fill="#9B2C2C">最怕：小腿緊→腳尖先著地</text>
+      <svg viewBox="0 0 760 190" width="100%" style="max-width:740px;height:auto;" aria-label="走路三支點滾動原理圖">
+        <rect x="10" y="10" width="225" height="168" rx="10" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.5"/>
+        <text x="122" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">① 腳跟滾動 Heel Rocker</text>
+        <line x1="32" y1="118" x2="212" y2="118" stroke="#55615C" stroke-width="2"/>
+        <path d="M90,52 L106,108 L156,92" fill="none" stroke="#2B5D5A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="106" cy="113" r="6.5" fill="#C53030" stroke="#fff" stroke-width="1.5"/>
+        <path d="M136,74 Q158,82 158,106" fill="none" stroke="#C53030" stroke-width="2.5" stroke-dasharray="4 2"/>
+        <text x="122" y="142" text-anchor="middle" font-size="11.5" fill="#1F2825">腳跟著地為軸・脛前肌煞車貼地</text>
+        <text x="122" y="160" text-anchor="middle" font-size="11" fill="#5B4B8A" font-weight="700">最怕：小腿過緊→腳尖先著地</text>
 
-        <text x="250" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#A85B32">→</text>
+        <text x="250" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="#A85B32">→</text>
 
-        <rect x="267" y="12" width="225" height="160" rx="10" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.5"/>
-        <text x="379" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">② 腳踝滾動 Ankle Rocker</text>
-        <line x1="292" y1="115" x2="467" y2="115" stroke="#55615C" stroke-width="2"/>
-        <line x1="382" y1="52" x2="365" y2="106" stroke="#2B5D5A" stroke-width="6" stroke-linecap="round"/>
-        <line x1="365" y1="110" x2="420" y2="110" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="365" cy="107" r="6" fill="#A85B32"/>
-        <path d="M350,62 Q378,52 400,64" fill="none" stroke="#A85B32" stroke-width="2"/>
-        <text x="379" y="138" text-anchor="middle" font-size="11.5" fill="#1F2825">小腿前傾・身體越過腳踝</text>
-        <text x="379" y="156" text-anchor="middle" font-size="11" fill="#9B2C2C">最怕：比目魚肌緊→膝過伸</text>
+        <rect x="267" y="10" width="225" height="168" rx="10" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.5"/>
+        <text x="379" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">② 腳踝滾動 Ankle Rocker</text>
+        <line x1="289" y1="118" x2="469" y2="118" stroke="#55615C" stroke-width="2"/>
+        <path d="M385,50 L364,112 L422,112" fill="none" stroke="#2B5D5A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="364" cy="110" r="6.5" fill="#C53030" stroke="#fff" stroke-width="1.5"/>
+        <path d="M348,60 Q378,48 405,62" fill="none" stroke="#C53030" stroke-width="2.5" stroke-dasharray="4 2"/>
+        <text x="379" y="142" text-anchor="middle" font-size="11.5" fill="#1F2825">小腿平順前傾・身體越過腳踝</text>
+        <text x="379" y="160" text-anchor="middle" font-size="11" fill="#5B4B8A" font-weight="700">最怕：比目魚肌過緊→膝過伸</text>
 
-        <text x="507" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#A85B32">→</text>
+        <text x="507" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="#A85B32">→</text>
 
-        <rect x="524" y="12" width="225" height="160" rx="10" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.5"/>
-        <text x="636" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#A85B32">③ 前足滾動 Forefoot Rocker</text>
-        <line x1="549" y1="115" x2="724" y2="115" stroke="#55615C" stroke-width="2"/>
-        <line x1="652" y1="52" x2="622" y2="96" stroke="#A85B32" stroke-width="6" stroke-linecap="round"/>
-        <path d="M622,96 L675,110" stroke="#A85B32" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="674" cy="112" r="6" fill="#2B5D5A"/>
-        <text x="636" y="138" text-anchor="middle" font-size="11.5" fill="#1F2825">腳跟離地・大拇趾推蹬出發</text>
-        <text x="636" y="156" text-anchor="middle" font-size="11" fill="#9B2C2C">最怕：脛後肌緊→足內翻蹬不動</text>
+        <rect x="524" y="10" width="225" height="168" rx="10" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.5"/>
+        <text x="636" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#A85B32">③ 前足滾動 Forefoot Rocker</text>
+        <line x1="546" y1="118" x2="726" y2="118" stroke="#55615C" stroke-width="2"/>
+        <path d="M654,50 L620,98 L676,113" fill="none" stroke="#A85B32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="676" cy="113" r="6.5" fill="#C53030" stroke="#fff" stroke-width="1.5"/>
+        <text x="636" y="142" text-anchor="middle" font-size="11.5" fill="#1F2825">腳跟離地・大拇趾推蹬出發</text>
+        <text x="636" y="160" text-anchor="middle" font-size="11" fill="#5B4B8A" font-weight="700">最怕：脛後肌過緊→足內翻</text>
       </svg>
       <div class="svg-caption">走路「三支點滾動」原理（Three Rockers）：腳跟 → 腳踝 → 前足順暢滾動，任一支點卡死都會迫使上方膝蓋或骨盆代償。</div>
     </div>`;
   }
 
+  function stageToggleHtml(key, normLabel, abnLabel) {
+    const v = state.stageView[key] || "norm";
+    return `
+      <div class="fig-toggle-bar" role="group" aria-label="切換正常與中風偏離示意圖">
+        <button class="fig-toggle-btn ${v === "norm" ? "active-norm" : ""}" type="button" data-stage-key="${key}" data-stage-val="norm">✓ ${normLabel}</button>
+        <button class="fig-toggle-btn ${v === "abn" ? "active-abn" : ""}" type="button" data-stage-key="${key}" data-stage-val="abn">✗ ${abnLabel}</button>
+      </div>`;
+  }
+
+  function legendHtml() {
+    return `
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-dot" style="background:#2B5D5A;"></span>患側下肢</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#C9C3B8;"></span>健側下肢</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#C53030;"></span>主力出力肌（實線紅）</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#5B4B8A;border-radius:2px;"></span>過緊／張力卡點（紫藍虛線）</span>
+      </div>`;
+  }
+
   function svgKneeLanding() {
+    const isNorm = state.stageView.p21 === "norm";
     return `
     <div class="svg-figure">
-      <svg viewBox="0 0 680 205" width="100%" style="max-width:660px;height:auto;" aria-label="著地瞬間膝控制與低踏板對照圖">
-        <rect x="10" y="10" width="315" height="185" rx="10" fill="#F6FAF9" stroke="#C6D8D6"/>
-        <text x="167" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">✓ 正常避震：重心從腳跟順移腳尖</text>
-        <line x1="40" y1="162" x2="295" y2="162" stroke="#55615C" stroke-width="2"/>
-        <line x1="150" y1="52" x2="172" y2="104" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
-        <line x1="172" y1="104" x2="154" y2="156" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
-        <line x1="154" y1="158" x2="208" y2="158" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="172" cy="104" r="6" fill="#FFFFFF" stroke="#2B5D5A" stroke-width="2.5"/>
-        <line x1="184" y1="158" x2="158" y2="54" stroke="#276749" stroke-width="2.2" stroke-dasharray="5 3"/>
-        <text x="235" y="92" font-size="11.5" fill="#276749" font-weight="700">膝微彎約 15°</text>
-        <text x="235" y="109" font-size="11" fill="#55615C">股四頭肌離心吸震</text>
-        <text x="167" y="182" text-anchor="middle" font-size="11.5" fill="#2B5D5A">重心往前過 → 膝蓋自然微前移不鎖死</text>
+      ${stageToggleHtml("p21", "正常著地避震", "中風偏離：膝過伸／前足先踩")}
+      ${isNorm ? `
+      <svg viewBox="0 0 680 235" width="100%" style="max-width:660px;height:auto;" aria-label="正常著地避震力學圖">
+        <rect x="8" y="8" width="664" height="219" rx="12" fill="#F6FAF9" stroke="#C6D8D6"/>
+        <line x1="60" y1="192" x2="360" y2="192" stroke="#55615C" stroke-width="2"/>
+        <polyline points="185,96 155,142 128,182 146,190" fill="none" stroke="#C9C3B8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="194" cy="34" r="14" fill="#55615C"/>
+        <line x1="190" y1="50" x2="185" y2="96" stroke="#55615C" stroke-width="18" stroke-linecap="round"/>
+        <polyline points="185,96 212,142 198,188 242,190" fill="none" stroke="#2B5D5A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="212" cy="142" r="5" fill="#fff"/>
+        <!-- Active Red muscles: Quad & Tib Ant -->
+        <path d="M196,104 Q212,120 214,136" fill="none" stroke="#C53030" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M210,152 L203,180" fill="none" stroke="#C53030" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- GRF vector slightly behind knee -->
+        <line x1="224" y1="190" x2="194" y2="62" stroke="#2B5D5A" stroke-width="2.2" stroke-dasharray="6 4"/>
+        <line x1="192" y1="208" x2="252" y2="208" stroke="#A85B32" stroke-width="3"/>
+        <polygon points="256,208 246,202 246,214" fill="#A85B32"/>
+        <text x="224" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A85B32">重心由腳跟順移腳尖</text>
 
-        <rect x="355" y="10" width="315" height="185" rx="10" fill="#FDF2F2" stroke="#E5B8B8"/>
-        <text x="512" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9B2C2C">✗ 膝過伸鎖死：重心死壓腳跟／小腿緊</text>
-        <line x1="385" y1="162" x2="640" y2="162" stroke="#55615C" stroke-width="2"/>
-        <line x1="510" y1="52" x2="495" y2="105" stroke="#9B2C2C" stroke-width="7" stroke-linecap="round"/>
-        <line x1="495" y1="105" x2="515" y2="156" stroke="#9B2C2C" stroke-width="7" stroke-linecap="round"/>
-        <line x1="515" y1="158" x2="568" y2="158" stroke="#9B2C2C" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="495" cy="105" r="6" fill="#FFFFFF" stroke="#9B2C2C" stroke-width="2.5"/>
-        <line x1="525" y1="158" x2="525" y2="52" stroke="#9B2C2C" stroke-width="2.5" stroke-dasharray="5 3"/>
-        <text x="435" y="106" font-size="11.5" fill="#9B2C2C" font-weight="700">← 往後頂死</text>
-        <text x="580" y="92" font-size="11" fill="#9B2C2C">反作用力落膝前</text>
-        <text x="512" y="182" text-anchor="middle" font-size="11.5" fill="#9B2C2C">解法：放鬆比目魚肌＋低踏板重心移腳尖</text>
-      </svg>
-      <div class="svg-caption">承重反應（LR）力線對照：重心從腳跟移往腳尖時膝蓋自然微彎避震；死壓腳跟或小腿過緊會把膝蓋往後頂成膝過伸。</div>
+        <text x="385" y="46" font-size="15" font-weight="800" fill="#2B5D5A">✓ 正常著地：像避震器一樣接住體重</text>
+        <text x="385" y="76" font-size="13" font-weight="700" fill="#C53030">● 股四頭肌（主力出力・紅）</text>
+        <text x="398" y="96" font-size="12.5" fill="#1F2825">離心控制膝微彎約 15°，吸收衝擊不軟腳</text>
+        <text x="385" y="124" font-size="13" font-weight="700" fill="#C53030">● 脛前肌（主力出力・紅）</text>
+        <text x="398" y="144" font-size="12.5" fill="#1F2825">離心煞車讓腳掌慢速貼地，不啪一聲拍地</text>
+        <text x="385" y="174" font-size="12.5" font-weight="700" fill="#1E4441">關鍵力線：反作用力微落膝後 → 膝自然微前移</text>
+      </svg>` : `
+      <svg viewBox="0 0 680 235" width="100%" style="max-width:660px;height:auto;" aria-label="中風偏離膝過伸力學圖">
+        <rect x="8" y="8" width="664" height="219" rx="12" fill="#F4F1FA" stroke="#B8A9D6"/>
+        <line x1="60" y1="192" x2="360" y2="192" stroke="#55615C" stroke-width="2"/>
+        <polyline points="185,96 155,142 128,182 146,190" fill="none" stroke="#C9C3B8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="182" cy="34" r="14" fill="#55615C"/>
+        <line x1="184" y1="50" x2="185" y2="96" stroke="#55615C" stroke-width="18" stroke-linecap="round"/>
+        <polyline points="185,96 176,144 202,186 244,190" fill="none" stroke="#2B5D5A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="176" cy="144" r="5" fill="#fff"/>
+        <!-- Purple-Blue tight calf pulling tibia back (dashed) -->
+        <path d="M180,154 Q188,170 198,182" fill="none" stroke="#5B4B8A" stroke-width="7.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+        <line x1="216" y1="190" x2="216" y2="62" stroke="#5B4B8A" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <line x1="168" y1="144" x2="136" y2="144" stroke="#5B4B8A" stroke-width="3"/>
+        <polygon points="130,144 140,138 140,150" fill="#5B4B8A"/>
+        <text x="112" y="132" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5B4B8A">往後頂死</text>
+
+        <text x="385" y="46" font-size="15" font-weight="800" fill="#4A3B75">✗ 偏離：膝過伸鎖死（Back Knee）</text>
+        <text x="385" y="76" font-size="13" font-weight="700" fill="#5B4B8A">■ 比目魚肌／小腿後側過緊（紫藍虛線）</text>
+        <text x="398" y="96" font-size="12.5" fill="#1F2825">造成腳尖先著地，把小腿與膝蓋往後推</text>
+        <text x="385" y="124" font-size="13" font-weight="700" fill="#5B4B8A">■ 重心死壓在腳跟不敢前移</text>
+        <text x="398" y="144" font-size="12.5" fill="#1F2825">反作用力（紫虛線）落膝前，把膝蓋卡死</text>
+        <text x="385" y="174" font-size="12.5" font-weight="700" fill="#2B5D5A">介入重點：抑制比目魚肌＋低踏板練重心移腳尖</text>
+      </svg>`}
+      ${legendHtml()}
     </div>`;
   }
 
   function svgPelvisAnkle() {
+    const isNorm = state.stageView.p22 === "norm";
     return `
     <div class="svg-figure">
-      <svg viewBox="0 0 680 195" width="100%" style="max-width:660px;height:auto;" aria-label="單腳支撐骨盆穩定與小腿前傾圖">
-        <rect x="10" y="10" width="315" height="175" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
-        <text x="167" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">③ 站立中期：臀中肌撐穩骨盆</text>
-        <line x1="55" y1="84" x2="145" y2="84" stroke="#2B5D5A" stroke-width="6" stroke-linecap="round"/>
-        <line x1="72" y1="84" x2="72" y2="152" stroke="#2B5D5A" stroke-width="6" stroke-linecap="round"/>
-        <line x1="128" y1="84" x2="128" y2="132" stroke="#99A8A3" stroke-width="5" stroke-dasharray="4 3"/>
-        <text x="100" y="68" text-anchor="middle" font-size="11.5" fill="#276749" font-weight="700">✓ 骨盆水平</text>
-        <text x="100" y="170" text-anchor="middle" font-size="11" fill="#55615C">臀中肌有力撐住</text>
+      ${stageToggleHtml("p22", "正常單腳支撐＋髖伸展", "中風偏離：骨盆下墜／折腰鎖膝")}
+      ${isNorm ? `
+      <svg viewBox="0 0 680 225" width="100%" style="max-width:660px;height:auto;" aria-label="正常單腳支撐與髖伸展圖">
+        <rect x="8" y="8" width="320" height="209" rx="12" fill="#F6FAF9" stroke="#C6D8D6"/>
+        <text x="168" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">正面（③ 站立中期）：骨盆水平</text>
+        <line x1="65" y1="188" x2="270" y2="188" stroke="#55615C" stroke-width="2"/>
+        <circle cx="168" cy="54" r="11" fill="#55615C"/>
+        <rect x="148" y="68" width="40" height="44" rx="10" fill="#55615C"/>
+        <line x1="138" y1="114" x2="198" y2="114" stroke="#2B5D5A" stroke-width="9" stroke-linecap="round"/>
+        <line x1="146" y1="116" x2="146" y2="186" stroke="#2B5D5A" stroke-width="11" stroke-linecap="round"/>
+        <line x1="190" y1="116" x2="190" y2="168" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round"/>
+        <!-- Active Red Glute Med -->
+        <path d="M135,104 Q130,118 138,130" fill="none" stroke="#C53030" stroke-width="6.5" stroke-linecap="round"/>
+        <text x="70" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C53030">臀中肌出力</text>
+        <text x="168" y="206" text-anchor="middle" font-size="11.5" fill="#1E4441">骨盆平穩不掉 → 好腳安心跨大步</text>
 
-        <line x1="190" y1="78" x2="280" y2="104" stroke="#9B2C2C" stroke-width="6" stroke-linecap="round"/>
-        <line x1="205" y1="82" x2="205" y2="152" stroke="#9B2C2C" stroke-width="6" stroke-linecap="round"/>
-        <line x1="265" y1="100" x2="265" y2="146" stroke="#C79999" stroke-width="5" stroke-dasharray="4 3"/>
-        <text x="238" y="68" text-anchor="middle" font-size="11.5" fill="#9B2C2C" font-weight="700">✗ 骨盆下墜</text>
-        <text x="238" y="170" text-anchor="middle" font-size="11" fill="#9B2C2C">患腳撐不住→健腳跨短</text>
+        <rect x="348" y="8" width="324" height="209" rx="12" fill="#F6FAF9" stroke="#C6D8D6"/>
+        <text x="510" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">側面（④ 站立後期）：小腿前傾→髖伸展</text>
+        <line x1="380" y1="188" x2="640" y2="188" stroke="#55615C" stroke-width="2"/>
+        <polyline points="518,100 546,144 568,184 592,182" fill="none" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="524" cy="48" r="11" fill="#55615C"/>
+        <line x1="522" y1="62" x2="518" y2="100" stroke="#55615C" stroke-width="15" stroke-linecap="round"/>
+        <polyline points="518,100 492,144 468,180 498,188" fill="none" stroke="#2B5D5A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Active Red core & soleus -->
+        <line x1="528" y1="74" x2="526" y2="96" stroke="#C53030" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="478" y1="154" x2="466" y2="176" stroke="#C53030" stroke-width="5.5" stroke-linecap="round"/>
+        <text x="424" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A85B32">髖伸展 10–20°</text>
+        <text x="585" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C53030">核心出力穩腰</text>
+        <text x="510" y="206" text-anchor="middle" font-size="11.5" fill="#1E4441">跟腱拉長儲能，準備推蹬出發</text>
+      </svg>` : `
+      <svg viewBox="0 0 680 225" width="100%" style="max-width:660px;height:auto;" aria-label="中風偏離骨盆下墜與折腰代償圖">
+        <rect x="8" y="8" width="320" height="209" rx="12" fill="#F4F1FA" stroke="#B8A9D6"/>
+        <text x="168" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4A3B75">正面偏離：骨盆下墜／身體歪向患側</text>
+        <line x1="65" y1="188" x2="270" y2="188" stroke="#55615C" stroke-width="2"/>
+        <circle cx="145" cy="56" r="11" fill="#55615C"/>
+        <line x1="148" y1="68" x2="162" y2="112" stroke="#55615C" stroke-width="22" stroke-linecap="round"/>
+        <line x1="138" y1="106" x2="198" y2="128" stroke="#5B4B8A" stroke-width="9" stroke-linecap="round"/>
+        <line x1="146" y1="110" x2="146" y2="186" stroke="#2B5D5A" stroke-width="11" stroke-linecap="round"/>
+        <line x1="190" y1="126" x2="190" y2="180" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round"/>
+        <text x="235" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B4B8A">↓ 骨盆掉落</text>
+        <text x="168" y="206" text-anchor="middle" font-size="11.5" fill="#4A3B75">臀中肌無力→健側腳被迫提早落地</text>
 
-        <rect x="355" y="10" width="315" height="175" rx="10" fill="#F6FAF9" stroke="#C6D8D6"/>
-        <text x="512" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">④ 站立後期：小腿前傾 → 帶出髖伸展</text>
-        <line x1="395" y1="152" x2="635" y2="152" stroke="#55615C" stroke-width="2"/>
-        <line x1="535" y1="50" x2="528" y2="92" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
-        <line x1="528" y1="92" x2="482" y2="144" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
-        <line x1="482" y1="144" x2="522" y2="150" stroke="#A85B32" stroke-width="7" stroke-linecap="round"/>
-        <text x="578" y="75" font-size="11.5" fill="#2B5D5A" font-weight="700">核心穩・不折腰</text>
-        <text x="415" y="115" font-size="11.5" fill="#A85B32" font-weight="700">髖伸展 10–20°</text>
-        <text x="512" y="172" text-anchor="middle" font-size="11.5" fill="#1E4441">腳踝背屈 10° 儲能，為下一步推蹬做準備</text>
-      </svg>
-      <div class="svg-caption">站立中期（MSt）至站立後期（TSt）兩大關鍵：正面靠臀中肌防骨盆下墜；側面靠小腿前傾順暢帶出髖伸展與跟腱儲能。</div>
+        <rect x="348" y="8" width="324" height="209" rx="12" fill="#F4F1FA" stroke="#B8A9D6"/>
+        <text x="510" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4A3B75">側面偏離：髖伸不出→折腰／短步</text>
+        <line x1="380" y1="188" x2="640" y2="188" stroke="#55615C" stroke-width="2"/>
+        <polyline points="505,102 522,146 534,186 556,188" fill="none" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="496" cy="48" r="11" fill="#55615C"/>
+        <path d="M498,62 Q514,82 505,102" fill="none" stroke="#5B4B8A" stroke-width="15" stroke-linecap="round"/>
+        <polyline points="505,102 496,144 484,184 514,188" fill="none" stroke="#2B5D5A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Tight purple-blue hip flexor dashed -->
+        <line x1="510" y1="106" x2="504" y2="134" stroke="#5B4B8A" stroke-width="7" stroke-dasharray="5 3" stroke-linecap="round"/>
+        <text x="436" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B4B8A">折腰代償 →</text>
+        <text x="582" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B4B8A">髖屈肌過緊</text>
+        <text x="510" y="206" text-anchor="middle" font-size="11.5" fill="#4A3B75">解法：解背屈＋促通臀肌核心不折腰</text>
+      </svg>`}
+      ${legendHtml()}
     </div>`;
   }
 
   function svgPushPullTowel() {
+    const isNorm = state.stageView.p23 === "norm";
     return `
     <div class="svg-figure">
-      <svg viewBox="0 0 680 195" width="100%" style="max-width:660px;height:auto;" aria-label="擺盪前期推蹬拉動雙引擎與毛巾回饋圖">
-        <rect x="10" y="10" width="320" height="175" rx="10" fill="#FBF3EA" stroke="#E7CEB5"/>
-        <text x="170" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#854321">雙引擎啟動屈膝（不靠小腿硬勾）</text>
-        <line x1="35" y1="152" x2="305" y2="152" stroke="#55615C" stroke-width="2"/>
-        <line x1="155" y1="54" x2="188" y2="104" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
-        <line x1="188" y1="104" x2="145" y2="142" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
-        <line x1="145" y1="142" x2="188" y2="150" stroke="#A85B32" stroke-width="7" stroke-linecap="round"/>
-        <text x="240" y="80" font-size="11.5" fill="#2B5D5A" font-weight="700">② Pull-off →</text>
-        <text x="240" y="96" font-size="10.5" fill="#55615C">髂腰肌往前帶大腿</text>
-        <text x="72" y="132" font-size="11.5" fill="#A85B32" font-weight="700">① Push-off ↗</text>
-        <text x="72" y="147" font-size="10.5" fill="#55615C">大拇趾側輕蹬</text>
-        <text x="170" y="174" text-anchor="middle" font-size="11" fill="#9B2C2C">警示：股直肌太緊會把膝蓋扯直 → 被迫劃圈</text>
+      ${stageToggleHtml("p23", "正常推蹬＋自然屈膝", "中風偏離：足內翻＋股直肌扯直")}
+      ${isNorm ? `
+      <svg viewBox="0 0 680 225" width="100%" style="max-width:660px;height:auto;" aria-label="正常擺盪前期推蹬拉動圖">
+        <rect x="8" y="8" width="664" height="210" rx="12" fill="#FBF3EA" stroke="#E7CEB5"/>
+        <line x1="50" y1="186" x2="365" y2="186" stroke="#55615C" stroke-width="2"/>
+        <polyline points="205,94 234,138 232,184 268,186" fill="none" stroke="#C9C3B8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="212" cy="36" r="13" fill="#55615C"/>
+        <line x1="210" y1="52" x2="205" y2="94" stroke="#55615C" stroke-width="17" stroke-linecap="round"/>
+        <polyline points="205,94 218,136 172,168 198,184" fill="none" stroke="#2B5D5A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="218" cy="136" r="5" fill="#fff"/>
+        <rect x="148" y="176" width="42" height="10" rx="3" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
+        <text x="169" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B5D5A">毛巾回饋位置</text>
+        <!-- Active Red muscles: iliopsoas & calf/peroneals -->
+        <path d="M214,96 L224,122" fill="none" stroke="#C53030" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M180,152 L170,166" fill="none" stroke="#C53030" stroke-width="6.5" stroke-linecap="round"/>
+        <line x1="226" y1="136" x2="260" y2="136" stroke="#C53030" stroke-width="3"/>
+        <polygon points="266,136 256,130 256,142" fill="#C53030"/>
 
-        <rect x="350" y="10" width="320" height="175" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
-        <text x="510" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">超實用設定：後腳跟墊折疊毛巾</text>
-        <line x1="375" y1="150" x2="645" y2="150" stroke="#55615C" stroke-width="2"/>
-        <rect x="415" y="138" width="52" height="12" rx="4" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
-        <text x="441" y="147" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E4441">毛巾</text>
-        <line x1="455" y1="72" x2="442" y2="122" stroke="#A85B32" stroke-width="7" stroke-linecap="round"/>
-        <line x1="442" y1="122" x2="495" y2="146" stroke="#A85B32" stroke-width="7" stroke-linecap="round"/>
-        <line x1="565" y1="72" x2="565" y2="144" stroke="#7A8A85" stroke-width="6" stroke-linecap="round"/>
-        <line x1="565" y1="146" x2="610" y2="136" stroke="#7A8A85" stroke-width="6" stroke-linecap="round"/>
-        <text x="598" y="122" text-anchor="middle" font-size="10.5" fill="#55615C">前腳尖微勾</text>
-        <text x="442" y="114" text-anchor="middle" font-size="11" fill="#A85B32" font-weight="700">↓ 慢放踩毛巾</text>
-        <text x="510" y="174" text-anchor="middle" font-size="11.5" fill="#2B5D5A">解決後腳視線死角＋大拇趾側承重不內翻</text>
-      </svg>
-      <div class="svg-caption">擺盪前期（PSw）Push-off × Pull-off 雙引擎機制與後腳跟墊毛巾回饋設定。</div>
+        <text x="385" y="44" font-size="15" font-weight="800" fill="#854321">✓ 雙引擎啟動：膝蓋自動自然彎曲</text>
+        <text x="385" y="76" font-size="13" font-weight="700" fill="#C53030">① 足部推蹬 Push-off（主力・紅）</text>
+        <text x="398" y="96" font-size="12.5" fill="#1F2825">小腿三頭肌＋腓骨肌由大拇趾側輕蹬</text>
+        <text x="385" y="126" font-size="13" font-weight="700" fill="#C53030">② 髖屈肌拉動 Pull-off（主力・紅）</text>
+        <text x="398" y="146" font-size="12.5" fill="#1F2825">髂腰肌帶動大腿前加速，小腿因慣性彎曲</text>
+        <text x="385" y="178" font-size="12.5" font-weight="700" fill="#2B5D5A">練習神隊友：後腳跟墊毛巾練慢放＋大拇趾推蹬</text>
+      </svg>` : `
+      <svg viewBox="0 0 680 225" width="100%" style="max-width:660px;height:auto;" aria-label="中風偏離足內翻與股直肌扯直圖">
+        <rect x="8" y="8" width="664" height="210" rx="12" fill="#F4F1FA" stroke="#B8A9D6"/>
+        <line x1="50" y1="186" x2="365" y2="186" stroke="#55615C" stroke-width="2"/>
+        <polyline points="205,94 234,138 232,184 268,186" fill="none" stroke="#C9C3B8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="204" cy="36" r="13" fill="#55615C"/>
+        <line x1="205" y1="52" x2="205" y2="94" stroke="#55615C" stroke-width="17" stroke-linecap="round"/>
+        <polyline points="205,94 185,140 164,182 184,186" fill="none" stroke="#2B5D5A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Tight purple-blue overactive rectus femoris -->
+        <line x1="210" y1="100" x2="193" y2="138" stroke="#5B4B8A" stroke-width="7.5" stroke-dasharray="5 3" stroke-linecap="round"/>
+        <circle cx="174" cy="182" r="9" fill="none" stroke="#5B4B8A" stroke-width="3" stroke-dasharray="4 2"/>
+        <text x="120" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B4B8A">股直肌扯直膝蓋</text>
+        <text x="114" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B4B8A">足內翻偏小趾</text>
+
+        <text x="385" y="44" font-size="15" font-weight="800" fill="#4A3B75">✗ 偏離：劃圈步態的隱形起點</text>
+        <text x="385" y="76" font-size="13" font-weight="700" fill="#5B4B8A">■ 脛後肌過緊＋腓骨肌無力（紫藍虛線）</text>
+        <text x="398" y="96" font-size="12.5" fill="#1F2825">一想推蹬就翻向小趾外側，完全使不上力</text>
+        <text x="385" y="126" font-size="13" font-weight="700" fill="#5B4B8A">■ 股直肌過度活躍（紫藍虛線）</text>
+        <text x="398" y="146" font-size="12.5" fill="#1F2825">太用力想抬腿反而把膝蓋扯直，被迫劃圈</text>
+        <text x="385" y="178" font-size="12.5" font-weight="700" fill="#2B5D5A">介入重點：防內翻推蹬＋側臥「一半力氣」輕彎</text>
+      </svg>`}
+      ${legendHtml()}
     </div>`;
   }
 
   function svgSwingClearance() {
+    const isNorm = state.stageView.p24 === "norm";
     return `
     <div class="svg-figure">
-      <svg viewBox="0 0 680 185" width="100%" style="max-width:660px;height:auto;" aria-label="擺盪期足尖淨空三環節圖">
-        <line x1="25" y1="145" x2="655" y2="145" stroke="#55615C" stroke-width="2"/>
-        <rect x="20" y="12" width="195" height="118" rx="10" fill="#FBF3EA" stroke="#E7CEB5"/>
-        <text x="117" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#854321">⑥ 擺盪初期 ISw</text>
-        <text x="117" y="58" text-anchor="middle" font-size="12" fill="#1F2825">膝屈曲達最高（約 60°）</text>
-        <text x="117" y="78" text-anchor="middle" font-size="11.5" fill="#55615C">縮短腿長、腳尖離地</text>
-        <text x="117" y="106" text-anchor="middle" font-size="11" fill="#9B2C2C" font-weight="700">卡點：股直肌緊→僵硬膝</text>
+      ${stageToggleHtml("p24", "正常淨空跨步（ISw→TSw）", "中風偏離：僵硬膝劃圈／垂足拖地")}
+      ${isNorm ? `
+      <svg viewBox="0 0 680 225" width="100%" style="max-width:660px;height:auto;" aria-label="正常擺盪跨步圖">
+        <rect x="8" y="8" width="664" height="210" rx="12" fill="#F6FAF9" stroke="#C6D8D6"/>
+        <line x1="35" y1="184" x2="645" y2="184" stroke="#55615C" stroke-width="2"/>
 
-        <text x="230" y="75" text-anchor="middle" font-size="18" font-weight="700" fill="#A85B32">→</text>
+        <text x="120" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#2B5D5A">⑥ 擺盪初期：膝彎約 60°</text>
+        <polyline points="115,96 115,182 142,184" fill="none" stroke="#C9C3B8" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="118" cy="48" r="10" fill="#55615C"/>
+        <line x1="117" y1="60" x2="115" y2="96" stroke="#55615C" stroke-width="14" stroke-linecap="round"/>
+        <polyline points="115,96 138,132 104,158 122,166" fill="none" stroke="#2B5D5A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="125" y1="100" x2="136" y2="122" stroke="#C53030" stroke-width="5.5" stroke-linecap="round"/>
+        <text x="120" y="204" text-anchor="middle" font-size="11.5" fill="#C53030" font-weight="700">髂腰肌出力前拉</text>
 
-        <rect x="244" y="12" width="195" height="118" rx="10" fill="#FDF2F2" stroke="#E5B8B8"/>
-        <text x="341" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#9B2C2C">⑦ 擺盪中期 MSw</text>
-        <text x="341" y="58" text-anchor="middle" font-size="12" fill="#1F2825" font-weight="700">足尖離地僅 1–2 公分！</text>
-        <text x="341" y="78" text-anchor="middle" font-size="11.5" fill="#55615C">脛前肌勾腳＋健側臀中肌撐穩</text>
-        <text x="341" y="106" text-anchor="middle" font-size="11" fill="#9B2C2C" font-weight="700">卡點：垂足拖地・健側彎腰壓拐</text>
+        <text x="225" y="122" text-anchor="middle" font-size="20" font-weight="700" fill="#A85B32">→</text>
 
-        <text x="453" y="75" text-anchor="middle" font-size="18" font-weight="700" fill="#A85B32">→</text>
+        <text x="340" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#2B5D5A">⑦ 擺盪中期：足尖淨空 1–2 cm</text>
+        <polyline points="335,96 335,182 362,184" fill="none" stroke="#C9C3B8" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="338" cy="48" r="10" fill="#55615C"/>
+        <line x1="337" y1="60" x2="335" y2="96" stroke="#55615C" stroke-width="14" stroke-linecap="round"/>
+        <polyline points="335,96 364,128 348,168 374,166" fill="none" stroke="#2B5D5A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="358" y1="142" x2="352" y2="164" stroke="#C53030" stroke-width="5.5" stroke-linecap="round"/>
+        <text x="340" y="204" text-anchor="middle" font-size="11.5" fill="#C53030" font-weight="700">脛前肌出力勾腳</text>
 
-        <rect x="466" y="12" width="195" height="118" rx="10" fill="#EBF3F2" stroke="#C6D8D6"/>
-        <text x="563" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#2B5D5A">⑧ 擺盪後期 TSw</text>
-        <text x="563" y="58" text-anchor="middle" font-size="12" fill="#1F2825">小腿伸直・膕旁肌減速</text>
-        <text x="563" y="78" text-anchor="middle" font-size="11.5" fill="#55615C">腳跟對準地面準備再次著地</text>
-        <text x="563" y="106" text-anchor="middle" font-size="11" fill="#9B2C2C" font-weight="700">卡點：膕旁肌緊→步幅變短</text>
+        <text x="455" y="122" text-anchor="middle" font-size="20" font-weight="700" fill="#A85B32">→</text>
 
-        <text x="340" y="170" text-anchor="middle" font-size="11.5" fill="#55615C">垂足造成絆倒風險時，採「運動療法＋電刺激（FES）＋個別化護具（AFO）」三軌並進</text>
+        <text x="560" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#2B5D5A">⑧ 擺盪後期：伸膝減速</text>
+        <polyline points="550,96 532,140 518,180 542,184" fill="none" stroke="#C9C3B8" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="554" cy="48" r="10" fill="#55615C"/>
+        <line x1="552" y1="60" x2="550" y2="96" stroke="#55615C" stroke-width="14" stroke-linecap="round"/>
+        <polyline points="550,96 574,134 596,174 614,166" fill="none" stroke="#2B5D5A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="554" y1="108" x2="566" y2="132" stroke="#C53030" stroke-width="5.5" stroke-linecap="round"/>
+        <text x="560" y="204" text-anchor="middle" font-size="11.5" fill="#C53030" font-weight="700">膕旁肌離心煞車</text>
+      </svg>` : `
+      <svg viewBox="0 0 680 225" width="100%" style="max-width:660px;height:auto;" aria-label="中風偏離劃圈與垂足拖地圖">
+        <rect x="8" y="8" width="664" height="210" rx="12" fill="#F4F1FA" stroke="#B8A9D6"/>
+        <line x1="45" y1="184" x2="350" y2="184" stroke="#55615C" stroke-width="2"/>
+        <polyline points="165,96 165,182 192,184" fill="none" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="152" cy="40" r="12" fill="#55615C"/>
+        <line x1="156" y1="54" x2="165" y2="96" stroke="#55615C" stroke-width="16" stroke-linecap="round"/>
+        <polyline points="165,96 196,138 220,176 242,184" fill="none" stroke="#2B5D5A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Purple-Blue tight rectus femoris & drop foot -->
+        <line x1="176" y1="102" x2="196" y2="130" stroke="#5B4B8A" stroke-width="6.5" stroke-dasharray="5 3" stroke-linecap="round"/>
+        <path d="M180,172 Q250,152 246,184" fill="none" stroke="#5B4B8A" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <text x="278" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B4B8A">往外甩（劃圈）</text>
+        <text x="242" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B4B8A">腳尖下垂擦地</text>
+
+        <text x="380" y="44" font-size="15" font-weight="800" fill="#4A3B75">✗ 偏離：僵硬膝劃圈 ＋ 垂足拖地</text>
+        <text x="380" y="76" font-size="13" font-weight="700" fill="#5B4B8A">■ 股直肌過緊＋脛前肌無力（紫藍虛線）</text>
+        <text x="393" y="96" font-size="12.5" fill="#1F2825">膝彎不夠又勾不起腳尖，被迫抬骨盆劃圈</text>
+        <text x="380" y="126" font-size="13" font-weight="700" fill="#5B4B8A">■ 健側彎腰死壓拐杖</text>
+        <text x="393" y="146" font-size="12.5" fill="#1F2825">身體歪向好邊反而放大患側劃圈幅度</text>
+        <text x="380" y="178" font-size="12.5" font-weight="700" fill="#2B5D5A">介入：運動＋FES＋AFO 三軌、貼地滑步、調健側軀幹</text>
+      </svg>`}
+      ${legendHtml()}
+    </div>`;
+  }
+
+  /* 7 Dedicated Abnormal Gait Vector Diagrams for M3 */
+  function svgAbnormalGait(key) {
+    const map = {
+      circ: `
+        <svg viewBox="0 0 640 190" width="100%" style="max-width:620px;height:auto;" aria-label="劃圈步態與提髖向量圖">
+          <rect x="6" y="6" width="628" height="178" rx="10" fill="#FCFBF8" stroke="#E5DDD0"/>
+          <!-- Left: Front view hip hike + cane lean -->
+          <text x="155" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4A3B75">正面：抬骨盆＋健側撐拐歪斜</text>
+          <line x1="60" y1="164" x2="250" y2="164" stroke="#55615C" stroke-width="1.8"/>
+          <circle cx="132" cy="48" r="10" fill="#55615C"/>
+          <line x1="134" y1="60" x2="148" y2="96" stroke="#55615C" stroke-width="18" stroke-linecap="round"/>
+          <!-- Cane on healthy side (viewer left) -->
+          <line x1="106" y1="88" x2="96" y2="164" stroke="#A85B32" stroke-width="4" stroke-linecap="round"/>
+          <line x1="128" y1="98" x2="176" y2="86" stroke="#5B4B8A" stroke-width="8" stroke-linecap="round"/>
+          <line x1="134" y1="100" x2="134" y2="162" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round"/>
+          <line x1="172" y1="88" x2="196" y2="152" stroke="#2B5D5A" stroke-width="10" stroke-linecap="round"/>
+          <text x="202" y="78" font-size="11" font-weight="700" fill="#5B4B8A">↑ 提髖代償</text>
+
+          <!-- Right: Top-down circumduction arc -->
+          <text x="465" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4A3B75">俯視軌跡：患側腳向外畫大圓弧</text>
+          <line x1="425" y1="158" x2="425" y2="44" stroke="#D5CCC0" stroke-width="2" stroke-dasharray="4 4"/>
+          <ellipse cx="412" cy="112" rx="10" ry="18" fill="#C9C3B8"/>
+          <text x="380" y="116" font-size="11" fill="#55615C">健側腳</text>
+          <path d="M446,154 Q525,104 446,52" fill="none" stroke="#5B4B8A" stroke-width="4" stroke-dasharray="6 4"/>
+          <polygon points="442,50 454,50 448,60" fill="#5B4B8A"/>
+          <ellipse cx="496" cy="104" rx="10" ry="18" fill="#2B5D5A"/>
+          <text x="546" y="108" font-size="11.5" font-weight="700" fill="#5B4B8A">繞外弧前進</text>
+        </svg>`,
+      stiff: `
+        <svg viewBox="0 0 640 185" width="100%" style="max-width:620px;height:auto;" aria-label="僵硬膝步態向量圖">
+          <rect x="6" y="6" width="628" height="173" rx="10" fill="#FCFBF8" stroke="#E5DDD0"/>
+          <line x1="40" y1="160" x2="310" y2="160" stroke="#55615C" stroke-width="1.8"/>
+          <polyline points="175,86 175,158 202,160" fill="none" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="178" cy="36" r="12" fill="#55615C"/>
+          <line x1="177" y1="50" x2="175" y2="86" stroke="#55615C" stroke-width="16" stroke-linecap="round"/>
+          <!-- Stiff straight swing leg -->
+          <polyline points="175,86 196,124 218,158 242,160" fill="none" stroke="#2B5D5A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Purple-blue overactive rectus femoris -->
+          <line x1="184" y1="90" x2="202" y2="122" stroke="#5B4B8A" stroke-width="7" stroke-dasharray="5 3" stroke-linecap="round"/>
+          <text x="242" y="108" font-size="11.5" font-weight="700" fill="#5B4B8A">← 股直肌過度緊繃</text>
+          <text x="350" y="56" font-size="14" font-weight="800" fill="#4A3B75">僵硬膝（Stiff-Knee Gait）特徵</text>
+          <text x="350" y="84" font-size="12.5" fill="#1F2825">• 擺盪初期膝屈曲遠小於正常的 60°</text>
+          <text x="350" y="108" font-size="12.5" fill="#1F2825">• 前期鎖膝＋推蹬不足＋股直肌扯直</text>
+          <text x="350" y="132" font-size="12.5" fill="#2B5D5A" font-weight="700">→ 優先回溯 ⑤ 擺盪前期（毛巾推蹬＋側臥輕彎）</text>
+        </svg>`,
+      backknee: `
+        <svg viewBox="0 0 640 185" width="100%" style="max-width:620px;height:auto;" aria-label="支撐期膝過伸向量圖">
+          <rect x="6" y="6" width="628" height="173" rx="10" fill="#FCFBF8" stroke="#E5DDD0"/>
+          <line x1="40" y1="160" x2="310" y2="160" stroke="#55615C" stroke-width="1.8"/>
+          <polyline points="175,86 148,128 126,156 144,160" fill="none" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="174" cy="36" r="12" fill="#55615C"/>
+          <line x1="175" y1="50" x2="175" y2="86" stroke="#55615C" stroke-width="16" stroke-linecap="round"/>
+          <polyline points="175,86 164,124 190,156 226,160" fill="none" stroke="#2B5D5A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M168,132 Q178,146 186,154" fill="none" stroke="#5B4B8A" stroke-width="7" stroke-dasharray="5 3" stroke-linecap="round"/>
+          <line x1="202" y1="160" x2="202" y2="54" stroke="#5B4B8A" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <text x="118" y="122" font-size="11.5" font-weight="800" fill="#5B4B8A">← 膝反折</text>
+          <text x="350" y="56" font-size="14" font-weight="800" fill="#4A3B75">支撐期膝過伸（Back Knee）特徵</text>
+          <text x="350" y="84" font-size="12.5" fill="#1F2825">• 比目魚肌過緊（紫藍虛線）或重心死壓腳跟</text>
+          <text x="350" y="108" font-size="12.5" fill="#1F2825">• 反作用力線落膝前，逼出膝關節向後鎖死</text>
+          <text x="350" y="132" font-size="12.5" fill="#2B5D5A" font-weight="700">→ 優先回溯 ② 承重反應（抑制比目魚肌＋重心移腳尖）</text>
+        </svg>`,
+      buckle: `
+        <svg viewBox="0 0 640 185" width="100%" style="max-width:620px;height:auto;" aria-label="支撐期軟腳向量圖">
+          <rect x="6" y="6" width="628" height="173" rx="10" fill="#FCFBF8" stroke="#E5DDD0"/>
+          <line x1="40" y1="160" x2="310" y2="160" stroke="#55615C" stroke-width="1.8"/>
+          <polyline points="175,98 148,134 126,158 144,160" fill="none" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="184" cy="48" r="12" fill="#55615C"/>
+          <line x1="181" y1="62" x2="175" y2="98" stroke="#55615C" stroke-width="16" stroke-linecap="round"/>
+          <!-- Buckling knee forward/down -->
+          <polyline points="175,98 216,130 186,158 228,160" fill="none" stroke="#2B5D5A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Weak red quad dashed -->
+          <line x1="186" y1="100" x2="212" y2="122" stroke="#C53030" stroke-width="6" stroke-dasharray="4 4" stroke-linecap="round"/>
+          <text x="235" y="128" font-size="11.5" font-weight="800" fill="#C53030">↘ 突然塌陷</text>
+          <text x="350" y="56" font-size="14" font-weight="800" fill="#C53030">支撐期軟腳（Knee Buckling）特徵</text>
+          <text x="350" y="84" font-size="12.5" fill="#1F2825">• 股四頭肌（紅虛線）離心／向心抓不住微彎角度</text>
+          <text x="350" y="108" font-size="12.5" fill="#1F2825">• 跌倒高風險，須先排除疼痛抑制或本體覺不足</text>
+          <text x="350" y="132" font-size="12.5" fill="#2B5D5A" font-weight="700">→ 優先練踏板微彎承重（10–20°）＋鏡子視覺回饋</text>
+        </svg>`,
+      drop: `
+        <svg viewBox="0 0 640 185" width="100%" style="max-width:620px;height:auto;" aria-label="垂足與足內翻向量圖">
+          <rect x="6" y="6" width="628" height="173" rx="10" fill="#FCFBF8" stroke="#E5DDD0"/>
+          <line x1="35" y1="158" x2="315" y2="158" stroke="#55615C" stroke-width="1.8"/>
+          <!-- Side drop foot -->
+          <text x="110" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#4A3B75">側面：垂足擦地</text>
+          <polyline points="92,46 104,116 144,154" fill="none" stroke="#2B5D5A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="90" y1="74" x2="96" y2="110" stroke="#5B4B8A" stroke-width="6.5" stroke-dasharray="5 3" stroke-linecap="round"/>
+          <line x1="106" y1="74" x2="112" y2="108" stroke="#C53030" stroke-width="5" stroke-dasharray="3 4" stroke-linecap="round"/>
+          <text x="152" y="152" font-size="11" font-weight="700" fill="#5B4B8A">腳尖拖地</text>
+          <!-- Front inversion -->
+          <text x="255" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#4A3B75">正面：足內翻</text>
+          <line x1="255" y1="54" x2="255" y2="116" stroke="#2B5D5A" stroke-width="12" stroke-linecap="round"/>
+          <path d="M255,116 L236,144 L256,154" fill="none" stroke="#5B4B8A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="255" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#5B4B8A">外側著地易扭傷</text>
+
+          <text x="350" y="56" font-size="14" font-weight="800" fill="#4A3B75">垂足、足內翻與拍地特徵</text>
+          <text x="350" y="84" font-size="12.5" fill="#1F2825">• 脛前肌無力（紅虛線）＋小腿／脛後肌過緊（紫藍）</text>
+          <text x="350" y="108" font-size="12.5" fill="#1F2825">• 擺盪中期極易絆倒，著地瞬間足底啪一聲拍地</text>
+          <text x="350" y="132" font-size="12.5" fill="#2B5D5A" font-weight="700">→ 實證三軌並進：運動＋FES＋個別化 AFO</text>
+        </svg>`,
+      pelvis: `
+        <svg viewBox="0 0 640 185" width="100%" style="max-width:620px;height:auto;" aria-label="骨盆下墜與軀幹側傾向量圖">
+          <rect x="6" y="6" width="628" height="173" rx="10" fill="#FCFBF8" stroke="#E5DDD0"/>
+          <line x1="60" y1="162" x2="270" y2="162" stroke="#55615C" stroke-width="1.8"/>
+          <circle cx="142" cy="40" r="11" fill="#55615C"/>
+          <line x1="146" y1="52" x2="162" y2="94" stroke="#55615C" stroke-width="20" stroke-linecap="round"/>
+          <line x1="138" y1="90" x2="196" y2="112" stroke="#5B4B8A" stroke-width="9" stroke-linecap="round"/>
+          <line x1="146" y1="94" x2="146" y2="160" stroke="#2B5D5A" stroke-width="11" stroke-linecap="round"/>
+          <line x1="188" y1="110" x2="188" y2="152" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round"/>
+          <path d="M134,84 Q128,98 136,110" fill="none" stroke="#C53030" stroke-width="5.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+          <text x="234" y="116" font-size="11.5" font-weight="700" fill="#5B4B8A">↓ 健側下墜</text>
+          <text x="90" y="64" font-size="11" font-weight="700" fill="#5B4B8A">軀幹歪斜</text>
+
+          <text x="330" y="56" font-size="14" font-weight="800" fill="#4A3B75">骨盆下墜（Trendelenburg）特徵</text>
+          <text x="330" y="84" font-size="12.5" fill="#1F2825">• 支撐側臀中肌（紅虛線）無力或啟動延遲</text>
+          <text x="330" y="108" font-size="12.5" fill="#1F2825">• 上半身常向患側傾倒（Duchenne 代償）保平衡</text>
+          <text x="330" y="132" font-size="12.5" fill="#2B5D5A" font-weight="700">→ 練 PSIS 促通臀中肌＋PNF 側臥骨盆後上舉</text>
+        </svg>`,
+      asym: `
+        <svg viewBox="0 0 640 185" width="100%" style="max-width:620px;height:auto;" aria-label="步長不對稱與健腳踮腳向量圖">
+          <rect x="6" y="6" width="628" height="173" rx="10" fill="#FCFBF8" stroke="#E5DDD0"/>
+          <line x1="40" y1="158" x2="315" y2="158" stroke="#55615C" stroke-width="1.8"/>
+          <!-- Vaulting healthy foot on tiptoe -->
+          <circle cx="156" cy="36" r="11" fill="#55615C"/>
+          <line x1="156" y1="48" x2="156" y2="86" stroke="#55615C" stroke-width="15" stroke-linecap="round"/>
+          <polyline points="156,86 156,136 168,156" fill="none" stroke="#C9C3B8" stroke-width="10" stroke-linecap="round"/>
+          <polyline points="156,86 184,120 198,150 218,154" fill="none" stroke="#2B5D5A" stroke-width="11" stroke-linecap="round"/>
+          <text x="110" y="148" font-size="11" font-weight="700" fill="#5B4B8A">健腳踮腳救火 →</text>
+          <!-- Short step bar -->
+          <line x1="168" y1="170" x2="218" y2="170" stroke="#A85B32" stroke-width="3"/>
+          <text x="193" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A85B32">步長縮短</text>
+
+          <text x="340" y="56" font-size="14" font-weight="800" fill="#4A3B75">步長不對稱與健腳踮腳（Vaulting）</text>
+          <text x="340" y="84" font-size="12.5" fill="#1F2825">• 健腳跨小步＝患腳單腳撐不久或髖伸展不足</text>
+          <text x="340" y="108" font-size="12.5" fill="#1F2825">• 健腳踮腳＝患腳擺盪淨空不夠，健腳墊高救火</text>
+          <text x="340" y="132" font-size="12.5" fill="#2B5D5A" font-weight="700">→ 切忌單叫健腳別踮！先強化患側支撐與淨空</text>
+        </svg>`
+    };
+    return `<div class="svg-figure" style="margin:10px 0 12px;">${map[key] || map.circ}${legendHtml()}</div>`;
+  }
+
+  /* Toolbox Visual Guides for M4 */
+  function svgToolboxEnv() {
+    return `
+    <div class="svg-figure">
+      <svg viewBox="0 0 760 290" width="100%" style="max-width:740px;height:auto;" aria-label="治療室六大低成本環境道具示意圖">
+        <!-- 1. Towel -->
+        <rect x="8" y="8" width="238" height="132" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="127" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2B5D5A">1. 折疊毛巾（後腳跟回饋）</text>
+        <line x1="35" y1="106" x2="218" y2="106" stroke="#55615C" stroke-width="1.8"/>
+        <rect x="65" y="95" width="46" height="11" rx="3" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
+        <polyline points="104,48 88,82 132,102" fill="none" stroke="#2B5D5A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="127" y="126" text-anchor="middle" font-size="11" fill="#55615C">克服後腳死角・慢放踩毛巾（⑤PSw）</text>
+
+        <!-- 2. Low Step -->
+        <rect x="260" y="8" width="238" height="132" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="379" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2B5D5A">2. 低踏板 5–10cm（A/B雙用）</text>
+        <line x1="285" y1="106" x2="472" y2="106" stroke="#55615C" stroke-width="1.8"/>
+        <rect x="366" y="86" width="64" height="20" rx="3" fill="#FBF3EA" stroke="#A85B32" stroke-width="1.5"/>
+        <polyline points="384,46 392,80 422,82" fill="none" stroke="#2B5D5A" stroke-width="8" stroke-linecap="round"/>
+        <line x1="376" y1="74" x2="416" y2="74" stroke="#C53030" stroke-width="2.5"/>
+        <polygon points="420,74 412,70 412,78" fill="#C53030"/>
+        <text x="379" y="126" text-anchor="middle" font-size="11" fill="#55615C">A治膝過伸(②LR) / B練單腳穩(③MSt)</text>
+
+        <!-- 3. Floor Track -->
+        <rect x="512" y="8" width="238" height="132" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="631" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2B5D5A">3. 地面平行軌道線</text>
+        <line x1="595" y1="42" x2="575" y2="108" stroke="#A85B32" stroke-width="3" stroke-dasharray="6 3"/>
+        <line x1="667" y1="42" x2="687" y2="108" stroke="#A85B32" stroke-width="3" stroke-dasharray="6 3"/>
+        <ellipse cx="614" cy="86" rx="8" ry="15" fill="#C9C3B8"/>
+        <ellipse cx="648" cy="66" rx="8" ry="15" fill="#2B5D5A"/>
+        <text x="631" y="126" text-anchor="middle" font-size="11" fill="#55615C">視覺直線導引・防劃圈繞外線(⑦MSw)</text>
+
+        <!-- 4. Low Foam Obstacle -->
+        <rect x="8" y="152" width="238" height="132" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="127" y="172" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2B5D5A">4. 低矮軟棒／泡棉跨障</text>
+        <line x1="35" y1="250" x2="218" y2="250" stroke="#55615C" stroke-width="1.8"/>
+        <circle cx="132" cy="242" r="8" fill="#A85B32"/>
+        <path d="M84,242 Q132,190 180,242" fill="none" stroke="#C53030" stroke-width="3" stroke-dasharray="5 3"/>
+        <polygon points="184,244 174,238 178,248" fill="#C53030"/>
+        <text x="127" y="270" text-anchor="middle" font-size="11" fill="#55615C">外在目標誘發屈膝與足尖淨空(⑥ISw)</text>
+
+        <!-- 5. Counter + Front Toe Up -->
+        <rect x="260" y="152" width="238" height="132" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="379" y="172" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2B5D5A">5. 穩固高桌＋前腳尖微勾</text>
+        <line x1="285" y1="250" x2="472" y2="250" stroke="#55615C" stroke-width="1.8"/>
+        <rect x="424" y="196" width="38" height="54" rx="3" fill="#F3EFE7" stroke="#A85B32"/>
+        <polyline points="354,194 342,244 374,248" fill="none" stroke="#2B5D5A" stroke-width="8" stroke-linecap="round"/>
+        <polyline points="392,194 392,246 418,236" fill="none" stroke="#C9C3B8" stroke-width="7" stroke-linecap="round"/>
+        <text x="379" y="270" text-anchor="middle" font-size="11" fill="#55615C">防前腳偷懶・還給後腳承重(④TSt/⑤PSw)</text>
+
+        <!-- 6. Slant Board -->
+        <rect x="512" y="152" width="238" height="132" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="631" y="172" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2B5D5A">6. 斜板／牆面慢速牽張</text>
+        <line x1="538" y1="250" x2="725" y2="250" stroke="#55615C" stroke-width="1.8"/>
+        <polygon points="585,250 670,250 670,224" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
+        <line x1="635" y1="186" x2="625" y2="236" stroke="#2B5D5A" stroke-width="8" stroke-linecap="round"/>
+        <line x1="618" y1="204" x2="615" y2="232" stroke="#5B4B8A" stroke-width="5" stroke-dasharray="4 3"/>
+        <text x="631" y="270" text-anchor="middle" font-size="11" fill="#55615C">慢拉 1–3 分鐘後 5–10 分鐘黃金窗接跨步</text>
       </svg>
-      <div class="svg-caption">擺盪期三時期（ISw → MSw → TSw）足尖淨空與落地準備關鍵環節。</div>
+      <div class="svg-caption">治療室 6 大低成本環境道具擺設示意：把雙手解放出來，讓環境提供即時動作回饋並方便遷移居家。</div>
+    </div>`;
+  }
+
+  function svgFamilyProps() {
+    return `
+    <div class="svg-figure">
+      <svg viewBox="0 0 680 155" width="100%" style="max-width:660px;height:auto;" aria-label="居家四種復健神隊友示意圖">
+        <rect x="8" y="8" width="158" height="138" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="87" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#A85B32">1. 折疊毛巾</text>
+        <rect x="52" y="82" width="70" height="18" rx="5" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.8"/>
+        <line x1="56" y1="91" x2="118" y2="91" stroke="#2B5D5A" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="87" y="122" text-anchor="middle" font-size="11" fill="#55615C">墊後腳跟給踩踏感</text>
+
+        <rect x="176" y="8" width="158" height="138" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="255" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#A85B32">2. 穩固矮凳／厚書</text>
+        <rect x="218" y="74" width="74" height="24" rx="4" fill="#FBF3EA" stroke="#A85B32" stroke-width="1.8"/>
+        <line x1="226" y1="98" x2="226" y2="108" stroke="#A85B32" stroke-width="4"/>
+        <line x1="284" y1="98" x2="284" y2="108" stroke="#A85B32" stroke-width="4"/>
+        <text x="255" y="124" text-anchor="middle" font-size="11" fill="#55615C">高度約 5–10 公分</text>
+
+        <rect x="344" y="8" width="158" height="138" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="423" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#A85B32">3. 紙膠帶貼直線</text>
+        <line x1="382" y1="96" x2="464" y2="54" stroke="#A85B32" stroke-width="5" stroke-dasharray="10 4"/>
+        <text x="423" y="124" text-anchor="middle" font-size="11" fill="#55615C">練貼地滑步不歪斜</text>
+
+        <rect x="512" y="8" width="158" height="138" rx="10" fill="#FFFFFF" stroke="#E5DDD0"/>
+        <text x="591" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#A85B32">4. 流理台／重餐桌</text>
+        <rect x="546" y="54" width="90" height="50" rx="4" fill="#F3EFE7" stroke="#2B5D5A" stroke-width="1.8"/>
+        <line x1="542" y1="54" x2="640" y2="54" stroke="#2B5D5A" stroke-width="4"/>
+        <text x="591" y="124" text-anchor="middle" font-size="11" fill="#55615C">穩固不滑動最安全</text>
+      </svg>
     </div>`;
   }
 
@@ -1031,8 +1647,8 @@ tr:last-child td { border-bottom: none; }
     return `
     <div class="svg-figure">
       <svg viewBox="0 0 720 185" width="100%" style="max-width:700px;height:auto;" aria-label="劃圈步態與膝過伸因果回溯圖">
-        <rect x="12" y="14" width="210" height="66" rx="8" fill="#FDF2F2" stroke="#9B2C2C" stroke-width="1.5"/>
-        <text x="117" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9B2C2C">看到的結果：劃圈／提髖</text>
+        <rect x="12" y="14" width="210" height="66" rx="8" fill="#F4F1FA" stroke="#5B4B8A" stroke-width="1.5"/>
+        <text x="117" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4A3B75">看到的結果：劃圈／提髖</text>
         <text x="117" y="63" text-anchor="middle" font-size="11.5" fill="#55615C">（出現在 ⑥–⑦ 擺盪期）</text>
 
         <text x="255" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#A85B32">← 回溯</text>
@@ -1041,8 +1657,8 @@ tr:last-child td { border-bottom: none; }
         <text x="500" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#854321">真正該先查的上游：④ 站立後期 ＋ ⑤ 擺盪前期</text>
         <text x="500" y="61" text-anchor="middle" font-size="11.5" fill="#1F2825">鎖膝承重 → 推蹬內翻無力 → 髖伸切屈卡關（＋健側壓拐彎腰）</text>
 
-        <rect x="12" y="102" width="210" height="66" rx="8" fill="#FDF2F2" stroke="#9B2C2C" stroke-width="1.5"/>
-        <text x="117" y="130" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9B2C2C">看到的結果：膝過伸反折</text>
+        <rect x="12" y="102" width="210" height="66" rx="8" fill="#F4F1FA" stroke="#5B4B8A" stroke-width="1.5"/>
+        <text x="117" y="130" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4A3B75">看到的結果：膝過伸反折</text>
         <text x="117" y="151" text-anchor="middle" font-size="11.5" fill="#55615C">（出現在 ②–③ 支撐期）</text>
 
         <text x="255" y="141" text-anchor="middle" font-size="14" font-weight="800" fill="#2B5D5A">← 回溯</text>
@@ -1062,23 +1678,23 @@ tr:last-child td { border-bottom: none; }
         <rect x="10" y="10" width="315" height="165" rx="10" fill="#F6FAF9" stroke="#C6D8D6"/>
         <text x="167" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#2B5D5A">略增背屈／微墊高鞋跟（小腿前傾）</text>
         <line x1="40" y1="138" x2="295" y2="138" stroke="#55615C" stroke-width="2"/>
-        <line x1="168" y1="62" x2="150" y2="132" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
-        <line x1="150" y1="132" x2="202" y2="136" stroke="#2B5D5A" stroke-width="7" stroke-linecap="round"/>
+        <line x1="168" y1="62" x2="150" y2="132" stroke="#2B5D5A" stroke-width="8" stroke-linecap="round"/>
+        <line x1="150" y1="132" x2="202" y2="136" stroke="#2B5D5A" stroke-width="8" stroke-linecap="round"/>
         <rect x="144" y="132" width="22" height="6" fill="#A85B32"/>
-        <line x1="178" y1="136" x2="152" y2="54" stroke="#276749" stroke-width="2.2" stroke-dasharray="4 3"/>
-        <text x="235" y="88" font-size="11.5" fill="#276749" font-weight="700">GRF 落膝後</text>
+        <line x1="178" y1="136" x2="152" y2="54" stroke="#C53030" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <text x="235" y="88" font-size="11.5" fill="#C53030" font-weight="700">GRF 落膝後</text>
         <text x="235" y="105" font-size="11" fill="#55615C">→ 膝屈曲力矩</text>
         <text x="167" y="160" text-anchor="middle" font-size="11.5" fill="#1E4441">助抑制「膝過伸」（但極弱股四頭肌慎防軟腳）</text>
 
-        <rect x="355" y="10" width="315" height="165" rx="10" fill="#FDF2F2" stroke="#E5B8B8"/>
-        <text x="512" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#9B2C2C">過度蹠屈／鞋跟過低（小腿後傾）</text>
+        <rect x="355" y="10" width="315" height="165" rx="10" fill="#F4F1FA" stroke="#B8A9D6"/>
+        <text x="512" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#4A3B75">過度蹠屈／鞋跟過低（小腿後傾）</text>
         <line x1="385" y1="138" x2="640" y2="138" stroke="#55615C" stroke-width="2"/>
-        <line x1="496" y1="62" x2="512" y2="134" stroke="#9B2C2C" stroke-width="7" stroke-linecap="round"/>
-        <line x1="512" y1="134" x2="564" y2="134" stroke="#9B2C2C" stroke-width="7" stroke-linecap="round"/>
-        <line x1="522" y1="136" x2="522" y2="54" stroke="#9B2C2C" stroke-width="2.2" stroke-dasharray="4 3"/>
-        <text x="580" y="88" font-size="11.5" fill="#9B2C2C" font-weight="700">GRF 落膝前</text>
+        <line x1="496" y1="62" x2="512" y2="134" stroke="#5B4B8A" stroke-width="8" stroke-linecap="round"/>
+        <line x1="512" y1="134" x2="564" y2="134" stroke="#5B4B8A" stroke-width="8" stroke-linecap="round"/>
+        <line x1="522" y1="136" x2="522" y2="54" stroke="#5B4B8A" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <text x="580" y="88" font-size="11.5" fill="#5B4B8A" font-weight="700">GRF 落膝前</text>
         <text x="580" y="105" font-size="11" fill="#55615C">→ 膝伸展力矩</text>
-        <text x="512" y="160" text-anchor="middle" font-size="11.5" fill="#9B2C2C">易逼出「膝過伸鎖死」、卡死腳踝滾動</text>
+        <text x="512" y="160" text-anchor="middle" font-size="11.5" fill="#4A3B75">易逼出「膝過伸鎖死」、卡死腳踝滾動</text>
       </svg>
       <div class="svg-caption">AFO 角度與鞋跟高度調校（Tuning）如何直接改變膝關節受力——換一雙鞋跟不同的鞋子，走路力線就會跟著改變。</div>
     </div>`;
@@ -1770,6 +2386,7 @@ tr:last-child td { border-bottom: none; }
             </div>
             <div class="widget-result">
               <h4 style="margin:0 0 8px;">${cur.label}</h4>
+              ${svgAbnormalGait(state.m3Diag)}
               <p><strong>背後真正的原因：</strong>${cur.fmCause}</p>
               <div class="cue-grid">
                 <div class="cue-ng"><strong style="color:var(--alert);">❌ 建議少說（NG 提醒）</strong><p style="margin:5px 0 0;">${cur.fmNg}</p></div>
@@ -1804,6 +2421,7 @@ tr:last-child td { border-bottom: none; }
           </div>
           <div class="widget-result">
             <h4 style="margin:0 0 8px;">${cur.label}</h4>
+            ${svgAbnormalGait(state.m3Diag)}
             <p><strong>優先回溯檢查時期：</strong><span style="color:var(--terra);font-weight:700;">${cur.phases}</span></p>
             <p><strong>最常被忽略的上游原因：</strong>${cur.upstream}</p>
             <p style="margin-bottom:0;"><strong>快速排查順序（先測這 2 件事）：</strong>${cur.test}</p>
@@ -1833,6 +2451,7 @@ tr:last-child td { border-bottom: none; }
             <div><div class="tier-row">${badge("fam", "居家道具")}</div><h3>1. 家裡就找得到的 4 種復健神隊友</h3></div>
             ${saveBtn("m4-fm-tools", "家屬版：居家 4 道具與 5 句有效口令", "m4")}
           </div>
+          ${svgFamilyProps()}
           <div class="grid-2">
             <div class="widget-result"><strong>1. 折疊毛巾</strong><p style="font-size:13.5px;margin:5px 0 0;">練前後站姿時墊在後面患側腳跟底下，讓家人「慢慢踩到毛巾上」，就算眼睛看不到後腳也能抓到距離感。</p></div>
             <div class="widget-result"><strong>2. 穩固矮凳或捆緊厚書（5–10 cm）</strong><p style="font-size:13.5px;margin:5px 0 0;">扶穩流理台時，患腳踩上去練重心移往腳尖（改善膝頂死），或好腳輪流輕點矮凳（練單腳撐穩）。</p></div>
@@ -1920,6 +2539,7 @@ tr:last-child td { border-bottom: none; }
 
       <div class="card" id="m4-th-env">
         <div class="card-head"><div><div class="tier-row">${badge("hand", "環境設定")}</div><h3>3. 治療室 6 大低成本環境設定速查表</h3></div></div>
+        ${svgToolboxEnv()}
         <div class="table-wrap"><table>
           <thead><tr><th>道具設定</th><th>怎麼擺設與操作</th><th>主要解決卡點</th><th>撤除方式（Fading）</th></tr></thead>
           <tbody>
@@ -2023,17 +2643,80 @@ tr:last-child td { border-bottom: none; }
       </div>
 
       <div class="card" id="m5-th-comm">
-        <div class="card-head"><div><div class="tier-row">${badge("evid", "APTA 2020 / van de Port 2008")}</div><h3>2. 四大進階與社區步行情境拆解</h3></div></div>
-        <p>依據 <a href="https://pubmed.ncbi.nlm.nih.gov/31834165/" target="_blank" rel="noopener">APTA 2020 移動指引</a>（發病逾 6 個月具步行能力者建議中高強度任務特定步行）與 <a href="https://pubmed.ncbi.nlm.nih.gov/18176733/" target="_blank" rel="noopener">van de Port (2008)</a>，社區步行不只看平地步速，更取決於四大適應能力：</p>
-        <div class="table-wrap"><table>
-          <thead><tr><th>進階情境</th><th>核心力學與控制挑戰</th><th>臨床訓練切入點與安全原則</th></tr></thead>
-          <tbody>
-            <tr><td><strong>1. 轉彎與掉頭</strong></td><td>跌倒最高發瞬間；涉重心內移、足內外翻與視空間／前庭整合。</td><td>練「<strong>小步圓弧轉</strong>」取代原地硬扭樞軸；分練向患側與向健側轉。</td></tr>
-            <tr><td><strong>2. 變速與急停</strong></td><td>加速考驗推蹬與慣性；急停考驗股四頭肌離心煞車與動態平衡。</td><td>安全防護下練「慢 → 快 → 慢」與突發急停；部分僵硬膝提速反可帶出較佳屈膝。</td></tr>
-            <tr><td><strong>3. 上下樓梯</strong></td><td>上樓重向心推進與單腳承重；下樓重離心減速、視覺定位與心理負荷。</td><td>區分日常安全策略（逐階扶欄）與針對性訓練（如防護下練患腳先上改善膝過伸）；不強求一律交替上下。</td></tr>
-            <tr><td><strong>4. 斜坡、門檻與不平地</strong></td><td>上坡增踝背屈需求（小腿緊易膝過伸）；下坡考驗膝離心；門檻考驗淨空。</td><td>從軟棒、斜板、軟墊過渡至真實人行道斜坡與磁磚縫；合併評估過馬路秒數與雙重任務。</td></tr>
-          </tbody>
-        </table></div>
+        <div class="card-head">
+          <div><div class="tier-row">${badge("evid", "實證支持分級")}${badge("mech", "代償 → 正常進階")}</div><h3>2. 四大進階與社區步行情境：實證分級與技巧拆解</h3></div>
+          ${saveBtn("m5-th-comm", "四大進階社區步行：實證分級與技巧", "m5")}
+        </div>
+        <p>社區步行不只看直線步速，更取決於<strong>步態適應力（Walking Adaptability）</strong>。下方針對四大情境，依據臨床實證拆解「<strong>安全代償起點 → 過渡核心技巧 → 進階回正常模式</strong>」的三階段推進路徑（點選情境切換）：</p>
+
+        ${(() => {
+          const advMap = {
+            turn: {
+              tab: "1. 轉彎與掉頭",
+              title: "情境 1｜轉彎與掉頭（從多步圓弧「步轉」→ 進階回流暢小半徑／受控「軸轉」）",
+              evid: `<strong>實證依據：</strong>
+                <ul>
+                  <li><strong>步轉（Step turn）vs. 軸轉（Spin/Pivot turn）力學差異</strong>：研究顯示步轉（以外側腳支撐、寬步距多步轉）具較佳側向穩定裕度（MoS）；軸轉（以內側腳為軸旋轉）步寬明顯縮窄甚至呈負值，側向失衡風險最高（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6151057/" target="_blank" rel="noopener">PMC6151057, 2018</a>）。</li>
+                  <li><strong>整塊轉（En bloc）與肌肉模組受損</strong>：正常轉彎由上而下依序啟動（<strong>頭 → 胸廓 → 骨盆</strong>），中風個案常退化為頭軀骨盆一起轉（en bloc），且 180° 轉彎時間與平滑度直接反映下肢肌肉協同模組受損程度（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10131647/" target="_blank" rel="noopener">PMC10131647, 2023</a>；<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7874524/" target="_blank" rel="noopener">PMC7874524, 2020</a>）。</li>
+                  <li><strong>轉彎專項訓練 RCT</strong>：台灣陽明團隊隨機對照試驗證實，4 週（12 次）轉彎專項訓練比直線訓練更能顯著提升雙向轉彎速度、步態對稱性、髖部與踝背屈肌力及大腦皮質－肌肉連結（<a href="https://pubmed.ncbi.nlm.nih.gov/23897905/" target="_blank" rel="noopener">Chen et al., 2014</a>；<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6396471/" target="_blank" rel="noopener">PMC6396471, 2019</a>）。</li>
+                </ul>`,
+              s1: "<strong>策略：寬半徑「步轉（Step turn）」</strong><br>• 維持較寬步距、多步小圓弧轉向，絕不把患腳釘地硬扭。<br>• <strong>雙向分練</strong>：分別練「向健側轉」與「向患側轉」（向患側轉時患腳在內側當旋轉軸、單腳承重時間長，通常更難）。",
+              s2: "<strong>技巧：打破整塊轉（En bloc）＋縮窄半徑</strong><br>• <strong>由上而下啟動</strong>：先設牆面視覺目標，口令「眼睛與頭先轉向目標 → 胸廓跟進 → 骨盆與腳步帶動」。<br>• <strong>8 字形繞錐</strong>：逐步縮小兩錐間距，計時並追蹤 180° 轉彎步數與流暢度（目標減少多餘碎步）。",
+              s3: "<strong>目標：小半徑流暢轉向與受控樞軸轉</strong><br>• 確認患側 ③MSt 單腳支撐與足踝內外翻穩定後，在安全防滑地面練習減少步數的緊湊轉向與受控原地轉（注意鞋底摩擦力防扭傷）。<br>• 加入雙重任務（轉彎同時應答／手持物品；提醒避免邊走邊看手機致角速度驟降）。"
+            },
+            speed: {
+              tab: "2. 變速與急停",
+              title: "情境 2｜變速與急停（從固定線「預期停步」→ 進階至間歇提速與「突發急停」）",
+              evid: `<strong>實證依據：</strong>
+                <ul>
+                  <li><strong>高強度間歇變速步行（HIIT）RCT</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/36822187/" target="_blank" rel="noopener">Boyne et al. (2023, JAMA Neurology)</a> 與 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7241260/" target="_blank" rel="noopener">Hornby et al. (PMC7241260)</a> 證實，針對慢性中風採 30 秒最大安全速度衝刺＋30–60 秒恢復的高強度變速／高變異跨步訓練，對步速、6MWT 與對稱性改善顯著優於低強度訓練（至少 12 週達最大效益）。</li>
+                  <li><strong>預期停步（PGT）vs. 突發急停（UGT）煞車機制</strong>：預期停步靠前饋控制提前降速；突發急停靠即時回饋，須短時間產生高煞車衝量。研究指出當遠端（股四頭肌離心與踝控制）不足時，會被迫改採近端軀幹／髖共同收縮，反而增加晃動與跌倒風險（<a href="https://www.mdpi.com/2076-3417/13/12/7323" target="_blank" rel="noopener">MDPI, 2023</a>；<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12645693/" target="_blank" rel="noopener">PMC12645693, 2025</a>）。</li>
+                </ul>`,
+              s1: "<strong>策略：固定目標線「預期停步（PGT）」</strong><br>• 地上貼明顯停止線，練習提前 2 步主動減速並穩穩停在線前（建立前饋煞車與重心控制）。<br>• 搭配節拍器或口令，練習小幅「舒適速 ↔ 略快 10–20%」切換。",
+              s2: "<strong>技巧：強化遠端離心煞車＋間歇提速</strong><br>• 針對遠端煞車力：結合站到坐減速與低階下踏（step-down）強化股四頭肌與踝離心控制。<br>• 導入間歇變速：安全防護下練 30 秒安全加速＋60 秒慢速恢復（部分僵硬膝個案提速反能帶出較佳擺盪屈膝）。",
+              s3: "<strong>目標：隨機「突發急停（UGT）」與大步幅煞車</strong><br>• 行進間看隨機紅綠燈卡或聽突發口令「停！」立即煞車，不前衝或向後倒。<br>• 分別練習「患腳在前煞車」與「健腳在前煞車」，確保大步幅急停下仍具遠端緩衝穩定度。"
+            },
+            stairs: {
+              tab: "3. 上下樓梯",
+              title: "情境 3｜上下樓梯（從逐階「好上壞下」→ 進階至「交替上下樓」）",
+              evid: `<strong>實證依據：</strong>
+                <ul>
+                  <li><strong>力矩需求與中風代償</strong>：上樓所需膝伸展力矩可達平地步行的 <strong>2 倍</strong>；中風患者患側常出現膝伸展功率不足、改以雙側髖伸展代償，且過度依賴扶手會進一步降低患側力矩輸出（<a href="https://pubmed.ncbi.nlm.nih.gov/22305128/" target="_blank" rel="noopener">Novak &amp; Brouwer, 2012</a>；<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9902751/" target="_blank" rel="noopener">PMC9902751, 2023</a>）。</li>
+                  <li><strong>階高選擇與訓練成效</strong>：慢性中風爬梯訓練比較顯示，<strong>15 cm 階高</strong>對患側股直肌、股二頭肌與脛前肌活化顯著優於 10 cm（18 cm 以上過高易失衡，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7171891/" target="_blank" rel="noopener">PMC7171891, 2020</a>）；2025 年統合分析亦支持結構化重複練習改善爬梯表現（<a href="https://pubmed.ncbi.nlm.nih.gov/40359389/" target="_blank" rel="noopener">PM&amp;R 2025</a>，證據確定性極低，須個別化）。</li>
+                </ul>`,
+              s1: "<strong>策略：逐階 Step-to「好上壞下」＋扶手</strong><br>• 上樓：健側先上、患側跟上同階。<br>• 下樓：患側先下、健側離心控制緩慢下降。<br>• <strong>臨床原則</strong>：確保日常零跌倒；若安全條件不允許，逐階通行本身就是合理終點目標。",
+              s2: "<strong>技巧：10→15 cm 患腳先上推進＋患腳離心下踏</strong><br>• <strong>練上樓動力</strong>：扶手保護下練「患腳踩上 10 cm 階→推進站直」，逐步進階至 15 cm 並減輕手拉扶手力道。<br>• <strong>練下樓煞車</strong>：患腳站階上、健腳慢速往下輕點地面再收回，專練患側股四頭肌與小腿離心控制。",
+              s3: "<strong>目標：交替上下樓（Step-over-step）</strong><br>• <strong>先練交替上樓</strong>（安全度較高）：確認患側單腳撐起體重不軟腳、不膝過伸。<br>• <strong>再練交替下樓</strong>：對患側離心煞車、踝背屈與心理信心要求最高，務必先從 2–3 階有扶手環境漸進。"
+            },
+            terrain: {
+              tab: "4. 斜坡與不平地面",
+              title: "情境 4｜斜坡、門檻與不平地面（步態適應力訓練）",
+              evid: `<strong>實證依據：</strong>
+                <ul>
+                  <li><strong>不平地面的三大神經肌肉調適</strong>：系統性回顧指出，健康成人走草地／碎石會自動「降低質心、增加站立期共同收縮、提高擺盪期足尖淨空」；中風後常無法即時調適（<a href="https://pubmed.ncbi.nlm.nih.gov/28946584/" target="_blank" rel="noopener">NeuroRehabilitation, 2017</a>）。</li>
+                  <li><strong>步態適應力訓練 RCT（追蹤 1 年）</strong>：荷蘭隨機對照試驗比較 C-Mill 擴增實境跑步機與實體環境 FALLS 計畫（跨實體障礙、窄道、踩踏目標），兩組皆顯著且持久改善了<strong>情境步行速度、步態適應力與認知雙重任務</strong>，證明必須直接練環境適應（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8672482/" target="_blank" rel="noopener">PMC8672482, 2021</a>）。</li>
+                </ul>`,
+              s1: "<strong>策略：單一可預期環境＋先停再跨</strong><br>• 跨門檻前先停住站穩、確認腳尖淨空再跨。<br>• 上斜坡略縮短步幅減少踝背屈卡死；下斜坡放慢速度、必要時輕扶欄杆或略側身下降。<br>• 治療室先以單一低軟棒、薄軟墊建立安全感。",
+              s2: "<strong>技巧：FALLS 複合實體適應＋真實斜坡</strong><br>• 整合「跨不同高度軟障礙（低→中高）＋窄道直線走＋指定落腳點踩踏」連續練習。<br>• 進階至無障礙緩坡：上坡專練踝背屈與推進、下坡專練膝微彎離心煞車防滑。",
+              s3: "<strong>目標：真實社區不平地面＋雙重任務</strong><br>• 過渡至人行道磁磚縫、草地、斜坡接門檻等真實地形，練習主動微降質心與提高足尖淨空。<br>• 整合社區真實過馬路秒數、邊避讓行人邊看紅綠燈／交談（認知動作雙重任務）。"
+            }
+          };
+          const a = advMap[state.m5Adv] || advMap.turn;
+          return `
+            <div class="chip-group">
+              ${Object.keys(advMap).map(k => `<button class="choice-chip ${state.m5Adv === k ? "active" : ""}" type="button" data-m5-adv="${k}">${advMap[k].tab}</button>`).join("")}
+            </div>
+            <div class="widget-result">
+              <h4 style="margin:0 0 8px;color:var(--teal-dark);">${a.title}</h4>
+              <div class="callout" style="margin:8px 0 12px;font-size:13.5px;">${a.evid}</div>
+              <div class="adv-stage-grid">
+                <div class="adv-stage-card s-comp"><span class="adv-tag t-comp">階段 A｜安全代償起點</span><div>${a.s1}</div></div>
+                <div class="adv-stage-card s-mid"><span class="adv-tag t-mid">階段 B｜過渡核心技巧</span><div>${a.s2}</div></div>
+                <div class="adv-stage-card s-norm"><span class="adv-tag t-norm">階段 C｜進階回正常模式</span><div>${a.s3}</div></div>
+              </div>
+            </div>
+          `;
+        })()}
       </div>
 
       <div class="card" id="m5-th-refs">
@@ -2045,6 +2728,10 @@ tr:last-child td { border-bottom: none; }
           <li><strong>AFO Gait Stability (2023)</strong>：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9980585/" target="_blank" rel="noopener">AFO 對中風後步態穩定度影響（PMC9980585）</a></li>
           <li><strong>Hornby et al. (2020)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/31834165/" target="_blank" rel="noopener">APTA 改善中風移動功能臨床實務指引（PubMed 31834165）</a></li>
           <li><strong>van de Port et al. (2008)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/18176733/" target="_blank" rel="noopener">慢性中風社區步行與步速之關係（PubMed 18176733）</a></li>
+          <li><strong>Chen et al. (2014) / PMC6396471 (2019)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/23897905/" target="_blank" rel="noopener">轉彎專項訓練改善中風轉彎表現、對稱性與皮質肌肉連結</a></li>
+          <li><strong>Boyne et al. (2023, JAMA Neurology)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/36822187/" target="_blank" rel="noopener">慢性中風最佳步行訓練強度與週期 RCT（PubMed 36822187）</a></li>
+          <li><strong>Novak &amp; Brouwer (2012) / PM&amp;R (2025)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/22305128/" target="_blank" rel="noopener">中風上下樓梯肌力與耗能需求</a> ＆ <a href="https://pubmed.ncbi.nlm.nih.gov/40359389/" target="_blank" rel="noopener">2025 樓梯訓練系統性回顧</a></li>
+          <li><strong>Timmermans et al. (2021) / NeuroRehabilitation (2017)</strong>：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8672482/" target="_blank" rel="noopener">中風步態適應力訓練 RCT（C-Mill vs. FALLS）</a> ＆ <a href="https://pubmed.ncbi.nlm.nih.gov/28946584/" target="_blank" rel="noopener">不平地面步行調適回顧</a></li>
         </ul>
       </div>
     `;
@@ -2134,6 +2821,13 @@ tr:last-child td { border-bottom: none; }
     if (t.hasAttribute("data-m2-sub")) { state.m2Sub = t.getAttribute("data-m2-sub"); render(); return; }
     if (t.hasAttribute("data-m3-diag")) { state.m3Diag = t.getAttribute("data-m3-diag"); render(); return; }
     if (t.hasAttribute("data-m4-filter")) { state.m4Filter = t.getAttribute("data-m4-filter"); render(); return; }
+    if (t.hasAttribute("data-gait-phase")) { state.gaitPhase = t.getAttribute("data-gait-phase"); render(); return; }
+    if (t.hasAttribute("data-m5-adv")) { state.m5Adv = t.getAttribute("data-m5-adv"); render(); return; }
+    if (t.hasAttribute("data-stage-key")) {
+      state.stageView[t.getAttribute("data-stage-key")] = t.getAttribute("data-stage-val");
+      render();
+      return;
+    }
 
     if (t.hasAttribute("data-jump-tab")) {
       navigate(t.getAttribute("data-jump-tab"), t.getAttribute("data-jump-sub") || "", {
