@@ -29,7 +29,7 @@
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 2px 10px rgba(31, 40, 37, 0.05);
-  --shadow-lg: 0 12px 32px rgba(31, 40, 37, 0.12);
+  --shadow-lg: 0 12px 32px rgba(31, 40, 37, 0.14);
 }
 
 * { box-sizing: border-box; }
@@ -79,7 +79,6 @@ button { font-family: inherit; cursor: pointer; }
 .brand-block {
   display: flex;
   flex-direction: column;
-  text-decoration: none;
   color: var(--ink);
   min-width: 0;
   cursor: pointer;
@@ -566,6 +565,85 @@ tr:last-child td { border-bottom: none; }
 .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-size: 13px; font-weight: 600; padding: 9px 12px; border-radius: var(--radius-sm); }
 .btn-ghost.confirming { border-color: var(--alert); color: var(--alert); background: var(--alert-soft); }
 
+/* Export Modal (Guaranteed z-index 600) */
+.export-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 14, 15, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 600;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.export-modal-backdrop.open { display: flex; }
+.export-modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: min(760px, 96vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  overflow: hidden;
+}
+.export-modal-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-warm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.export-modal-head h3 { margin: 0; font-size: 16px; color: var(--ink); }
+.export-modal-body {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+.export-status-banner {
+  background: var(--teal-soft);
+  border: 1px solid #B5D1CE;
+  color: var(--teal-dark);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.export-textarea {
+  width: 100%;
+  height: 290px;
+  background: #1A1416;
+  color: #F3E8E1;
+  border: 1px solid #3D2B2E;
+  border-radius: 10px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.export-feedback {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ok);
+  min-height: 18px;
+}
+.export-modal-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .toast {
   position: fixed;
   bottom: 24px;
@@ -579,7 +657,7 @@ tr:last-child td { border-bottom: none; }
   opacity: 0;
   pointer-events: none;
   transition: all 0.2s ease;
-  z-index: 300;
+  z-index: 700;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -648,12 +726,7 @@ tr:last-child td { border-bottom: none; }
   border-bottom: 1px dashed var(--border);
 }
 .gait-detail-title { font-size: 16px; font-weight: 800; color: var(--accent-dark); }
-.muscle-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
+.muscle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
 .joint-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .joint-pill {
   font-size: 12px;
@@ -685,60 +758,13 @@ tr:last-child td { border-bottom: none; }
 }
 .fig-toggle-btn.active-norm { background: var(--ok); color: #fff; }
 .fig-toggle-btn.active-abn { background: var(--alert); color: #fff; }
-.legend-row {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--ink-muted);
-}
+.legend-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--ink-muted); }
 .legend-item { display: inline-flex; align-items: center; gap: 5px; }
 .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.muscle-box-active {
-  background: #FFF5F5;
-  border: 1.5px solid #E5A9A9;
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 13.5px;
-}
-.muscle-box-tight {
-  background: #F4F1FA;
-  border: 1.5px dashed #8B7BB8;
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 13.5px;
-}
-.adv-stage-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 12px 0;
-}
-.adv-stage-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 13px 14px;
-  font-size: 13.5px;
-}
-.adv-stage-card.s-comp { border-top: 4px solid var(--terra); }
-.adv-stage-card.s-mid  { border-top: 4px solid #5B4B8A; }
-.adv-stage-card.s-norm { border-top: 4px solid var(--teal); }
-.adv-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  margin-bottom: 6px;
-}
-.adv-tag.t-comp { background: var(--terra-soft); color: var(--terra-dark); }
-.adv-tag.t-mid  { background: #F4F1FA; color: #4A3B75; }
-.adv-tag.t-norm { background: var(--teal-soft); color: var(--teal-dark); }
+.muscle-box-active { background: #FFF5F5; border: 1.5px solid #E5A9A9; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13.5px; }
+.muscle-box-tight { background: #F4F1FA; border: 1.5px dashed #8B7BB8; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13.5px; }
 
-/* 3D 步態實驗室樣式 */
+/* 3D 步態實驗室樣式 — 漫畫白模深炭紅暖暗角 */
 .lab-shell { display: flex; flex-direction: column; gap: 12px; }
 .lab-topbar {
   background: var(--surface);
@@ -785,19 +811,19 @@ tr:last-child td { border-bottom: none; }
   align-items: start;
 }
 .lab-viewport-card {
-  background: #1B2329;
-  border: 1px solid #2D3942;
+  background: #1A1416;
+  border: 1px solid #3A2527;
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: var(--shadow);
+  box-shadow: 0 10px 28px rgba(26, 20, 22, 0.25);
   position: sticky;
   top: 74px;
 }
 .lab-canvas-wrap {
   position: relative;
   width: 100%;
-  height: 490px;
-  background: #1B2329;
+  height: 500px;
+  background: radial-gradient(circle at 50% 42%, #3A1F1D 0%, #241618 48%, #1A1416 100%);
   touch-action: none;
   user-select: none;
 }
@@ -821,9 +847,9 @@ tr:last-child td { border-bottom: none; }
   display: flex;
   flex-wrap: wrap;
   gap: 3px;
-  background: rgba(27, 35, 41, 0.86);
+  background: rgba(26, 20, 22, 0.84);
   backdrop-filter: blur(6px);
-  border: 1px solid rgba(255,255,255,0.16);
+  border: 1px solid rgba(243, 232, 225, 0.16);
   border-radius: 9px;
   padding: 3px;
   pointer-events: auto;
@@ -831,7 +857,7 @@ tr:last-child td { border-bottom: none; }
 .lab-vp-btn {
   border: none;
   background: transparent;
-  color: #E5DDD0;
+  color: #E5D7D0;
   font-size: 11px;
   font-weight: 600;
   padding: 4px 8px;
@@ -847,15 +873,15 @@ tr:last-child td { border-bottom: none; }
   bottom: 0;
   left: 50%;
   width: 1px;
-  background: rgba(255,255,255,0.28);
+  background: rgba(243, 232, 225, 0.24);
   pointer-events: none;
   z-index: 6;
 }
 .lab-overlay-bottom {
   position: absolute;
-  bottom: 8px;
-  left: 10px;
-  right: 10px;
+  bottom: 14px;
+  left: 12px;
+  right: 12px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -865,63 +891,64 @@ tr:last-child td { border-bottom: none; }
   z-index: 10;
 }
 .lab-chip {
-  background: rgba(27, 35, 41, 0.84);
+  background: rgba(26, 20, 22, 0.86);
   backdrop-filter: blur(6px);
-  border: 1px solid rgba(255,255,255,0.16);
-  color: #FAF8F4;
+  border: 1px solid rgba(243, 232, 225, 0.16);
+  color: #F6ECE6;
   font-size: 11px;
   font-weight: 600;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 7px;
 }
 .lab-chip.warn { background: rgba(197, 48, 48, 0.94); border-color: rgba(255, 210, 210, 0.6); }
 
-.lab-muscle-bar {
-  background: #222B33;
-  border-top: 1px solid rgba(255,255,255,0.1);
+.lab-style-bar {
+  background: #221719;
+  border-top: 1px solid rgba(243, 232, 225, 0.1);
   padding: 6px 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
-  color: #FAF8F4;
+  color: #F3E8E1;
   font-size: 11px;
 }
 .lab-mcat-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border: 1px solid rgba(255,255,255,0.22);
-  background: rgba(255,255,255,0.08);
-  color: #F5F2EC;
+  border: 1px solid rgba(243, 232, 225, 0.2);
+  background: rgba(255,255,255,0.06);
+  color: #F5ECE6;
   font-size: 11px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 999px;
-  opacity: 0.55;
+  opacity: 0.48;
 }
 .lab-mcat-btn.on { opacity: 1; background: rgba(255,255,255,0.16); }
 .lab-mcat-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
 .lab-kpi-strip {
-  background: #1B2329;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  background: #1B1315;
+  border-top: 1px solid rgba(243, 232, 225, 0.08);
   padding: 7px 10px;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 5px;
-  color: #FAF8F4;
+  color: #F3E8E1;
   font-size: 10.5px;
 }
-.lab-kpi-item { background: rgba(255,255,255,0.06); border-radius: 6px; padding: 4px 6px; }
-.lab-kpi-item span { display: block; color: #B8C4CC; font-size: 9.5px; }
+.lab-kpi-item { background: rgba(255,255,255,0.05); border-radius: 6px; padding: 4px 6px; }
+.lab-kpi-item span { display: block; color: #C2AFA8; font-size: 9.5px; }
 .lab-kpi-item b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #FFF; }
 
 .lab-controls {
-  background: #1E272E;
-  border-top: 1px solid rgba(255,255,255,0.1);
+  background: #201618;
+  border-top: 1px solid rgba(243, 232, 225, 0.1);
   padding: 9px 10px;
-  color: #FAF8F4;
+  color: #F3E8E1;
 }
 .lab-phase-strip { display: flex; gap: 3px; margin-bottom: 7px; }
 .lab-phase-pill {
@@ -939,9 +966,9 @@ tr:last-child td { border-bottom: none; }
 .lab-phase-pill.active { opacity: 1; outline: 2px solid #FFFACD; transform: translateY(-1px); }
 .lab-play-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .lab-btn-dark {
-  border: 1px solid rgba(255,255,255,0.2);
-  background: rgba(255,255,255,0.1);
-  color: #FAF8F4;
+  border: 1px solid rgba(243, 232, 225, 0.2);
+  background: rgba(255,255,255,0.08);
+  color: #F3E8E1;
   font-size: 11.5px;
   font-weight: 600;
   padding: 4px 9px;
@@ -949,15 +976,15 @@ tr:last-child td { border-bottom: none; }
 }
 .lab-btn-dark.primary { background: var(--terra); border-color: var(--terra); }
 .lab-speed-group { display: inline-flex; background: rgba(255,255,255,0.08); border-radius: 7px; padding: 2px; }
-.lab-speed-btn { border: none; background: transparent; color: #D5DFE5; font-size: 10.5px; font-weight: 600; padding: 3px 6px; border-radius: 5px; }
+.lab-speed-btn { border: none; background: transparent; color: #D9C9C1; font-size: 10.5px; font-weight: 600; padding: 3px 6px; border-radius: 5px; }
 .lab-speed-btn.active { background: var(--teal); color: #fff; }
 .lab-scrubber { flex: 1; min-width: 80px; accent-color: #A85B32; cursor: pointer; }
 
 .lab-loading, .lab-error {
   position: absolute;
   inset: 0;
-  background: #1B2329;
-  color: #FAF8F4;
+  background: #1A1416;
+  color: #F3E8E1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -969,7 +996,7 @@ tr:last-child td { border-bottom: none; }
 .lab-spinner {
   width: 34px;
   height: 34px;
-  border: 3px solid rgba(255,255,255,0.2);
+  border: 3px solid rgba(243, 232, 225, 0.2);
   border-top-color: #A85B32;
   border-radius: 50%;
   animation: labSpin 0.8s linear infinite;
@@ -1056,17 +1083,6 @@ tr:last-child td { border-bottom: none; }
 .lab-slider-row label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
 .lab-slider-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 .lab-details summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); }
-.lab-json-pre {
-  max-height: 220px;
-  overflow: auto;
-  background: #1B2329;
-  color: #E6EEF2;
-  padding: 10px;
-  border-radius: 8px;
-  font-size: 10.5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  margin-top: 8px;
-}
 
 @media (max-width: 1080px) {
   .main-nav { display: none; }
@@ -1075,7 +1091,7 @@ tr:last-child td { border-bottom: none; }
   .lab-viewport-card { position: static; }
 }
 @media (max-width: 860px) {
-  .adv-stage-grid, .grid-2, .grid-3, .footer-grid, .cue-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .footer-grid, .cue-grid { grid-template-columns: 1fr; }
   .hero-box { padding: 22px 18px; }
   .hero-box h1 { font-size: 22px; }
   .brand-sub { display: none; }
@@ -1083,7 +1099,7 @@ tr:last-child td { border-bottom: none; }
 }
 @media (max-width: 720px) {
   .muscle-grid { grid-template-columns: 1fr; }
-  .lab-canvas-wrap { height: 340px; }
+  .lab-canvas-wrap { height: 350px; }
   .lab-kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lab-preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab-cause-row { grid-template-columns: 1fr; }
@@ -1125,7 +1141,7 @@ tr:last-child td { border-bottom: none; }
     <button class="nav-btn" data-tab="m3">異常步態反查｜因果倒推速查</button>
     <button class="nav-btn" data-tab="m4">實作工具箱｜徒手引導、口令與道具</button>
     <button class="nav-btn" data-tab="m5">輔具與社區步行｜AFO、挑鞋與樓梯</button>
-    <button class="nav-btn nav-lab" data-tab="lab">3D 步態實驗室｜理論調控與動畫匯出</button>
+    <button class="nav-btn nav-lab" data-tab="lab">3D 步態實驗室｜漫畫白模與 Blender JSON</button>
   </div>
 </header>
 
@@ -1203,6 +1219,29 @@ tr:last-child td { border-bottom: none; }
   </div>
 </aside>
 
+<!-- Blender JSON 匯出 Modal（z-index 600，保證在所有沙盒 iframe 可見且可複製） -->
+<div class="export-modal-backdrop" id="exportModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="export-modal">
+    <div class="export-modal-head">
+      <h3 id="exportModalTitle">匯出 Blender Python 步態參數 JSON（v2.1）</h3>
+      <button type="button" class="drawer-close" id="exportModalClose">關閉</button>
+    </div>
+    <div class="export-modal-body">
+      <div class="export-status-banner" id="exportStatusBanner">已產生 JSON</div>
+      <textarea class="export-textarea" id="exportTextarea" readonly aria-label="Blender JSON 內容"></textarea>
+      <div class="export-feedback" id="exportFeedback"></div>
+      <p style="font-size:12px;color:var(--ink-muted);margin:0;">
+        提示：若預覽視窗封鎖自動下載，請直接點擊「<strong>一鍵複製 JSON</strong>」（或全選 <code>Ctrl+C</code>）貼入記事本存成 <code>.json</code> 檔即可餵給 Blender Python。
+      </p>
+    </div>
+    <div class="export-modal-foot">
+      <button type="button" class="btn-ghost" id="exportModalCopy">一鍵複製 JSON</button>
+      <button type="button" class="btn-primary" style="flex:none;" id="exportModalDownload">下載 .json 檔案</button>
+      <button type="button" class="btn-ghost" id="exportModalDone">完成關閉</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1250,25 +1289,30 @@ tr:last-child td { border-bottom: none; }
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2200);
   }
-  function copyTextSafe(text, okMsg) {
-    if (document.execCommand) {
+  function copyTextFallback(text, onOk) {
+    try {
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.style.position = "fixed";
+      ta.style.top = "-9999px";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(okMsg || "已複製文字");
-      } catch (e) {}
+      const ok = document.execCommand("copy");
       document.body.removeChild(ta);
-      return;
-    }
+      if (ok && onOk) onOk();
+    } catch (e) {}
+  }
+  function copyTextSafe(text, okMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast(okMsg || "已複製文字")).catch(() => {});
+      navigator.clipboard.writeText(text).then(() => showToast(okMsg || "已複製文字")).catch(() => {
+        copyTextFallback(text, () => showToast(okMsg || "已複製文字"));
+      });
+    } else {
+      copyTextFallback(text, () => showToast(okMsg || "已複製文字"));
     }
   }
 
@@ -1287,7 +1331,6 @@ tr:last-child td { border-bottom: none; }
     document.body.classList.toggle("mode-family", m === "family");
     document.getElementById("btnModeTh").className = "mode-btn" + (m === "therapist" ? " active-th" : "");
     document.getElementById("btnModeFm").className = "mode-btn" + (m === "family" ? " active-fm" : "");
-
     const bannerText = document.getElementById("modeBannerText");
     const quickBtn = document.getElementById("quickSwitchMode");
     if (m === "therapist") {
@@ -1331,94 +1374,70 @@ tr:last-child td { border-bottom: none; }
 
   /* ================= 八時期資料與 SVG ================= */
   const GAIT_PHASES = [
-    {
-      id: "ic", num: "①", code: "IC", name: "初期著地", pct: "0–2%", stage: "著地吸震期", sub: "p21", stance: true, jumpPct: 0.00,
+    { id: "ic", num: "①", code: "IC", name: "初期著地", pct: "0–2%", stage: "著地吸震期", sub: "p21", stance: true, jumpPct: 0.00,
       joints: ["髖：屈曲約 20°", "膝：接近伸直 0–5°", "踝：中立位 0°（腳跟先碰地）"],
       taskTh: "足跟輕碰地面啟動「腳跟滾動（Heel Rocker）」，預備平順接住體重。",
       taskFm: "腳跟先輕輕碰地、腳尖微微勾起，膝蓋伸直準備接住身體重量。",
       active: "脛前肌（維持勾腳不垂）、股四頭肌與臀大肌（預備承重防前傾）",
       tight: "小腿後側（腓腸／比目魚肌）與脛後肌（變腳尖或外側先落地）；膕旁肌過緊（膝伸不直）",
       fmRisk: "小腿太緊把腳尖往下拉，變成腳尖或腳掌外側先踩地、容易翻腳刀。",
-      aff: { k:[48,68], a:[58,92], t:[67,88] }, hlth:{ k:[32,69], a:[22,90], t:[31,94] },
-      activeDot: [55,79], tightDot: [50,83]
-    },
-    {
-      id: "lr", num: "②", code: "LR", name: "承重反應", pct: "0–12%", stage: "著地吸震期", sub: "p21", stance: true, jumpPct: 0.07,
+      aff: { k:[48,68], a:[58,92], t:[67,88] }, hlth:{ k:[32,69], a:[22,90], t:[31,94] }, activeDot: [55,79], tightDot: [50,83] },
+    { id: "lr", num: "②", code: "LR", name: "承重反應", pct: "0–12%", stage: "著地吸震期", sub: "p21", stance: true, jumpPct: 0.07,
       joints: ["髖：屈曲約 20°", "膝：微彎約 15° 避震", "踝：微蹠屈 5° 平貼地面"],
       taskTh: "全腳掌平順貼地，股四頭肌與脛前肌同步離心煞車，膝微彎 15° 吸收衝擊力。",
       taskFm: "全腳掌平平踩穩，膝蓋像避震器一樣微微彎曲接住體重。",
       active: "脛前肌（離心防拍地）、股四頭肌（離心控微彎防軟腳）、臀大／臀中肌",
       tight: "比目魚肌與腓腸肌（把小腿往後推→一踩就膝過伸鎖死）；髖內收肌（夾腳）",
       fmRisk: "一踩下去膝蓋就用力往後頂死（反折），或大腿抓不住而突然軟腳。",
-      aff: { k:[49,68], a:[45,93], t:[58,94] }, hlth:{ k:[32,68], a:[20,88], t:[27,94] },
-      activeDot: [46,56], tightDot: [43,82]
-    },
-    {
-      id: "mst", num: "③", code: "MSt", name: "站立中期", pct: "12–31%", stage: "單腳支撐期", sub: "p22", stance: true, jumpPct: 0.21,
+      aff: { k:[49,68], a:[45,93], t:[58,94] }, hlth:{ k:[32,68], a:[20,88], t:[27,94] }, activeDot: [46,56], tightDot: [43,82] },
+    { id: "mst", num: "③", code: "MSt", name: "站立中期", pct: "12–31%", stage: "單腳支撐期", sub: "p22", stance: true, jumpPct: 0.21,
       joints: ["髖：接近中立 0°", "膝：微彎漸伸直 0–5°", "踝：背屈 5–10°（小腿前傾）"],
       taskTh: "患側單腳獨立支撐，啟動「腳踝滾動（Ankle Rocker）」讓小腿前傾、重心越過腳踝。",
       taskFm: "患側腳單獨撐穩全身，小腿順順往前傾，讓好腳可以放心往前跨。",
       active: "臀中肌（額狀面穩骨盆不掉）、比目魚肌（離心煞車控小腿平順前傾）",
       tight: "比目魚肌、腓腸肌與跟腱（最大卡點：擋住小腿前傾→逼出膝過伸）；脛後肌（足內翻）",
       fmRisk: "患側腳撐不久或屁股歪掉，害好腳只敢跨很小一步就趕快落地救火。",
-      aff: { k:[42,68], a:[40,93], t:[53,94] }, hlth:{ k:[46,66], a:[36,84], t:[47,85] },
-      activeDot: [38,44], tightDot: [38,82]
-    },
-    {
-      id: "tst", num: "④", code: "TSt", name: "站立後期", pct: "31–50%", stage: "單腳支撐期", sub: "p22", stance: true, jumpPct: 0.40,
+      aff: { k:[42,68], a:[40,93], t:[53,94] }, hlth:{ k:[46,66], a:[36,84], t:[47,85] }, activeDot: [38,44], tightDot: [38,82] },
+    { id: "tst", num: "④", code: "TSt", name: "站立後期", pct: "31–50%", stage: "單腳支撐期", sub: "p22", stance: true, jumpPct: 0.40,
       joints: ["髖：伸展 10–20°（腿在後方）", "膝：接近伸直 0–5°", "踝：背屈 10°、腳跟開始離地"],
       taskTh: "重心越過前足進入「前足滾動」，大腿拉到身體後方做出髖伸展，拉長跟腱儲能。",
       taskFm: "身體繼續往前走，患側腳留在後方、腳跟慢慢抬起，幫下一步出腳儲備力量。",
       active: "小腿三頭肌（離心轉等長穩踝並拉長跟腱儲能）、臀大肌與核心（防折腰）",
       tight: "髖屈肌群（髂腰肌、股直肌過緊→拉不回後方、變折腰代償）；小腿後側提早拉跟",
       fmRisk: "大腿拉不回身體後面，變成挺肚子用腰硬折，或腳跟太早離地站不穩。",
-      aff: { k:[31,69], a:[23,89], t:[34,94] }, hlth:{ k:[50,67], a:[58,92], t:[68,89] },
-      activeDot: [26,80], tightDot: [37,54]
-    },
-    {
-      id: "psw", num: "⑤", code: "PSw", name: "擺盪前期", pct: "50–62%", stage: "推蹬準備期", sub: "p23", stance: true, jumpPct: 0.56,
+      aff: { k:[31,69], a:[23,89], t:[34,94] }, hlth:{ k:[50,67], a:[58,92], t:[68,89] }, activeDot: [26,80], tightDot: [37,54] },
+    { id: "psw", num: "⑤", code: "PSw", name: "擺盪前期", pct: "50–62%", stage: "推蹬準備期", sub: "p23", stance: true, jumpPct: 0.56,
       joints: ["髖：由伸展切回屈曲", "膝：自然啟動彎曲 35–40°", "踝：蹠屈 15°（大拇趾推蹬）"],
       taskTh: "雙支撐轉換期：Push-off（大拇趾推蹬）＋ Pull-off（髂腰肌前拉）雙引擎啟動屈膝。",
       taskFm: "重心移到好腳時，後面的患側腳用大拇趾側輕輕蹬一下，膝蓋自然放鬆彎起來。",
       active: "小腿三頭肌＋腓骨肌（大拇趾向心推蹬防內翻）、髂腰肌（伸展瞬間切屈曲）",
       tight: "脛後肌與小腿三頭肌（推蹬變足內翻偏小趾側）；股直肌（過度活躍扯直膝蓋）",
       fmRisk: "劃圈走路的隱形起點！後腳翻向外側蹬不動，或太用力抬腿反而把膝蓋扯直。",
-      aff: { k:[37,70], a:[23,86], t:[32,94] }, hlth:{ k:[48,68], a:[48,93], t:[61,94] },
-      activeDot: [28,90], tightDot: [40,58]
-    },
-    {
-      id: "isw", num: "⑥", code: "ISw", name: "擺盪初期", pct: "62–75%", stage: "擺盪跨步期", sub: "p24", stance: false, jumpPct: 0.68,
+      aff: { k:[37,70], a:[23,86], t:[32,94] }, hlth:{ k:[48,68], a:[48,93], t:[61,94] }, activeDot: [28,90], tightDot: [40,58] },
+    { id: "isw", num: "⑥", code: "ISw", name: "擺盪初期", pct: "62–75%", stage: "擺盪跨步期", sub: "p24", stance: false, jumpPct: 0.68,
       joints: ["髖：屈曲約 15° 前擺", "膝：屈曲達高峰約 60°", "踝：由蹠屈轉背屈"],
       taskTh: "足尖離地，大腿前擺加速帶動小腿因慣性彎曲達最高點，縮短下肢長度避免絆倒。",
       taskFm: "腳離開地面往前帶，膝蓋彎到最高把腿縮短，避免腳尖卡到地板。",
       active: "髂腰肌（主力前拉大腿）、脛前肌（主動勾腳尖背屈）、膕旁肌（輔助屈膝）",
       tight: "股直肌（最經典「僵硬膝」卡點，膝蓋彎不起來）；小腿後側與脛後肌（垂足內翻）",
       fmRisk: "膝蓋打不彎變成整條腿硬梆梆，只好抬高屁股往旁邊甩出去（劃圈）。",
-      aff: { k:[45,67], a:[29,82], t:[38,87] }, hlth:{ k:[40,68], a:[39,93], t:[52,94] },
-      activeDot: [41,54], tightDot: [46,58]
-    },
-    {
-      id: "msw", num: "⑦", code: "MSw", name: "擺盪中期", pct: "75–87%", stage: "擺盪跨步期", sub: "p24", stance: false, jumpPct: 0.81,
+      aff: { k:[45,67], a:[29,82], t:[38,87] }, hlth:{ k:[40,68], a:[39,93], t:[52,94] }, activeDot: [41,54], tightDot: [46,58] },
+    { id: "msw", num: "⑦", code: "MSw", name: "擺盪中期", pct: "75–87%", stage: "擺盪跨步期", sub: "p24", stance: false, jumpPct: 0.81,
       joints: ["髖：屈曲約 25°", "膝：由 60° 漸放直", "踝：背屈至中立 0°（淨空 1–2 cm）"],
       taskTh: "擺盪腳通過支撐腳旁，足尖離地僅 1–2 公分，最考驗脛前肌淨空與健側臀中肌穩定。",
       taskFm: "患側腳在半空中經過好腳旁邊，離地板最近、最容易踢到門檻或地毯。",
       active: "脛前肌（持續勾腳淨空地板）、髖屈肌（維持高度）、健側臀中肌（撐穩骨盆）",
       tight: "小腿後側與脛後肌（拉垂腳尖造成垂足拖地）；股直肌（前期沒彎夠此處持續卡住）",
       fmRisk: "腳尖勾不起來一直拖地絆倒，或好手過度彎腰壓拐杖反而害患腳越甩越歪。",
-      aff: { k:[50,65], a:[42,87], t:[54,87] }, hlth:{ k:[38,68], a:[37,93], t:[50,94] },
-      activeDot: [46,78], tightDot: [40,81]
-    },
-    {
-      id: "tsw", num: "⑧", code: "TSw", name: "擺盪後期", pct: "87–100%", stage: "擺盪跨步期", sub: "p24", stance: false, jumpPct: 0.93,
+      aff: { k:[50,65], a:[42,87], t:[54,87] }, hlth:{ k:[38,68], a:[37,93], t:[50,94] }, activeDot: [46,78], tightDot: [40,81] },
+    { id: "tsw", num: "⑧", code: "TSw", name: "擺盪後期", pct: "87–100%", stage: "擺盪跨步期", sub: "p24", stance: false, jumpPct: 0.93,
       joints: ["髖：維持屈曲約 20°", "膝：擺直伸膝至 0–5°", "踝：維持中立 0° 準備著地"],
       taskTh: "小腿往前擺直並由膕旁肌離心煞車減速，腳跟精準對準地面迎接下一次初期著地。",
       taskFm: "落地前把小腿順順往前伸直、煞車放慢，讓腳跟重新對準地板準備踩下。",
       active: "膕旁肌（離心煞車減速小腿）、股四頭肌（確保伸膝到位）、脛前肌（踝中立）",
       tight: "膕旁肌（過緊限制伸膝、步幅變短）；小腿後側（落地前就搶先墊腳）",
       fmRisk: "小腿伸不直導致步伐變短，或腳還沒踩到地就先繃直墊腳尖。",
-      aff: { k:[50,66], a:[59,88], t:[68,84] }, hlth:{ k:[33,69], a:[26,92], t:[38,94] },
-      activeDot: [43,58], tightDot: [55,78]
-    }
+      aff: { k:[50,66], a:[59,88], t:[68,84] }, hlth:{ k:[33,69], a:[26,92], t:[38,94] }, activeDot: [43,58], tightDot: [55,78] }
   ];
 
   function renderMiniHuman(p, isActive) {
@@ -1454,7 +1473,7 @@ tr:last-child td { border-bottom: none; }
           </button>
         `).join("")}
       </div>
-      <svg viewBox="0 0 800 34" width="100%" style="display:block;margin:4px 0 8px;" aria-label="站立期60%與擺盪期40%比例條">
+      <svg viewBox="0 0 800 34" width="100%" style="display:block;margin:4px 0 8px;">
         <rect x="0" y="3" width="495" height="26" rx="6" fill="#2B5D5A"/>
         <text x="247" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">站立期 Stance Phase（約 60%：踩地承重・問題多半藏在這裡）</text>
         <rect x="503" y="3" width="297" height="26" rx="6" fill="#A85B32"/>
@@ -1482,13 +1501,12 @@ tr:last-child td { border-bottom: none; }
 
   function svgThreeRockers() {
     return `<div class="svg-figure">
-      <svg viewBox="0 0 760 190" width="100%" style="max-width:740px;height:auto;" aria-label="走路三支點滾動原理圖">
+      <svg viewBox="0 0 760 190" width="100%" style="max-width:740px;height:auto;">
         <rect x="10" y="10" width="225" height="168" rx="10" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.5"/>
         <text x="122" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">① 腳跟滾動 Heel Rocker</text>
         <line x1="32" y1="118" x2="212" y2="118" stroke="#55615C" stroke-width="2"/>
         <path d="M90,52 L106,108 L156,92" fill="none" stroke="#2B5D5A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="106" cy="113" r="6.5" fill="#C53030" stroke="#fff" stroke-width="1.5"/>
-        <path d="M136,74 Q158,82 158,106" fill="none" stroke="#C53030" stroke-width="2.5" stroke-dasharray="4 2"/>
         <text x="122" y="142" text-anchor="middle" font-size="11.5" fill="#1F2825">腳跟著地為軸・脛前肌煞車貼地</text>
         <text x="122" y="160" text-anchor="middle" font-size="11" fill="#5B4B8A" font-weight="700">最怕：小腿過緊→腳尖先著地</text>
         <text x="250" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="#A85B32">→</text>
@@ -1497,7 +1515,6 @@ tr:last-child td { border-bottom: none; }
         <line x1="289" y1="118" x2="469" y2="118" stroke="#55615C" stroke-width="2"/>
         <path d="M385,50 L364,112 L422,112" fill="none" stroke="#2B5D5A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="364" cy="110" r="6.5" fill="#C53030" stroke="#fff" stroke-width="1.5"/>
-        <path d="M348,60 Q378,48 405,62" fill="none" stroke="#C53030" stroke-width="2.5" stroke-dasharray="4 2"/>
         <text x="379" y="142" text-anchor="middle" font-size="11.5" fill="#1F2825">小腿平順前傾・身體越過腳踝</text>
         <text x="379" y="160" text-anchor="middle" font-size="11" fill="#5B4B8A" font-weight="700">最怕：比目魚肌過緊→膝過伸</text>
         <text x="507" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="#A85B32">→</text>
@@ -1509,7 +1526,6 @@ tr:last-child td { border-bottom: none; }
         <text x="636" y="142" text-anchor="middle" font-size="11.5" fill="#1F2825">腳跟離地・大拇趾推蹬出發</text>
         <text x="636" y="160" text-anchor="middle" font-size="11" fill="#5B4B8A" font-weight="700">最怕：脛後肌過緊→足內翻</text>
       </svg>
-      <div class="svg-caption">走路「三支點滾動」原理（Three Rockers）：腳跟 → 腳踝 → 前足順暢滾動，任一支點卡死都會迫使上方膝蓋或骨盆代償。</div>
     </div>`;
   }
 
@@ -1531,22 +1547,30 @@ tr:last-child td { border-bottom: none; }
   function svgKneeLanding() {
     const isNorm = state.stageView.p21 === "norm";
     return `<div class="svg-figure">${stageToggleHtml("p21", "正常著地避震", "中風偏離：膝過伸／前足先踩")}
-      ${isNorm ? `<svg viewBox="0 0 680 220" width="100%" style="max-width:660px;height:auto;"><rect x="8" y="8" width="664" height="204" rx="12" fill="#F6FAF9" stroke="#C6D8D6"/><line x1="60" y1="184" x2="360" y2="184" stroke="#55615C" stroke-width="2"/><polyline points="185,90 212,136 198,180 242,182" fill="none" stroke="#2B5D5A" stroke-width="13" stroke-linecap="round"/><path d="M196,98 Q212,114 214,130" fill="none" stroke="#C53030" stroke-width="6.5" stroke-linecap="round"/><line x1="224" y1="182" x2="194" y2="56" stroke="#2B5D5A" stroke-width="2.2" stroke-dasharray="6 4"/><text x="385" y="52" font-size="15" font-weight="800" fill="#2B5D5A">✓ 正常著地：像避震器一樣接住體重</text><text x="385" y="86" font-size="13" fill="#1F2825">股四頭肌與脛前肌離心緩衝，GRF 力線落膝後</text></svg>` : `<svg viewBox="0 0 680 220" width="100%" style="max-width:660px;height:auto;"><rect x="8" y="8" width="664" height="204" rx="12" fill="#F4F1FA" stroke="#B8A9D6"/><line x1="60" y1="184" x2="360" y2="184" stroke="#55615C" stroke-width="2"/><polyline points="185,90 174,138 202,178 244,182" fill="none" stroke="#2B5D5A" stroke-width="13" stroke-linecap="round"/><path d="M180,148 Q188,162 198,174" fill="none" stroke="#5B4B8A" stroke-width="7.5" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="216" y1="182" x2="216" y2="56" stroke="#5B4B8A" stroke-width="2.5" stroke-dasharray="6 4"/><text x="385" y="52" font-size="15" font-weight="800" fill="#4A3B75">✗ 偏離：膝過伸鎖死（Back Knee）</text><text x="385" y="86" font-size="13" fill="#1F2825">比目魚肌過緊或重心死壓腳跟，GRF 力線落膝前</text></svg>`}${legendHtml()}</div>`;
+      <div style="font-size:14px;font-weight:700;color:${isNorm ? "#2B5D5A" : "#4A3B75"};padding:12px;">
+        ${isNorm ? "✓ 正常著地：股四頭肌與脛前肌離心緩衝，GRF 力線落膝後" : "✗ 偏離：比目魚肌過緊或重心死壓腳跟，GRF 力線落膝前迫使膝過伸鎖死"}
+      </div>${legendHtml()}</div>`;
   }
   function svgPelvisAnkle() {
     const isNorm = state.stageView.p22 === "norm";
     return `<div class="svg-figure">${stageToggleHtml("p22", "正常單腳支撐＋髖伸展", "中風偏離：骨盆下墜／折腰鎖膝")}
-      ${isNorm ? `<svg viewBox="0 0 680 190" width="100%" style="max-width:660px;height:auto;"><rect x="8" y="8" width="664" height="174" rx="12" fill="#F6FAF9" stroke="#C6D8D6"/><text x="340" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#2B5D5A">✓ 骨盆水平穩定（臀中肌出力）＋ 小腿前傾做出髖伸展 10–20°</text><text x="340" y="96" text-anchor="middle" font-size="13.5" fill="#1F2825">跟腱拉長儲能，讓好腳能安心往前跨出足夠步長</text></svg>` : `<svg viewBox="0 0 680 190" width="100%" style="max-width:660px;height:auto;"><rect x="8" y="8" width="664" height="174" rx="12" fill="#F4F1FA" stroke="#B8A9D6"/><text x="340" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#4A3B75">✗ 臀中肌無力致骨盆下墜／髖屈肌過緊致折腰短步</text><text x="340" y="96" text-anchor="middle" font-size="13.5" fill="#1F2825">對側腳被迫提早落地救火，形成不對稱步態</text></svg>`}${legendHtml()}</div>`;
+      <div style="font-size:14px;font-weight:700;color:${isNorm ? "#2B5D5A" : "#4A3B75"};padding:12px;">
+        ${isNorm ? "✓ 骨盆水平穩定（臀中肌出力）＋ 小腿前傾做出髖伸展 10–20°" : "✗ 臀中肌無力致骨盆下墜／髖屈肌過緊致折腰短步"}
+      </div>${legendHtml()}</div>`;
   }
   function svgPushPullTowel() {
     const isNorm = state.stageView.p23 === "norm";
     return `<div class="svg-figure">${stageToggleHtml("p23", "正常推蹬＋自然屈膝", "中風偏離：足內翻＋股直肌扯直")}
-      ${isNorm ? `<svg viewBox="0 0 680 185" width="100%" style="max-width:660px;height:auto;"><rect x="8" y="8" width="664" height="169" rx="12" fill="#FBF3EA" stroke="#E7CEB5"/><text x="340" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#854321">✓ 雙引擎啟動：大拇趾推蹬（Push-off）＋ 髂腰肌前拉（Pull-off）</text><text x="340" y="96" text-anchor="middle" font-size="13.5" fill="#1F2825">小腿三頭肌＋腓骨肌防內翻推蹬，膝蓋自然彎曲 35–40°</text></svg>` : `<svg viewBox="0 0 680 185" width="100%" style="max-width:660px;height:auto;"><rect x="8" y="8" width="664" height="169" rx="12" fill="#F4F1FA" stroke="#B8A9D6"/><text x="340" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#4A3B75">✗ 劃圈隱形起點：足內翻蹬不動 ＋ 股直肌把膝蓋扯直</text><text x="340" y="96" text-anchor="middle" font-size="13.5" fill="#1F2825">建議先墊毛巾練慢放腳跟，並於側臥練「一半力氣」輕彎</text></svg>`}${legendHtml()}</div>`;
+      <div style="font-size:14px;font-weight:700;color:${isNorm ? "#854321" : "#4A3B75"};padding:12px;">
+        ${isNorm ? "✓ 雙引擎啟動：大拇趾推蹬（Push-off）＋ 髂腰肌前拉（Pull-off）" : "✗ 劃圈隱形起點：足內翻蹬不動 ＋ 股直肌把膝蓋扯直"}
+      </div>${legendHtml()}</div>`;
   }
   function svgSwingClearance() {
     const isNorm = state.stageView.p24 === "norm";
     return `<div class="svg-figure">${stageToggleHtml("p24", "正常淨空跨步（ISw→TSw）", "中風偏離：僵硬膝劃圈／垂足拖地")}
-      ${isNorm ? `<svg viewBox="0 0 680 185" width="100%" style="max-width:660px;height:auto;"><rect x="8" y="8" width="664" height="169" rx="12" fill="#F6FAF9" stroke="#C6D8D6"/><text x="340" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#2B5D5A">✓ ⑥ 屈膝高峰 60° → ⑦ 足尖淨空 1–2 cm → ⑧ 伸膝減速準備著地</text><text x="340" y="96" text-anchor="middle" font-size="13.5" fill="#1F2825">脛前肌維持中立背屈，健側臀中肌穩住骨盆</text></svg>` : `<svg viewBox="0 0 680 185" width="100%" style="max-width:660px;height:auto;"><rect x="8" y="8" width="664" height="169" rx="12" fill="#F4F1FA" stroke="#B8A9D6"/><text x="340" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#4A3B75">✗ 僵硬膝劃圈 ＋ 垂足拖地風險（＋健側壓拐歪斜）</text><text x="340" y="96" text-anchor="middle" font-size="13.5" fill="#1F2825">採運動＋FES＋AFO 三軌並進，搭配貼地滑步與調整健側軀幹</text></svg>`}${legendHtml()}</div>`;
+      <div style="font-size:14px;font-weight:700;color:${isNorm ? "#2B5D5A" : "#4A3B75"};padding:12px;">
+        ${isNorm ? "✓ ⑥ 屈膝高峰 60° → ⑦ 足尖淨空 1–2 cm → ⑧ 伸膝減速準備著地" : "✗ 僵硬膝劃圈 ＋ 垂足拖地風險（採運動＋FES＋AFO 三軌並進）"}
+      </div>${legendHtml()}</div>`;
   }
   function svgAbnormalGait(key) {
     const labels = {
@@ -1561,21 +1585,10 @@ tr:last-child td { border-bottom: none; }
     return `<div class="svg-figure" style="margin:10px 0;"><div style="font-size:13.5px;font-weight:700;color:#4A3B75;padding:12px;">${labels[key] || labels.circ}</div>${legendHtml()}</div>`;
   }
   function svgUpstreamMap() {
-    return `<div class="svg-figure">
-      <svg viewBox="0 0 720 140" width="100%" style="max-width:700px;height:auto;">
-        <rect x="12" y="12" width="210" height="50" rx="8" fill="#F4F1FA" stroke="#5B4B8A" stroke-width="1.5"/>
-        <text x="117" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#4A3B75">劃圈／提髖（⑥–⑦ 擺盪期）</text>
-        <text x="255" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#A85B32">← 回溯</text>
-        <rect x="292" y="12" width="416" height="50" rx="8" fill="#FBF3EA" stroke="#A85B32" stroke-width="1.5"/>
-        <text x="500" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#854321">上游：④ 站立後期 ＋ ⑤ 擺盪前期（鎖膝、推蹬內翻）</text>
-        <rect x="12" y="76" width="210" height="50" rx="8" fill="#F4F1FA" stroke="#5B4B8A" stroke-width="1.5"/>
-        <text x="117" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#4A3B75">膝過伸反折（②–③ 支撐期）</text>
-        <text x="255" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#2B5D5A">← 回溯</text>
-        <rect x="292" y="76" width="416" height="50" rx="8" fill="#EBF3F2" stroke="#2B5D5A" stroke-width="1.5"/>
-        <text x="500" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E4441">上游：① 初期著地 ＋ ② 承重反應（比目魚肌緊、卡腳跟）</text>
-      </svg>
-      <div class="svg-caption">因果回溯原則（Upstream Thinking）：看到的代償多半是下游結果，優先往回找前 1～2 個時期。</div>
-    </div>`;
+    return `<div class="svg-figure"><div class="grid-2" style="text-align:left;font-size:13px;">
+      <div class="widget-result"><strong>劃圈／提髖（⑥–⑦ 擺盪期）</strong><br>← 回溯上游：④ 站立後期 ＋ ⑤ 擺盪前期（鎖膝、推蹬內翻）</div>
+      <div class="widget-result"><strong>膝過伸反折（②–③ 支撐期）</strong><br>← 回溯上游：① 初期著地 ＋ ② 承重反應（比目魚肌緊、卡腳跟）</div>
+    </div></div>`;
   }
   function svgToolboxEnv() {
     return `<div class="svg-figure"><div class="grid-3" style="text-align:left;font-size:12.5px;">
@@ -1596,18 +1609,10 @@ tr:last-child td { border-bottom: none; }
     </div></div>`;
   }
   function svgAfoMoment() {
-    return `<div class="svg-figure">
-      <svg viewBox="0 0 680 150" width="100%" style="max-width:660px;height:auto;">
-        <rect x="10" y="10" width="315" height="130" rx="10" fill="#F6FAF9" stroke="#C6D8D6"/>
-        <text x="167" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#2B5D5A">略增背屈／微墊高鞋跟</text>
-        <text x="167" y="74" text-anchor="middle" font-size="12.5" fill="#C53030" font-weight="700">GRF 力線往膝後移動 → 抑制膝過伸</text>
-        <text x="167" y="106" text-anchor="middle" font-size="11.5" fill="#55615C">（極弱股四頭肌慎防軟腳）</text>
-        <rect x="355" y="10" width="315" height="130" rx="10" fill="#F4F1FA" stroke="#B8A9D6"/>
-        <text x="512" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4A3B75">過度蹠屈／鞋跟過低</text>
-        <text x="512" y="74" text-anchor="middle" font-size="12.5" fill="#5B4B8A" font-weight="700">GRF 力線落膝前 → 加劇膝過伸力矩</text>
-        <text x="512" y="106" text-anchor="middle" font-size="11.5" fill="#55615C">卡死腳踝滾動，換鞋後須重新確認</text>
-      </svg>
-    </div>`;
+    return `<div class="svg-figure"><div class="grid-2" style="text-align:left;font-size:13px;">
+      <div class="widget-result"><strong style="color:#2B5D5A;">略增背屈／微墊高鞋跟</strong><br>GRF 力線往膝後移動 → 抑制膝過伸（極弱股四頭肌慎防軟腳）</div>
+      <div class="widget-result"><strong style="color:#5B4B8A;">過度蹠屈／鞋跟過低</strong><br>GRF 力線落膝前 → 加劇膝過伸力矩，卡死腳踝滾動</div>
+    </div></div>`;
   }
 
   /* ================= 頁面渲染 ================= */
@@ -1615,11 +1620,11 @@ tr:last-child td { border-bottom: none; }
     const isTh = state.mode === "therapist";
     return `
       <section class="hero-box">
-        <span class="eyebrow">${isTh ? "治療師專業版｜實證定方向 × 實作學手感 × 3D 理論調控" : "家屬與個案衛教版｜看懂走路四步驟，陪走更安心"}</span>
+        <span class="eyebrow">${isTh ? "治療師專業版｜實證定方向 × 實作學手感 × 3D 漫畫白模" : "家屬與個案衛教版｜看懂走路四步驟，陪走更安心"}</span>
         <h1>中風步態評估與 3D 實驗室</h1>
         <p class="hero-lead">${isTh
-          ? "整合 Rancho Los Amigos 步態八時期、現代步態實證、各時期主力出力與易緊肌肉表、認證講師實作影片，以及全新結合網頁理論的「3D 步態實驗室」。右上角可一鍵切換為「家屬版」直接衛教溝通。"
-          : "中風後走路卡關，一直提醒「不要往外甩、腳抬高」常常反而讓身體更緊繃。這份指南用 4 個生活化步驟帶您看懂走路的秘密，搭配 3D 透視模型、示範影片與居家安全練習。"
+          ? "整合 Rancho Los Amigos 步態八時期、現代步態實證、各時期主力出力與易緊肌肉表、認證講師實作影片，以及全新升級「漫畫白模」風格的 3D 步態實驗室。右上角可一鍵切換為「家屬版」直接衛教溝通。"
+          : "中風後走路卡關，一直提醒「不要往外甩、腳抬高」常常反而讓身體更緊繃。這份指南用 4 個生活化步驟帶您看懂走路的秘密，搭配 3D 漫畫白模透視、示範影片與居家安全練習。"
         }</p>
       </section>
       <div class="grid-3" style="margin-bottom:18px;">
@@ -1654,10 +1659,10 @@ tr:last-child td { border-bottom: none; }
           <p class="entry-desc">${isTh ? "解析 AFO 與鞋跟高度如何連動膝力矩，以及轉彎、變速、樓梯與不平地面訓練。" : "破解戴護具迷思、學會檢查壓紅點與拐杖高度。"}</p>
         </button>
         <button class="entry-card" type="button" data-nav-tab="lab" style="background:var(--terra-soft);border-color:var(--terra);">
-          <span class="entry-num">06｜3D 理論調控</span>
+          <span class="entry-num">06｜3D 漫畫白模</span>
           <h2 class="entry-title">3D 步態實驗室</h2>
           <p class="entry-q">${isTh ? "三支點 × 雙引擎 × GRF 力線" : "透視肌肉與走路動作，一看就懂"}</p>
-          <p class="entry-desc">${isTh ? "9 種預設型態、A/B 成因切換、四色肌肉開關、WebM 錄製與 Blender JSON 匯出。" : "切換常見走法與護具，360° 旋轉觀看重點肌肉怎麼出力與哪裡太緊。"}</p>
+          <p class="entry-desc">${isTh ? "9 種預設型態、A/B 成因切換、四色肌肉開關、Blender JSON v2.1 匯出視窗。" : "切換常見走法與護具，360° 旋轉觀看重點肌肉怎麼出力與哪裡太緊。"}</p>
         </button>
       </div>
       <div class="tip-strip">
@@ -1668,27 +1673,12 @@ tr:last-child td { border-bottom: none; }
 
   function renderM1() {
     if (state.mode === "family") {
-      return `<div class="page-head"><h2>步態地圖｜看懂走路的四個步驟，陪走更有效</h2><p>把焦點放在「患側腳」怎麼完成這 4 步，就能看懂真正的卡關點。</p></div>
-        <div class="card" id="m1-fm-4steps"><div class="card-head"><div><div class="tier-row">${badge("fam", "家屬衛教版")}</div><h3>走路的 4 個連續步驟（接力賽原理）</h3></div>${saveBtn("m1-fm-4steps", "家屬版：走路四步驟與陪走觀察", "m1")}</div>${svgGaitOverview()}${svgThreeRockers()}</div>
-        <div class="card"><h4>在家陪走時，家屬可以先幫忙觀察的 3 件事</h4><ul>
-          <li><strong>觀察一（安全優先）</strong>：腳尖會不會常勾到地板？腳踝會不會往外側翻？</li>
-          <li><strong>觀察二（放慢與停頓）</strong>：不要催促「走快一點」，改提醒「患側腳先踩穩、吐口氣」。</li>
-          <li><strong>觀察三（記錄卡點給治療師）</strong>：側錄一小段走路影片，回診能幫治療師更快抓到重點。</li>
-        </ul></div>`;
+      return `<div class="page-head"><h2>步態地圖｜看懂走路的四個步驟，陪走更有效</h2></div>
+        <div class="card" id="m1-fm-4steps"><div class="card-head"><div><div class="tier-row">${badge("fam", "家屬衛教版")}</div><h3>走路的 4 個連續步驟（接力賽原理）</h3></div>${saveBtn("m1-fm-4steps", "家屬版：走路四步驟與陪走觀察", "m1")}</div>${svgGaitOverview()}${svgThreeRockers()}</div>`;
     }
-    return `<div class="page-head"><h2>步態地圖｜八時期總覽與滾動原理</h2><p>把 Rancho Los Amigos 八時期整合進四大連續階段，一眼掌握各時期主力出力肌群、張力卡點與因果回溯邏輯。</p></div>
-      <div class="card" id="m1-th-map"><div class="card-head"><div><div class="tier-row">${badge("mech", "基礎力學")}${badge("evid", "步態分期")}</div><h3>1. Rancho Los Amigos 八時期全景與肌肉拆解</h3></div>${saveBtn("m1-th-map", "八時期出力與易緊肌肉總表", "m1")}</div>${svgGaitOverview()}
-        <div class="table-wrap"><table><thead><tr><th>階段與步態時期</th><th>核心任務</th><th>關鍵主力出力肌</th><th>中風最容易太緊／卡住</th></tr></thead><tbody>
-          <tr><td><strong>著地吸震期</strong> ① IC (0–2%)</td><td>腳跟輕碰地、踝中立準備承重。</td><td>脛前肌、股四頭肌、臀大肌。</td><td>腓腸／比目魚肌、脛後肌、膕旁肌。</td></tr>
-          <tr><td><strong>著地吸震期</strong> ② LR (0–12%)</td><td>全腳掌平貼、膝微彎 15° 避震。</td><td>脛前肌、股四頭肌、臀大／臀中肌。</td><td>比目魚肌、腓腸肌（致膝過伸）。</td></tr>
-          <tr><td><strong>單腳支撐期</strong> ③ MSt (12–31%)</td><td>單腳撐穩、小腿前傾（踝背屈）。</td><td>臀中肌、比目魚肌離心煞車。</td><td>比目魚肌、腓腸肌、跟腱、脛後肌。</td></tr>
-          <tr><td><strong>單腳支撐期</strong> ④ TSt (31–50%)</td><td>腳跟離地、髖伸展 10–20° 儲能。</td><td>小腿三頭肌、臀大肌與核心。</td><td>髖屈肌群（髂腰肌、股直肌）。</td></tr>
-          <tr><td><strong>推蹬準備期</strong> ⑤ PSw (50–62%)</td><td>Push-off＋Pull-off 雙引擎啟動。</td><td>小腿三頭肌＋腓骨肌、髂腰肌。</td><td>脛後肌、股直肌（扯直膝蓋）。</td></tr>
-          <tr><td><strong>擺盪跨步期</strong> ⑥ ISw (62–75%)</td><td>腳尖離地、屈膝高峰約 60°。</td><td>髂腰肌、脛前肌、膕旁肌。</td><td>股直肌（僵硬膝）、小腿後側。</td></tr>
-          <tr><td><strong>擺盪跨步期</strong> ⑦ MSw (75–87%)</td><td>足尖淨空僅 1–2 公分。</td><td>脛前肌、髖屈肌、健側臀中肌。</td><td>小腿後側與脛後肌（垂足拖地）。</td></tr>
-          <tr><td><strong>擺盪跨步期</strong> ⑧ TSw (87–100%)</td><td>伸膝減速煞車準備再著地。</td><td>膕旁肌、股四頭肌、脛前肌。</td><td>膕旁肌、小腿後側。</td></tr>
-        </tbody></table></div>${svgThreeRockers()}
-        <div class="video-box"><div class="video-head"><span class="video-title">延伸教學｜走路「三支點滾動（Rocker Function）」完整解析</span><a class="video-link" href="http://www.youtube.com/watch?v=1G4fg0m5kSM" target="_blank" rel="noopener">▶ すなリハチャンネル（11分）</a></div><p style="font-size:14px;margin:0;">分章節詳解腳跟滾動、腳踝滾動、前足滾動與足趾滾動的力學銜接。</p></div>
+    return `<div class="page-head"><h2>步態地圖｜八時期總覽與滾動原理</h2></div>
+      <div class="card" id="m1-th-map"><div class="card-head"><div><div class="tier-row">${badge("mech", "基礎力學")}${badge("evid", "步態分期")}</div><h3>1. Rancho Los Amigos 八時期全景與肌肉拆解</h3></div>${saveBtn("m1-th-map", "八時期出力與易緊肌肉總表", "m1")}</div>${svgGaitOverview()}${svgThreeRockers()}
+        <div class="video-box"><div class="video-head"><span class="video-title">延伸教學｜走路「三支點滾動（Rocker Function）」完整解析</span><a class="video-link" href="http://www.youtube.com/watch?v=1G4fg0m5kSM" target="_blank" rel="noopener">▶ すなリハチャンネル（11分）</a></div></div>
       </div>`;
   }
 
@@ -1703,69 +1693,54 @@ tr:last-child td { border-bottom: none; }
     ];
     let body = "";
     if (sub === "p21") {
-      body = `<div class="card" id="m21-core"><div class="card-head"><div><div class="tier-row">${badge(isTh ? "mech" : "fam", isTh ? "基礎力學" : "家屬衛教版")}</div><h3>著地吸震期（① 初期著地 IC ＋ ② 承重反應 LR）</h3></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="lab-jump-btn" type="button" data-jump-lab="backknee" data-jump-lab-phase="0.07" data-jump-lab-pause="1" data-jump-label="3D：著地吸震期">在 3D 實驗室對照此階段 →</button>${saveBtn("m21-core", "著地吸震期（IC/LR）實戰與影片", "m2", "p21")}</div></div>
+      body = `<div class="card" id="m21-core"><div class="card-head"><h3>著地吸震期（① IC ＋ ② LR）</h3>
+        <div style="display:flex;gap:6px;"><button class="lab-jump-btn" type="button" data-jump-lab="backknee" data-jump-lab-phase="0.07" data-jump-lab-pause="1" data-jump-label="3D：著地吸震期">在 3D 實驗室對照 →</button>${saveBtn("m21-core", "著地吸震期（IC/LR）實戰與影片", "m2", "p21")}</div></div>
         ${svgKneeLanding()}
-        <div class="video-box cert"><div class="video-head"><span class="video-title">精選實作影片（膝過伸、軟腳、足拍地與破除協同）</span><div class="video-links">
-          <a class="video-link" href="http://www.youtube.com/watch?v=UuK05fdswp8" target="_blank" rel="noopener">▶ STROKE LAB 膝過伸</a>
-          <a class="video-link" href="http://www.youtube.com/watch?v=f54VeLP2P9o" target="_blank" rel="noopener">▶ STROKE LAB 軟腳</a>
+        <div class="video-box cert"><div class="video-head"><span class="video-title">精選實作影片</span><div class="video-links">
+          <a class="video-link" href="http://www.youtube.com/watch?v=UuK05fdswp8" target="_blank" rel="noopener">▶ 膝過伸</a>
+          <a class="video-link" href="http://www.youtube.com/watch?v=f54VeLP2P9o" target="_blank" rel="noopener">▶ 軟腳</a>
           <a class="video-link" href="http://www.youtube.com/watch?v=u7cOIlMoiBk" target="_blank" rel="noopener">▶ 低踏板重心前移</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=_q9_nGKjeV8" target="_blank" rel="noopener">▶ 脛前肌離心</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=UTs7I-3uXKQ" target="_blank" rel="noopener">▶ 破除異常協同</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=HLf8WUpKZis" target="_blank" rel="noopener">▶ 彈力帶防膝過伸</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=wNZxiTXTz7Q" target="_blank" rel="noopener">▶ 消除軟腳</a>
-          <a class="video-link" href="http://www.youtube.com/watch?v=V5x7XLmr2cw" target="_blank" rel="noopener">▶ 腳跟點地短片</a>
         </div></div></div></div>`;
     } else if (sub === "p22") {
-      body = `<div class="card" id="m22-core"><div class="card-head"><div><div class="tier-row">${badge(isTh ? "mech" : "fam", isTh ? "單腳支撐期" : "家屬衛教版")}</div><h3>單腳支撐期（③ 站立中期 MSt ＋ ④ 站立後期 TSt）</h3></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="lab-jump-btn" type="button" data-jump-lab="pelvis" data-jump-lab-phase="0.21" data-jump-lab-pause="1" data-jump-label="3D：單腳支撐期">在 3D 實驗室對照此階段 →</button>${saveBtn("m22-core", "單腳支撐期（MSt/TSt）實戰與影片", "m2", "p22")}</div></div>
+      body = `<div class="card" id="m22-core"><div class="card-head"><h3>單腳支撐期（③ MSt ＋ ④ TSt）</h3>
+        <div style="display:flex;gap:6px;"><button class="lab-jump-btn" type="button" data-jump-lab="pelvis" data-jump-lab-phase="0.21" data-jump-lab-pause="1" data-jump-label="3D：單腳支撐期">在 3D 實驗室對照 →</button>${saveBtn("m22-core", "單腳支撐期（MSt/TSt）實戰與影片", "m2", "p22")}</div></div>
         ${svgPelvisAnkle()}
-        <p style="font-size:14px;">做不出髖伸展的 4 原因請參考 <a href="http://www.youtube.com/watch?v=usQ7MjGyhDo" target="_blank" rel="noopener">JMR 協會整理影片</a>。</p>
-        <div class="video-box cert"><div class="video-head"><span class="video-title">精選實作影片（臀中肌、橋式、Bobath、PNF 與踝背屈）</span><div class="video-links">
+        <div class="video-box cert"><div class="video-head"><span class="video-title">精選實作影片</span><div class="video-links">
           <a class="video-link" href="http://www.youtube.com/watch?v=H72m9OetcKU" target="_blank" rel="noopener">▶ 臀中肌促通</a>
           <a class="video-link" href="http://www.youtube.com/watch?v=pk4MenladKU" target="_blank" rel="noopener">▶ 橋式防折腰</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=_twVN1EMrgQ" target="_blank" rel="noopener">▶ Bobath 髖伸展</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=QH7Am_MlzpI" target="_blank" rel="noopener">▶ Bobath 單腳支撐</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=Jpj3bpHZCMQ" target="_blank" rel="noopener">▶ PNF 啟動步行</a>
-          <a class="video-link teal" href="http://www.youtube.com/watch?v=L8eNzsZnxlg" target="_blank" rel="noopener">▶ PNF 重心轉移</a>
-          <a class="video-link teal" href="http://www.youtube.com/watch?v=ZViad2vB6ns" target="_blank" rel="noopener">▶ PNF 側臥骨盆</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=F3xxTFUhQVc" target="_blank" rel="noopener">▶ 距骨後滑解背屈</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=nJ7kWUeKlnM" target="_blank" rel="noopener">▶ 髖伸×背屈協調</a>
-          <a class="video-link" href="http://www.youtube.com/watch?v=gnuE3k1daWY" target="_blank" rel="noopener">▶ 跨步向上延伸</a>
-          <a class="video-link" href="http://www.youtube.com/watch?v=fez8JTCB5vE" target="_blank" rel="noopener">▶ 階梯承重</a>
-          <a class="video-link" href="http://www.youtube.com/watch?v=csHbGJwiTu0" target="_blank" rel="noopener">▶ 跨步重心轉移</a>
-          <a class="video-link" href="http://www.youtube.com/watch?v=azUUHxtm3BQ" target="_blank" rel="noopener">▶ 併腳平衡</a>
         </div></div></div></div>`;
     } else if (sub === "p23") {
-      body = `<div class="card" id="m23-core"><div class="card-head"><div><div class="tier-row">${badge("evid", "Bloks & Krajewski 2025")}</div><h3>推蹬準備期（⑤ 擺盪前期 PSw，50–62%）</h3></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="lab-jump-btn" type="button" data-jump-lab="stiff" data-jump-lab-phase="0.56" data-jump-lab-pause="1" data-jump-label="3D：推蹬準備期">在 3D 實驗室對照此階段 →</button>${saveBtn("m23-core", "推蹬準備期（PSw）實戰與影片", "m2", "p23")}</div></div>
-        <p>依 <a href="https://pubmed.ncbi.nlm.nih.gov/40517561/" target="_blank" rel="noopener">Bloks (2025)</a> 與 <a href="https://pubmed.ncbi.nlm.nih.gov/39815400/" target="_blank" rel="noopener">Krajewski (2025)</a>，屈膝不足仰賴 Push-off 與 Pull-off 雙引擎。</p>
+      body = `<div class="card" id="m23-core"><div class="card-head"><h3>推蹬準備期（⑤ PSw）</h3>
+        <div style="display:flex;gap:6px;"><button class="lab-jump-btn" type="button" data-jump-lab="stiff" data-jump-lab-phase="0.56" data-jump-lab-pause="1" data-jump-label="3D：推蹬準備期">在 3D 實驗室對照 →</button>${saveBtn("m23-core", "推蹬準備期（PSw）實戰與影片", "m2", "p23")}</div></div>
         ${svgPushPullTowel()}
-        <div class="video-box cert"><div class="video-head"><span class="video-title">精選實作影片（劃圈出腳前 3 步驟、毛巾推蹬、PNF 骨盆前上舉）</span><div class="video-links">
+        <div class="video-box cert"><div class="video-head"><span class="video-title">精選實作影片</span><div class="video-links">
           <a class="video-link" href="https://www.youtube.com/watch?v=WiD29cHU40o" target="_blank" rel="noopener">▶ STROKE LAB 3步驟</a>
           <a class="video-link" href="http://www.youtube.com/watch?v=Z-yGBSAJp-A" target="_blank" rel="noopener">▶ 後腳跟推蹬</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=9jQwoeGm2gA" target="_blank" rel="noopener">▶ PNF 骨盆前上舉</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=BgkMmSf0bOs" target="_blank" rel="noopener">▶ 僵硬膝啟動</a>
-          <a class="video-link teal" href="http://www.youtube.com/watch?v=nxA1mWK6ZBs" target="_blank" rel="noopener">▶ 僵硬腿完整拆解</a>
         </div></div></div></div>`;
     } else {
-      body = `<div class="card" id="m24-core"><div class="card-head"><div><div class="tier-row">${badge("evid", "APTA 2021 / Krajewski 2025")}</div><h3>擺盪跨步期（⑥ ISw ＋ ⑦ MSw ＋ ⑧ TSw）</h3></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="lab-jump-btn" type="button" data-jump-lab="drop" data-jump-lab-phase="0.81" data-jump-lab-pause="1" data-jump-label="3D：擺盪跨步期">在 3D 實驗室對照此階段 →</button>${saveBtn("m24-core", "擺盪跨步期（ISw–TSw）實戰與影片", "m2", "p24")}</div></div>
-        <p>依據 <a href="https://pubmed.ncbi.nlm.nih.gov/33675603/" target="_blank" rel="noopener">APTA 2021 指引</a>，垂足影響安全時應採「運動＋FES＋AFO」三軌並進。</p>
+      body = `<div class="card" id="m24-core"><div class="card-head"><h3>擺盪跨步期（⑥ ISw – ⑧ TSw）</h3>
+        <div style="display:flex;gap:6px;"><button class="lab-jump-btn" type="button" data-jump-lab="drop" data-jump-lab-phase="0.81" data-jump-lab-pause="1" data-jump-label="3D：擺盪跨步期">在 3D 實驗室對照 →</button>${saveBtn("m24-core", "擺盪跨步期（ISw–TSw）實戰與影片", "m2", "p24")}</div></div>
         ${svgSwingClearance()}
-        <div class="video-box cert"><div class="video-head"><span class="video-title">精選實作影片（健側軀幹、垂足誘發、貼地滑步、跨障礙）</span><div class="video-links">
+        <div class="video-box cert"><div class="video-head"><span class="video-title">精選實作影片</span><div class="video-links">
           <a class="video-link" href="http://www.youtube.com/watch?v=c6FfPip1NO8" target="_blank" rel="noopener">▶ 調整健側軀幹</a>
           <a class="video-link" href="http://www.youtube.com/watch?v=X9Z3KIqG_Jk" target="_blank" rel="noopener">▶ STROKE LAB 垂足</a>
           <a class="video-link" href="http://www.youtube.com/watch?v=0EaFIIc7VaU" target="_blank" rel="noopener">▶ 坐姿微離椅誘發</a>
           <a class="video-link" href="http://www.youtube.com/watch?v=wX4zJdLDFIA" target="_blank" rel="noopener">▶ 貼地滑步 3 步驟</a>
           <a class="video-link teal" href="http://www.youtube.com/watch?v=QXL490_B-wI" target="_blank" rel="noopener">▶ 跨障淨空</a>
-          <a class="video-link teal" href="http://www.youtube.com/watch?v=NxYCM2ZPieE" target="_blank" rel="noopener">▶ 障礙步行</a>
-          <a class="video-link teal" href="http://www.youtube.com/watch?v=6pB52QltWJU" target="_blank" rel="noopener">▶ 彈力帶輔助垂足</a>
-          <a class="video-link" href="http://www.youtube.com/watch?v=3USCw_90X2w" target="_blank" rel="noopener">▶ 步行三大基礎</a>
         </div></div></div></div>`;
     }
-    return `<div class="page-head"><h2>八時期實戰｜${isTh ? "分期生物力學與認證講師影片" : "走路四步驟居家練習與影片"}</h2></div>
-      <div class="subtab-bar">${tabs.map(t => `<button class="subtab-btn ${sub === t.id ? "active" : ""}" type="button" data-m2-sub="${t.id}">${t.label}</button>`).join("")}</div>${body}`;
+    return `<div class="page-head"><h2>八時期實戰</h2></div><div class="subtab-bar">${tabs.map(t => `<button class="subtab-btn ${sub === t.id ? "active" : ""}" type="button" data-m2-sub="${t.id}">${t.label}</button>`).join("")}</div>${body}`;
   }
 
   function renderM3() {
@@ -1780,16 +1755,14 @@ tr:last-child td { border-bottom: none; }
       asym: { label: "7. 健腳步長短與健腳踮腳", phases: "③ MSt、④ TSt、⑤ PSw", upstream: "患側單腳撐不久致健腳跨小步；患側淨空不足致健腳踮腳救火。", test: "① 測患側單腳支撐時間；② 查患腳擺盪有無垂足／僵膝。", fmCause: "患側腳還撐不住，好腳只好趕快落地救火。", fmNg: "「好腳跨大步一點！」", fmOk: "患側腳往前跨一小步穩穩撐住，好腳腳跟慢慢抬起停 2 秒。" }
     };
     const cur = diagList[state.m3Diag];
-    return `<div class="page-head"><h2>異常步態反查｜${isTh ? "臨床現場因果倒推索引" : "看到家人這樣走路，背後原因是什麼？"}</h2></div>
-      <div class="card" id="m3-diag-widget"><div class="card-head"><div><div class="tier-row">${badge("mech", "互動反查器")}</div><h3>互動式「代償步態因果倒推」速查器</h3></div>${saveBtn("m3-diag-widget", "七大代償步態倒推反查器", "m3")}</div>
+    return `<div class="page-head"><h2>異常步態反查</h2></div>
+      <div class="card" id="m3-diag-widget"><div class="card-head"><h3>互動式「代償步態因果倒推」速查器</h3>${saveBtn("m3-diag-widget", "七大代償步態倒推反查器", "m3")}</div>
         ${svgUpstreamMap()}
         <div class="widget-box"><div class="chip-group">${Object.keys(diagList).map(k => `<button class="choice-chip ${state.m3Diag === k ? "active" : ""}" type="button" data-m3-diag="${k}">${diagList[k].label}</button>`).join("")}</div>
           <div class="widget-result">
             <h4 style="margin:0 0 8px;">${cur.label}</h4>${svgAbnormalGait(state.m3Diag)}
             ${isTh ? `<p><strong>優先回溯時期：</strong><span style="color:var(--terra);font-weight:700;">${cur.phases}</span></p><p><strong>上游原因：</strong>${cur.upstream}</p><p><strong>快速排查 2 步驟：</strong>${cur.test}</p>` : `<p><strong>背後原因：</strong>${cur.fmCause}</p><div class="cue-grid"><div class="cue-ng"><strong style="color:var(--alert);">❌ NG 提醒</strong><p style="margin:4px 0 0;">${cur.fmNg}</p></div><div class="cue-ok"><strong style="color:var(--ok);">✅ 改成這樣說</strong><p style="margin:4px 0 0;">${cur.fmOk}</p></div></div>`}
-            <div class="xlink-row">
-              <button class="lab-jump-btn" type="button" data-jump-lab="${state.m3Diag}" data-jump-label="3D 模擬：${cur.label}">在 3D 實驗室模擬這個型態 →</button>
-            </div>
+            <div class="xlink-row"><button class="lab-jump-btn" type="button" data-jump-lab="${state.m3Diag}" data-jump-label="3D 模擬：${cur.label}">在 3D 實驗室模擬這個型態 →</button></div>
           </div>
         </div>
       </div>`;
@@ -1797,90 +1770,50 @@ tr:last-child td { border-bottom: none; }
 
   function renderM4() {
     if (state.mode === "family") {
-      return `<div class="page-head"><h2>在家陪走 3 大法寶｜好道具、好口令、好節奏</h2></div>
-        <div class="card" id="m4-fm-tools"><div class="card-head"><div><div class="tier-row">${badge("fam", "居家道具")}</div><h3>1. 家裡就找得到的 4 種復健神隊友</h3></div>${saveBtn("m4-fm-tools", "家屬版：居家 4 道具與 5 句有效口令", "m4")}</div>${svgFamilyProps()}</div>
-        <div class="card"><h3>2. 5 句 NG 話 → 換句話說立刻見效</h3><div class="table-wrap"><table><thead><tr><th style="color:var(--alert);">❌ 建議少說</th><th style="color:var(--ok);">✅ 改成這樣說</th></tr></thead><tbody>
-          <tr><td>「腳抬高一點！不要拖！」</td><td>「先輕輕貼地往前滑直，感覺腳尖朝正前方就好。」</td></tr>
-          <tr><td>「用力踩！不要軟腳！」</td><td>「扶穩桌子，吐口氣，把重量慢慢交給前面這隻腳。」</td></tr>
-          <tr><td>「不要往外甩！直直走！」</td><td>「我們先練後腳踩穩毛巾輕輕推，再慢慢跨出去。」</td></tr>
-          <tr><td>「走快一點！不要停！」</td><td>「不趕時間，患側腳踩穩停一下，好腳再慢慢跨。」</td></tr>
-          <tr><td>「膝蓋不要往後頂死！」</td><td>「把重量從腳跟慢慢往前移到腳尖，膝蓋自然就會微彎。」</td></tr>
-        </tbody></table></div></div>`;
+      return `<div class="page-head"><h2>在家陪走 3 大法寶</h2></div><div class="card" id="m4-fm-tools"><div class="card-head"><h3>1. 居家 4 種復健神隊友</h3>${saveBtn("m4-fm-tools", "家屬版：居家 4 道具", "m4")}</div>${svgFamilyProps()}</div>`;
     }
-    return `<div class="page-head"><h2>實作工具箱｜徒手引導、口令轉換與環境道具</h2></div>
-      <div class="card" id="m4-th-hand"><div class="card-head"><div><div class="tier-row">${badge("hand", "徒手引導速查")}</div><h3>1. 徒手引導「手放哪裡」與低成本道具</h3></div>${saveBtn("m4-th-hand", "9 項徒手引導與口令工具箱", "m4")}</div>${svgToolboxEnv()}</div>`;
+    return `<div class="page-head"><h2>實作工具箱</h2></div><div class="card" id="m4-th-hand"><div class="card-head"><h3>低成本環境設定速查</h3>${saveBtn("m4-th-hand", "徒手引導與道具工具箱", "m4")}</div>${svgToolboxEnv()}</div>`;
   }
 
   function renderM5() {
-    if (state.mode === "family") {
-      return `<div class="page-head"><h2>穿對鞋與護具，安全走出家門</h2></div>
-        <div class="card" id="m5-fm-shoe"><div class="card-head"><div><div class="tier-row">${badge("fam", "挑鞋與護具")}</div><h3>挑鞋 4 原則與上下樓梯影片</h3></div>${saveBtn("m5-fm-shoe", "家屬版：挑鞋 4 原則與走出家門安全口訣", "m5")}</div>${svgAfoMoment()}
-        <div class="video-box"><div class="video-head"><span class="video-title">單拐／四腳拐量測與上下樓梯</span><div class="video-links">
-          <a class="video-link" href="http://www.youtube.com/watch?v=_S40pp8CWjk" target="_blank" rel="noopener">▶ 單拐高度與步態</a>
-          <a class="video-link" href="http://www.youtube.com/watch?v=Ie2iUsgORyM" target="_blank" rel="noopener">▶ 四腳拐與樓梯</a>
+    return `<div class="page-head"><h2>輔具與社區步行</h2></div>
+      <div class="card" id="m5-th-afo"><div class="card-head"><h3>AFO 與鞋跟高度力矩調校</h3>${saveBtn("m5-th-afo", "AFO 調校對照", "m5")}</div>${svgAfoMoment()}
+        <div class="video-box cert"><div class="video-head"><span class="video-title">輔具與上下樓梯教學</span><div class="video-links">
+          <a class="video-link teal" href="http://www.youtube.com/watch?v=_S40pp8CWjk" target="_blank" rel="noopener">▶ 單拐高度與步態</a>
+          <a class="video-link teal" href="http://www.youtube.com/watch?v=Ie2iUsgORyM" target="_blank" rel="noopener">▶ 四腳拐與樓梯</a>
           <a class="video-link" href="http://www.youtube.com/watch?v=2_byJyqlKUg" target="_blank" rel="noopener">▶ 撐拐上下樓梯</a>
           <a class="video-link" href="http://www.youtube.com/watch?v=1LhHTJn8Rgo" target="_blank" rel="noopener">▶ 樓梯好上壞下</a>
-        </div></div></div></div>`;
-    }
-    return `<div class="page-head"><h2>輔具與社區步行｜AFO 力矩調校與進階情境</h2></div>
-      <div class="card" id="m5-th-afo"><div class="card-head"><div><div class="tier-row">${badge("evid", "APTA 2021 指引")}</div><h3>1. AFO 與鞋跟高度力矩調校</h3></div>${saveBtn("m5-th-afo", "AFO 調校對照與社區進階步行", "m5")}</div>${svgAfoMoment()}
-        <div class="table-wrap"><table><thead><tr><th>輔具類型</th><th>主要協助時期</th><th>臨床適用對象</th></tr></thead><tbody>
-          <tr><td>後葉彈簧型（PLS AFO）</td><td>⑦MSw / ①IC</td><td>輕中度垂足、無明顯內外翻。</td></tr>
-          <tr><td>關節型（Hinged AFO）</td><td>①IC / ③MSt / ⑦MSw</td><td>防垂足並保留腳踝滾動。</td></tr>
-          <tr><td>固定式（Solid AFO）</td><td>全站立期 / ⑦MSw</td><td>中重度張力、足內翻、膝過伸或軟腳。</td></tr>
-          <tr><td>碳纖維動態型（Carbon AFO）</td><td>④TSt / ⑤PSw / ⑦MSw</td><td>具近端控制與步速潛力。</td></tr>
-          <tr><td>功能性電刺激（FES）</td><td>⑥ISw / ⑦MSw / ①IC</td><td>主動步行能力、主因脛前肌無力之垂足。</td></tr>
-        </tbody></table></div>
-      </div>
-      <div class="card" id="m5-th-refs"><h3>2. 本指南核心實證文獻</h3><ul>
-        <li><strong>Bloks et al. (2025)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/40517561/" target="_blank" rel="noopener">PubMed 40517561</a></li>
-        <li><strong>Krajewski et al. (2025)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/39815400/" target="_blank" rel="noopener">PubMed 39815400</a></li>
-        <li><strong>Johnston et al. (2021)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/33675603/" target="_blank" rel="noopener">APTA AFO/FES 指引</a></li>
-        <li><strong>AFO Gait Stability (2023)</strong>：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9980585/" target="_blank" rel="noopener">PMC9980585</a></li>
-        <li><strong>Hornby et al. (2020)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/31834165/" target="_blank" rel="noopener">PubMed 31834165</a></li>
-        <li><strong>van de Port et al. (2008)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/18176733/" target="_blank" rel="noopener">PubMed 18176733</a></li>
-        <li><strong>Chen et al. (2014)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/23897905/" target="_blank" rel="noopener">PubMed 23897905</a></li>
-        <li><strong>Boyne et al. (2023)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/36822187/" target="_blank" rel="noopener">PubMed 36822187</a></li>
-        <li><strong>Novak &amp; Brouwer (2012) / PM&amp;R (2025)</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/22305128/" target="_blank" rel="noopener">PubMed 22305128</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/40359389/" target="_blank" rel="noopener">40359389</a></li>
-        <li><strong>Timmermans et al. (2021) / NeuroRehabilitation (2017)</strong>：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8672482/" target="_blank" rel="noopener">PMC8672482</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/28946584/" target="_blank" rel="noopener">28946584</a></li>
-      </ul></div>`;
+        </div></div></div>
+      </div>`;
   }
 
-  /* ================= 3D 步態實驗室 DOM 與邏輯 ================= */
+  /* ================= 3D 步態實驗室 DOM 與資料 ================= */
   const LAB_PRESETS = {
-    norm: { label: "正常步態基準", params: { compA:0, compB:0, circ:0, stiff:0, recurv:0, drop:0, inv:0, arm:0, width:0, stepLenAsym:0, asym:0, opacity:0.32 }, causes: null, upstream: "無（基準對照）", tests: "觀察三支點滾動與雙引擎自然銜接。", cue: "保持自然擺臂、腳跟著地、膝微彎緩衝。", props: "平地走廊", focus: { active: ["tibAntL","quadL","gluteMedL","calfL","hamL"], tight: [], comp: [], weak: [] } },
-    ab: { label: "綜合左患側 A+B＋貼腹握拳", params: { compA:0.70, compB:0.65, circ:0.45, stiff:0.55, recurv:0.30, drop:0.75, inv:0.42, arm:0.92, width:0.35, stepLenAsym:0.40, asym:0.55, opacity:0.34 }, causes: null, upstream: "①IC/②LR、③MSt、⑤PSw 全鏈條", tests: "① 區分承重側垮(A)與擺盪抬髖(B)；② 檢查左踝是否前足／外側先著地。", cue: "「患腳先踩穩、吐口氣，再慢慢往前移重心。」", props: "折疊毛巾、低踏板 5–10cm", focus: { active: ["gluteMedL"], tight: ["calfL","tibPostL","rectFemL","upperFlexL"], comp: ["quadLumbL","trunkR","calfR"], weak: ["tibAntL","peroneusL"] } },
-    circ: { label: "1. 劃圈與提髖", params: { compA:0.25, compB:0.85, circ:0.88, stiff:0.72, recurv:0, drop:0.55, inv:0.3, arm:0.75, width:0.25, stepLenAsym:0.35, asym:0.45, opacity:0.34 },
+    norm: { label: "正常步態基準", params: { compA:0, compB:0, circ:0, stiff:0, recurv:0, drop:0, inv:0, arm:0, width:0, stepLenAsym:0, asym:0, opacity:0.36 }, causes: null, upstream: "無（基準對照）", tests: "觀察三支點滾動與雙引擎自然銜接。", cue: "保持自然擺臂、腳跟著地、膝微彎緩衝。", props: "平地走廊", focus: { active: ["tibAntL","quadL","gluteMedL","calfL","hamL"], tight: [], comp: [], weak: [] } },
+    ab: { label: "綜合左患側 A+B＋貼腹握拳", params: { compA:0.65, compB:0.60, circ:0.42, stiff:0.52, recurv:0.28, drop:0.72, inv:0.42, arm:0.95, width:0.32, stepLenAsym:0.38, asym:0.55, opacity:0.36 }, causes: null, upstream: "①IC/②LR、③MSt、⑤PSw 全鏈條", tests: "① 區分承重側垮(A)與擺盪抬髖(B)；② 檢查左踝是否前足／外側先著地。", cue: "「患腳先踩穩、吐口氣，再慢慢往前移重心。」", props: "折疊毛巾、低踏板 5–10cm", focus: { active: ["gluteMedL"], tight: ["calfL","tibPostL","rectFemL","upperFlexL"], comp: ["quadLumbL","trunkR","calfR"], weak: ["tibAntL","peroneusL"] } },
+    circ: { label: "1. 劃圈與提髖", params: { compA:0.25, compB:0.85, circ:0.88, stiff:0.72, recurv:0, drop:0.55, inv:0.3, arm:0.82, width:0.25, stepLenAsym:0.35, asym:0.45, opacity:0.36 },
       causes: [
         { id:"A", label:"成因 A：僵硬膝＋垂足導致繞行提髖", focus:{ active:[], tight:["rectFemL","calfL"], comp:["quadLumbL"], weak:["tibAntL","peroneusL"] }, upstream:"④TSt ＋ ⑤PSw 推蹬與屈膝不足", tests:"① 跨步站姿測毛巾推蹬；② 側臥測髖伸切屈。", cue:"「先不要抬高，貼地筆直往前滑。」" },
         { id:"B", label:"成因 B：健側撐拐彎腰側傾放大劃圈", focus:{ active:[], tight:["upperFlexL"], comp:["trunkR","quadLumbL"], weak:["gluteMedR"] }, upstream:"健側軀幹屈曲側傾＋拐杖高度不合", tests:"① 減輕壓拐看劃圈是否縮小；② 確認拐杖握把是否在手腕橫紋。", cue:"「好手放輕，身體往上長高再跨。」" }
-      ],
-      upstream: "④TSt ＋ ⑤PSw", tests: "① 跨步站姿測推蹬；② 測健側撐拐干擾。", cue: "「貼地滑直，不急著抬高。」", props: "平行軌道線、折疊毛巾"
-    },
-    stiff: { label: "2. 僵硬膝", params: { compA:0.2, compB:0.55, circ:0.55, stiff:0.92, recurv:0.2, drop:0.2, inv:0.15, arm:0.7, width:0.1, stepLenAsym:0.25, asym:0.35, opacity:0.34 },
+      ], upstream: "④TSt ＋ ⑤PSw", tests: "① 跨步站姿測推蹬；② 測健側撐拐干擾。", cue: "「貼地滑直，不急著抬高。」", props: "平行軌道線、折疊毛巾" },
+    stiff: { label: "2. 僵硬膝", params: { compA:0.2, compB:0.55, circ:0.55, stiff:0.92, recurv:0.2, drop:0.2, inv:0.15, arm:0.75, width:0.1, stepLenAsym:0.25, asym:0.35, opacity:0.36 },
       causes: [
         { id:"A", label:"成因 A：擺盪期股直肌過度活化扯直膝蓋", focus:{ active:["iliopsoasL"], tight:["rectFemL","quadL"], comp:["quadLumbL"], weak:[] }, upstream:"⑤PSw ＋ ⑥ISw 股直肌異常協同", tests:"① 側臥輕彎髖看膝是否繃直；② 觀察擺盪期股直肌是否緊繃。", cue:"「用一半的力氣，輕輕往前彎就好。」" },
         { id:"B", label:"成因 B：擺盪前期推蹬與髖屈肌拉動不足", focus:{ active:[], tight:["tibPostL"], comp:["quadLumbL"], weak:["calfL","peroneusL","iliopsoasL"] }, upstream:"④TSt ＋ ⑤PSw 雙引擎弱", tests:"① 患腳在後練大拇趾推蹬；② 墊毛巾測離心放腳跟。", cue:"「用大拇趾側輕輕推地板，再帶出腳。」" }
-      ],
-      upstream: "⑤PSw ＋ ⑥ISw", tests: "① 查站立後期是否鎖膝；② 側臥輕彎髖。", cue: "「用一半的力氣輕輕往前彎。」", props: "折疊毛巾、低矮軟棒"
-    },
-    backknee: { label: "3. 支撐期膝過伸", params: { compA:0.35, compB:0.25, circ:0.2, stiff:0.3, recurv:0.92, drop:0.6, inv:0.25, arm:0.65, width:0.1, stepLenAsym:0.2, asym:0.35, opacity:0.34 },
+      ], upstream: "⑤PSw ＋ ⑥ISw", tests: "① 查站立後期是否鎖膝；② 側臥輕彎髖。", cue: "「用一半的力氣輕輕往前彎。」", props: "折疊毛巾、低矮軟棒" },
+    backknee: { label: "3. 支撐期膝過伸", params: { compA:0.35, compB:0.25, circ:0.2, stiff:0.3, recurv:0.92, drop:0.6, inv:0.25, arm:0.72, width:0.1, stepLenAsym:0.2, asym:0.35, opacity:0.36 },
       causes: [
         { id:"A", label:"成因 A：比目魚肌／小腿過緊擋住前傾", focus:{ active:[], tight:["calfL","tibPostL"], comp:["hamL"], weak:["tibAntL"] }, upstream:"①IC ＋ ②LR ＋ ③MSt 小腿緊縮", tests:"① 測承重位弓箭步背屈；② 踩低踏板重心移往腳尖。", cue:"「慢慢把重量從腳跟移到腳尖。」" },
         { id:"B", label:"成因 B：股四頭肌無力／重心死壓腳跟鎖膝", focus:{ active:["gluteMaxL"], tight:[], comp:["calfL"], weak:["quadL","tibAntL"] }, upstream:"②LR 承重緩衝控制不足", tests:"① 扶桿微蹲 10–20°；② 鏡子視覺回饋確認穩定度。", cue:"「扶穩桌子，膝蓋留一點點彎當避震器。」" }
-      ],
-      upstream: "②LR ＋ ③MSt", tests: "① 測承重位背屈；② 低踏板重心前移。", cue: "「重量從腳跟移到腳尖，膝自然微前移。」", props: "低踏板 5–10cm、斜板"
-    },
-    buckle: { label: "4. 支撐期軟腳", params: { compA:0.45, compB:0.15, circ:0.1, stiff:0, recurv:0, drop:0.2, inv:0.1, arm:0.75, width:0.45, stepLenAsym:0.45, asym:0.55, opacity:0.34 }, causes: null, upstream: "②LR ＋ ③MSt 緩衝控制不足", tests: "① 扶桿微蹲 10–20°；② 鏡子視覺回饋測試。", cue: "「扶穩桌子，吐口氣慢慢交重量。」", props: "低踏板、鏡子、穩固高桌", focus: { active:["gluteMedL"], tight:[], comp:["trunkR"], weak:["quadL","gluteMaxL"] } },
-    drop: { label: "5. 垂足／內翻／拍地", params: { compA:0.2, compB:0.5, circ:0.35, stiff:0.25, recurv:0.25, drop:0.95, inv:0.85, arm:0.6, width:0.2, stepLenAsym:0.25, asym:0.3, opacity:0.34 },
+      ], upstream: "②LR ＋ ③MSt", tests: "① 測承重位背屈；② 低踏板重心前移。", cue: "「重量從腳跟移到腳尖，膝自然微前移。」", props: "低踏板 5–10cm、斜板" },
+    buckle: { label: "4. 支撐期軟腳", params: { compA:0.45, compB:0.15, circ:0.1, stiff:0, recurv:0, drop:0.2, inv:0.1, arm:0.78, width:0.45, stepLenAsym:0.45, asym:0.55, opacity:0.36 }, causes: null, upstream: "②LR ＋ ③MSt 緩衝控制不足", tests: "① 扶桿微蹲 10–20°；② 鏡子視覺回饋測試。", cue: "「扶穩桌子，吐口氣慢慢交重量。」", props: "低踏板、鏡子、穩固高桌", focus: { active:["gluteMedL"], tight:[], comp:["trunkR"], weak:["quadL","gluteMaxL"] } },
+    drop: { label: "5. 垂足／內翻／拍地", params: { compA:0.2, compB:0.5, circ:0.35, stiff:0.25, recurv:0.25, drop:0.95, inv:0.85, arm:0.68, width:0.2, stepLenAsym:0.25, asym:0.3, opacity:0.36 },
       causes: [
         { id:"A", label:"成因 A：脛前肌無力為主（垂足拍地）", focus:{ active:["hamL"], tight:[], comp:["quadLumbL"], weak:["tibAntL"] }, upstream:"①IC ＋ ②LR ＋ ⑦MSw 勾腳弱", tests:"① 坐姿 vs 站姿勾腳比對；② 觀察 IC 是否拍地。", cue:"「坐穩前傾微離椅，喚醒勾腳肌。」" },
         { id:"B", label:"成因 B：小腿後側＋脛後肌高張力（馬蹄內翻）", focus:{ active:[], tight:["calfL","tibPostL"], comp:["quadLumbL"], weak:["tibAntL","peroneusL"] }, upstream:"伸直協同誘發內翻蹠屈", tests:"① 伸膝最後 15° 看是否內翻；② 評估 AFO。", cue:"「注意腳掌外側不要翻過去，先穿護具顧安全。」" }
-      ],
-      upstream: "①IC ＋ ⑦MSw", tests: "① 坐姿 vs 站姿勾腳；② 評估 AFO/FES。", cue: "「安全優先，評估合適 AFO。」", props: "彈力帶、AFO 評估"
-    },
-    pelvis: { label: "6. 骨盆下墜與側傾", params: { compA:0.95, compB:0.45, circ:0.25, stiff:0.2, recurv:0.1, drop:0.2, inv:0.15, arm:0.7, width:0.35, stepLenAsym:0.45, asym:0.55, opacity:0.34 }, causes: null, upstream: "③MSt 額狀面骨盆控制不足", tests: "扶桿患腳站穩、健腳輕點踏板看骨盆是否掉下。", cue: "「身體往上長高，臀部往外輕推我的手。」", props: "低踏板、PSIS 徒手促通", focus: { active:["gluteMedL"], tight:[], comp:["trunkR","quadLumbL"], weak:["gluteMedL","gluteMaxL"] } },
-    asym: { label: "7. 健腳步短與踮腳", params: { compA:0.55, compB:0.55, circ:0.3, stiff:0.45, recurv:0.15, drop:0.45, inv:0.2, arm:0.75, width:0.25, stepLenAsym:0.85, asym:0.85, opacity:0.34 }, causes: null, upstream: "③MSt 撐不久 ＋ ⑦MSw 淨空不足", tests: "① 測患側單腳支撐時間；② 查患腳擺盪是否拖地。", cue: "「不叫好腳別踮！先練患側撐穩與淨空。」", props: "高桌、前腳尖微勾", focus: { active:["quadL"], tight:["calfL"], comp:["calfR","trunkR"], weak:["gluteMedL","tibAntL"] } }
+      ], upstream: "①IC ＋ ⑦MSw", tests: "① 坐姿 vs 站姿勾腳；② 評估 AFO/FES。", cue: "「安全優先，評估合適 AFO。」", props: "彈力帶、AFO 評估" },
+    pelvis: { label: "6. 骨盆下墜與側傾", params: { compA:0.95, compB:0.45, circ:0.25, stiff:0.2, recurv:0.1, drop:0.2, inv:0.15, arm:0.75, width:0.35, stepLenAsym:0.45, asym:0.55, opacity:0.36 }, causes: null, upstream: "③MSt 額狀面骨盆控制不足", tests: "扶桿患腳站穩、健腳輕點踏板看骨盆是否掉下。", cue: "「身體往上長高，臀部往外輕推我的手。」", props: "低踏板、PSIS 徒手促通", focus: { active:["gluteMedL"], tight:[], comp:["trunkR","quadLumbL"], weak:["gluteMedL","gluteMaxL"] } },
+    asym: { label: "7. 健腳步短與踮腳", params: { compA:0.55, compB:0.55, circ:0.3, stiff:0.45, recurv:0.15, drop:0.45, inv:0.2, arm:0.78, width:0.25, stepLenAsym:0.85, asym:0.85, opacity:0.36 }, causes: null, upstream: "③MSt 撐不久 ＋ ⑦MSw 淨空不足", tests: "① 測患側單腳支撐時間；② 查患腳擺盪是否拖地。", cue: "「不叫好腳別踮！先練患側撐穩與淨空。」", props: "高桌、前腳尖微勾", focus: { active:["quadL"], tight:["calfL"], comp:["calfR","trunkR"], weak:["gluteMedL","tibAntL"] } }
   };
 
   const MUSCLE_INFO = {
@@ -1901,7 +1834,7 @@ tr:last-child td { border-bottom: none; }
           </div>
         </div>
         <div class="lab-top-actions">
-          <button type="button" class="lab-action-btn rec" id="labRecBtn">● 錄製 WebM 影片</button>
+          <button type="button" class="lab-action-btn rec" id="labRecBtn">● 錄製 1 週期 WebM</button>
           <button type="button" class="lab-action-btn primary" id="labJsonBtn">匯出 Blender JSON</button>
         </div>
       </div>
@@ -1910,8 +1843,8 @@ tr:last-child td { border-bottom: none; }
         <div class="lab-viewport-card">
           <div class="lab-canvas-wrap" id="labCanvasWrap">
             <canvas id="labCanvas"></canvas>
-            <div class="lab-loading" id="labLoading"><div class="lab-spinner"></div><div id="labLoadText">正在載入 Three.js r128 3D 引擎…</div><div style="font-size:11px;color:#B8C4CC;margin-top:4px;">自動備援 cdnjs → jsdelivr → unpkg</div></div>
-            <div class="lab-error" id="labError" style="display:none;"><h3 style="color:#F2995E;margin:0 0 8px;">3D 預覽器載入失敗</h3><p id="labErrMsg" style="font-size:13px;color:#D5DFE5;margin:0 0 12px;"></p><button type="button" class="lab-action-btn rec" id="labRetryBtn">重試載入</button></div>
+            <div class="lab-loading" id="labLoading"><div class="lab-spinner"></div><div id="labLoadText">正在載入 Three.js r128 漫畫白模引擎…</div><div style="font-size:11px;color:#C2AFA8;margin-top:4px;">自動備援 cdnjs → jsdelivr → unpkg</div></div>
+            <div class="lab-error" id="labError" style="display:none;"><h3 style="color:#F2995E;margin:0 0 8px;">3D 預覽器載入失敗</h3><p id="labErrMsg" style="font-size:13px;color:#E5D7D0;margin:0 0 12px;"></p><button type="button" class="lab-action-btn rec" id="labRetryBtn">重試載入</button></div>
 
             <div class="lab-overlay-top">
               <div class="lab-pill-bar" id="labCamBar">
@@ -1923,7 +1856,7 @@ tr:last-child td { border-bottom: none; }
               </div>
               <div class="lab-pill-bar">
                 <button type="button" class="lab-vp-btn on" id="labTogMuscles">顯示肌肉</button>
-                <button type="button" class="lab-vp-btn on" id="labTogBones">骨架</button>
+                <button type="button" class="lab-vp-btn" id="labTogBones">骨架</button>
                 <button type="button" class="lab-vp-btn on" id="labTogGuides">參考線</button>
                 <button type="button" class="lab-vp-btn on" id="labTogGRF">GRF 力線</button>
               </div>
@@ -1933,17 +1866,24 @@ tr:last-child td { border-bottom: none; }
 
             <div class="lab-overlay-bottom">
               <span class="lab-chip" id="labCornerLeft">正面（畫面右側＝左患側）</span>
-              <span class="lab-chip warn" id="labDragChip" style="display:none;">⚠ 左擺盪足尖擦地警示！</span>
+              <span class="lab-chip warn" id="labDragChip" style="display:none;">⚠ 左擺盪足尖拖地警示！</span>
               <span class="lab-chip" id="labCornerRight">左側患側（垂足／膝過伸／GRF）</span>
             </div>
           </div>
 
-          <div class="lab-muscle-bar" id="labMuscleCatBar">
-            <span style="color:#B8C4CC;font-weight:700;">肌肉語意：</span>
-            <button type="button" class="lab-mcat-btn on" data-mcat="active"><span class="lab-mcat-dot" style="background:#C53030;"></span>● 主力出力</button>
-            <button type="button" class="lab-mcat-btn on" data-mcat="tight"><span class="lab-mcat-dot" style="background:#5B4B8A;"></span>■ 過緊／張力</button>
-            <button type="button" class="lab-mcat-btn on" data-mcat="comp"><span class="lab-mcat-dot" style="background:#D97706;"></span>▲ 代償加班</button>
-            <button type="button" class="lab-mcat-btn on" data-mcat="weak"><span class="lab-mcat-dot" style="background:#64748B;"></span>◌ 出力不足</button>
+          <div class="lab-style-bar">
+            <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+              <span style="color:#C2AFA8;font-weight:700;">白模風格：</span>
+              <button type="button" class="lab-vp-btn active" data-vstyle="toon-xray">漫畫透視</button>
+              <button type="button" class="lab-vp-btn" data-vstyle="toon-solid">漫畫實心</button>
+              <button type="button" class="lab-vp-btn" data-vstyle="sheer">高透解構</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+              <button type="button" class="lab-mcat-btn on" data-mcat="active"><span class="lab-mcat-dot" style="background:#C53030;"></span>主力紅</button>
+              <button type="button" class="lab-mcat-btn on" data-mcat="tight"><span class="lab-mcat-dot" style="background:#5B4B8A;"></span>過緊紫藍</button>
+              <button type="button" class="lab-mcat-btn on" data-mcat="comp"><span class="lab-mcat-dot" style="background:#D97706;"></span>代償橘</button>
+              <button type="button" class="lab-mcat-btn on" data-mcat="weak"><span class="lab-mcat-dot" style="background:#64748B;"></span>無力灰青</button>
+            </div>
           </div>
 
           <div class="lab-kpi-strip">
@@ -1989,13 +1929,11 @@ tr:last-child td { border-bottom: none; }
               <div class="lab-opt-row"><span>腳踝滾動</span><div class="lab-opt-chips"><button type="button" class="lab-opt-chip active" data-th="ankle" data-tv="normal">正常</button><button type="button" class="lab-opt-chip" data-th="ankle" data-tv="limited">前傾受限</button></div></div>
               <div class="lab-opt-row"><span>前足滾動</span><div class="lab-opt-chips"><button type="button" class="lab-opt-chip active" data-th="forefoot" data-tv="normal">正常</button><button type="button" class="lab-opt-chip" data-th="forefoot" data-tv="varus">內翻推蹬弱</button></div></div>
             </div>
-
             <div class="lab-ctrl-group">
               <div class="lab-ctrl-title">雙引擎機制（M2 擺盪前期 PSw）</div>
               <div class="lab-opt-row"><span>Push-off 推蹬</span><div class="lab-opt-chips"><button type="button" class="lab-opt-chip active" data-th="push" data-tv="normal">正常</button><button type="button" class="lab-opt-chip" data-th="push" data-tv="weak">偏弱內翻</button></div></div>
               <div class="lab-opt-row"><span>Pull-off 髖切換</span><div class="lab-opt-chips"><button type="button" class="lab-opt-chip active" data-th="pull" data-tv="smooth">順暢</button><button type="button" class="lab-opt-chip" data-th="pull" data-tv="rf">股直肌扯直</button></div></div>
             </div>
-
             <div class="lab-ctrl-group">
               <div class="lab-ctrl-title">AFO 與鞋跟力矩調校（M5）</div>
               <div class="lab-opt-chips">
@@ -2005,7 +1943,6 @@ tr:last-child td { border-bottom: none; }
               </div>
               <div id="labAfoNote" style="font-size:10.5px;color:var(--ink-muted);margin-top:4px;"></div>
             </div>
-
             <div class="lab-ctrl-group">
               <div class="lab-ctrl-title">健側代償與雙側節奏（M2/M3）</div>
               <div class="lab-opt-chips" style="margin-bottom:6px;">
@@ -2030,17 +1967,12 @@ tr:last-child td { border-bottom: none; }
               <button type="button" class="lab-action-btn" id="labResetSliders" style="width:100%;margin-top:6px;">重設為當前型態預設</button>
             </details>
           </div>
-
-          <div class="lab-card" id="labJsonCard" style="display:none;">
-            <h3><span>Blender JSON (v2.0)</span><div style="display:flex;gap:5px;"><button type="button" class="lab-action-btn" id="labCopyJson">複製</button><button type="button" class="lab-action-btn primary" id="labDlJson">下載 .json</button></div></h3>
-            <pre class="lab-json-pre" id="labJsonPre"></pre>
-          </div>
         </div>
       </div>
     </div>`;
   }
 
-  /* ================= Three.js r128 懶載入與核心引擎 ================= */
+  /* ================= Three.js r128 漫畫白模引擎（無縫 Lofted 網格 + Toon + Ink Outline） ================= */
   const CDN_LIST = [
     "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
     "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
@@ -2050,9 +1982,9 @@ tr:last-child td { border-bottom: none; }
   const labState = {
     inited: false, loading: false, running: false, rafId: 0,
     preset: "ab", causeId: "A",
-    compare: false, camMode: "dual",
+    compare: false, camMode: "dual", vstyle: "toon-xray",
     playing: true, speed: 0.5, phase: 0.0,
-    showMuscles: true, showBones: true, showGuides: true, showGRF: true,
+    showMuscles: true, showBones: false, showGuides: true, showGRF: true,
     mCats: { active: true, tight: true, comp: true, weak: true },
     theory: { heel:"slap", ankle:"limited", forefoot:"varus", push:"weak", pull:"rf", afo:"none", cane:false, vault:false, arm:true, rhythm:"42" },
     params: Object.assign({}, LAB_PRESETS.ab.params),
@@ -2080,13 +2012,9 @@ tr:last-child td { border-bottom: none; }
     ).join("");
 
     const cBox = document.getElementById("labCauseBox");
-    if (pr.causes) {
-      cBox.innerHTML = `<div class="lab-cause-row">${pr.causes.map(c =>
-        `<button type="button" class="lab-cause-btn ${labState.causeId === c.id ? "active" : ""}" data-lab-cause="${c.id}">${c.label}</button>`
-      ).join("")}</div>`;
-    } else {
-      cBox.innerHTML = "";
-    }
+    cBox.innerHTML = pr.causes ? `<div class="lab-cause-row">${pr.causes.map(c =>
+      `<button type="button" class="lab-cause-btn ${labState.causeId === c.id ? "active" : ""}" data-lab-cause="${c.id}">${c.label}</button>`
+    ).join("")}</div>` : "";
 
     const af = getActiveFocus();
     const isTh = state.mode === "therapist";
@@ -2099,17 +2027,14 @@ tr:last-child td { border-bottom: none; }
         ${listHtml(f.tight, "tight", "■ 過緊／張力卡點")}
         ${listHtml(f.comp, "comp", "▲ 代償加班")}
         ${listHtml(f.weak, "weak", "◌ 出力不足／延遲")}
-        ${isTh ? `
-          <div style="font-size:12px;margin-top:8px;line-height:1.5;">
-            <p style="margin:0 0 4px;"><strong>優先回溯上游：</strong>${af.upstream}</p>
-            <p style="margin:0 0 4px;"><strong>快速測試：</strong>${af.tests}</p>
-            <p style="margin:0 0 4px;"><strong>建議口令：</strong>${af.cue}</p>
-            <p style="margin:0;"><strong>低成本道具：</strong>${af.props}</p>
-          </div>` : `
-          <div style="font-size:12.5px;margin-top:8px;line-height:1.55;">
-            <p style="margin:0 0 5px;"><strong>陪走口令：</strong>${af.cue}</p>
-            <p style="margin:0;"><strong>安全提醒：</strong>若有垂足或容易翻腳刀，請穿合腳包鞋或依治療師評估配戴護具（AFO），不要赤腳硬練。</p>
-          </div>`}`;
+        ${isTh ? `<div style="font-size:12px;margin-top:8px;line-height:1.5;">
+          <p style="margin:0 0 4px;"><strong>優先回溯上游：</strong>${af.upstream}</p>
+          <p style="margin:0 0 4px;"><strong>快速測試：</strong>${af.tests}</p>
+          <p style="margin:0 0 4px;"><strong>建議口令：</strong>${af.cue}</p>
+          <p style="margin:0;"><strong>低成本道具：</strong>${af.props}</p></div>`
+          : `<div style="font-size:12.5px;margin-top:8px;line-height:1.55;">
+          <p style="margin:0 0 5px;"><strong>陪走口令：</strong>${af.cue}</p>
+          <p style="margin:0;"><strong>安全提醒：</strong>若有垂足或容易翻腳刀，請穿合腳包鞋或依治療師評估配戴護具（AFO）。</p></div>`}`;
     }
 
     const afoNote = document.getElementById("labAfoNote");
@@ -2128,7 +2053,7 @@ tr:last-child td { border-bottom: none; }
     if (sBox) {
       sBox.innerHTML = sDefs.map(([k, lbl]) => {
         const pct = Math.round((labState.params[k] || 0) * 100);
-        return `<div class="lab-slider-row"><label><span>${lbl}</span><b id="lsv-${k}">${pct}%</b></label><input type="range" min="${k==='opacity'?10:0}" max="${k==='opacity'?90:100}" value="${pct}" data-lab-sl="${k}"></div>`;
+        return `<div class="lab-slider-row"><label><span>${lbl}</span><b id="lsv-${k}">${pct}%</b></label><input type="range" min="${k==='opacity'?10:0}" max="${k==='opacity'?100:100}" value="${pct}" data-lab-sl="${k}"></div>`;
       }).join("");
     }
   }
@@ -2157,10 +2082,82 @@ tr:last-child td { border-bottom: none; }
       b.classList.toggle("active", active && v !== "slap" && v !== "limited" && v !== "varus" && v !== "weak" && v !== "rf" && v !== "pf");
       b.classList.toggle("active-warn", active && (v === "slap" || v === "limited" || v === "varus" || v === "weak" || v === "rf" || v === "pf"));
     });
+    document.querySelectorAll("[data-vstyle]").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-vstyle") === labState.vstyle);
+    });
     const cane = document.getElementById("labTogCane"); if (cane) cane.classList.toggle("active-warn", labState.theory.cane);
     const vault = document.getElementById("labTogVault"); if (vault) vault.classList.toggle("active-warn", labState.theory.vault);
     const arm = document.getElementById("labTogArm"); if (arm) arm.classList.toggle("active", labState.theory.arm);
     const pb = document.getElementById("labPlayBtn"); if (pb) pb.textContent = labState.playing ? "暫停" : "播放";
+  }
+
+  function buildExportJsonSafe() {
+    const af = getActiveFocus();
+    const kfs = [];
+    const evalFn = (window.__GaitLab && window.__GaitLab.computeK) ? window.__GaitLab.computeK : null;
+    for (let i = 0; i <= 20; i++) {
+      const p = i / 20;
+      const k = evalFn ? evalFn(p, labState.params, labState.theory) : { hipL:0, kneeL:0, ankL:0, ankInvL:0, pelRoll:0, trkRoll:0, shX:0, shY:0, shZ:0, elX:0, wrX:0, uL:p };
+      kfs.push({
+        percent: i * 5,
+        pelvis_roll_deg: +k.pelRoll.toFixed(2),
+        torso_roll_deg: +k.trkRoll.toFixed(2),
+        left_arm_rad_YXZ: { shoulderX: +k.shX.toFixed(3), shoulderY_internal: +k.shY.toFixed(3), shoulderZ_abd: +k.shZ.toFixed(3), elbowX: +k.elX.toFixed(3), wristX: +k.wrX.toFixed(3) },
+        left_leg_deg: { hip_flex: +k.hipL.toFixed(2), knee_flex_pos_recurv_neg: +k.kneeL.toFixed(2), ankle_pf_pos_df_neg: +k.ankL.toFixed(2), ankle_inv_z: +k.ankInvL.toFixed(2) },
+        phase_code: GAIT_PHASES.find(g => p >= g.jumpPct - 0.06 && p <= g.jumpPct + 0.08)?.id || "ic"
+      });
+    }
+    return JSON.stringify({
+      schema_version: "2.1",
+      meta: {
+        exported_at: new Date().toISOString(),
+        preset: labState.preset,
+        preset_label: LAB_PRESETS[labState.preset].label,
+        cause_id: labState.causeId,
+        cause_label: af.causeLabel,
+        rocker_states: { heel: labState.theory.heel, ankle: labState.theory.ankle, forefoot: labState.theory.forefoot },
+        engines: { push_off: labState.theory.push, pull_off: labState.theory.pull },
+        afo_setting: labState.theory.afo,
+        comp_flags: { cane_lean: labState.theory.cane, vaulting: labState.theory.vault, arm_synergy: labState.theory.arm },
+        rhythm_ratio: labState.theory.rhythm,
+        recommended_cues: af.cue,
+        props: af.props
+      },
+      rig_convention: {
+        handedness: "Right-handed",
+        up: "+Y",
+        forward: "+Z",
+        left_affected_side: "+X",
+        shoulder_euler_order: "YXZ",
+        hip_flexion_sign: "rotation.x < 0",
+        knee_flexion_sign: "rotation.x > 0 (hyperextension < 0)",
+        ankle_plantarflexion_sign: "rotation.x > 0 (dorsiflexion < 0)",
+        left_ankle_inversion_sign: "rotation.z < 0"
+      },
+      muscles_semantic_legend: {
+        active_red: "#C53030",
+        tight_purple: "#5B4B8A",
+        comp_orange: "#D97706",
+        weak_slate: "#64748B"
+      },
+      muscle_focus: af.focus,
+      fine_tune_params: labState.params,
+      keyframes: kfs
+    }, null, 2);
+  }
+
+  let currentExportJsonStr = "";
+  function openExportModal() {
+    try {
+      currentExportJsonStr = buildExportJsonSafe();
+      const kb = (new Blob([currentExportJsonStr]).size / 1024).toFixed(1);
+      document.getElementById("exportStatusBanner").textContent = `✓ 已產生 Blender JSON v2.1｜21 影格・約 ${kb} KB（${LAB_PRESETS[labState.preset].label}）`;
+      document.getElementById("exportTextarea").value = currentExportJsonStr;
+      document.getElementById("exportFeedback").textContent = "";
+      document.getElementById("exportModalBackdrop").classList.add("open");
+    } catch (err) {
+      showToast("產生 JSON 失敗：" + (err && err.message ? err.message : err));
+    }
   }
 
   function ensureLabReady() {
@@ -2184,7 +2181,7 @@ tr:last-child td { border-bottom: none; }
     if (idx >= CDN_LIST.length) {
       const ld = document.getElementById("labLoading"); if (ld) ld.style.display = "none";
       const er = document.getElementById("labError"); if (er) er.style.display = "flex";
-      const em = document.getElementById("labErrMsg"); if (em) em.textContent = "三個 CDN（cdnjs、jsdelivr、unpkg）皆無法載入 Three.js r128，請檢查網路連線。";
+      const em = document.getElementById("labErrMsg"); if (em) em.textContent = "三個 CDN 皆無法載入 Three.js r128，請檢查網路連線。";
       labState.loading = false;
       return;
     }
@@ -2207,7 +2204,7 @@ tr:last-child td { border-bottom: none; }
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
     } catch (e) {
       document.getElementById("labLoading").style.display = "none";
       document.getElementById("labError").style.display = "flex";
@@ -2218,8 +2215,60 @@ tr:last-child td { border-bottom: none; }
     document.getElementById("labLoading").style.display = "none";
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setScissorTest(true);
+    renderer.setClearColor(0x000000, 0);
     renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     if (THREE.sRGBEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
+
+    // 3 階 Toon 漸層貼圖（NearestFilter）
+    const toonData = new Uint8Array([142, 206, 255]);
+    const toonTex = new THREE.DataTexture(toonData, 3, 1, THREE.LuminanceFormat);
+    toonTex.minFilter = THREE.NearestFilter;
+    toonTex.magFilter = THREE.NearestFilter;
+    toonTex.generateMipmaps = false;
+    toonTex.needsUpdate = true;
+
+    // 墨線外框（Inverted Hull）
+    function addInkOutline(mesh, thickness, outlineMat) {
+      const og = mesh.geometry.clone();
+      const pos = og.attributes.position;
+      const nrm = og.attributes.normal;
+      for (let i = 0; i < pos.count; i++) {
+        pos.setXYZ(i, pos.getX(i) + nrm.getX(i) * thickness, pos.getY(i) + nrm.getY(i) * thickness, pos.getZ(i) + nrm.getZ(i) * thickness);
+      }
+      const om = new THREE.Mesh(og, outlineMat);
+      mesh.add(om);
+      return om;
+    }
+
+    // 無縫有機 Lofted 網格工具（橢圓切面 slices: [[y, rx, rz, ox, oz], ...]）
+    function createLoftedBody(slices, radialSegs) {
+      const segs = radialSegs || 22;
+      const positions = [];
+      const indices = [];
+      for (let s = 0; s < slices.length; s++) {
+        const [y, rx, rz, ox = 0, oz = 0] = slices[s];
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          positions.push(ox + Math.cos(a) * rx, y, oz + Math.sin(a) * rz);
+        }
+      }
+      const ring = segs + 1;
+      for (let s = 0; s < slices.length - 1; s++) {
+        for (let i = 0; i < segs; i++) {
+          const a = s * ring + i;
+          const b = a + 1;
+          const c = (s + 1) * ring + i;
+          const d = c + 1;
+          indices.push(a, c, b, b, c, d);
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
 
     const DEG = Math.PI / 180;
     const clamp = (v, lo, hi) => v < lo ? lo : (v > hi ? hi : v);
@@ -2294,49 +2343,73 @@ tr:last-child td { border-bottom: none; }
 
       if (th.vault) ankR += 20 * bell(uL, 0.62, 0.92);
 
+      // 左患側手臂 YXZ 內轉橫貼腹部 + 鉗制（絕不向上穿出肩膀）
       const armK = th.arm ? clamp(params.arm, 0, 1) : 0;
+      const shX = clamp(-0.14 * armK + (1 - armK) * (-18 * Math.cos(uL * Math.PI * 2) * DEG), -0.55, 0.55);
+      const shY = clamp(-0.68 * armK, -1.05, 0.60);
+      const shZ = clamp(0.08, -0.25, 0.35);
+      const elX = -1.52 * armK + (1 - armK) * (-22 * DEG);
+      const wrX = 0.48 * armK;
+      const wrY = -0.22 * armK;
+      const wrZ = 0.12 * armK;
+
       return {
         uL, uR, lStance: t_L_TO, rStance: 1 - (t_R_IC - ds),
         hipL, kneeL, ankL, ankInvL, hipAbdL,
         hipR, kneeR, ankR, pelRoll, pelYaw, trkRoll,
         stepW: (params.width || 0) * 0.06,
-        armK,
-        shX: -0.38 * armK + (1 - armK) * (-18 * Math.cos(uL * Math.PI * 2) * DEG),
-        shY: -0.82 * armK,
-        shZ: -0.10 * armK,
-        elX: -1.68 * armK + (1 - armK) * (-18 * DEG),
-        foY: -0.85 * armK,
-        wrX: -0.45 * armK,
-        rShX: -18 * Math.cos(uL * Math.PI * 2) * DEG,
-        rElX: -(18 + 10 * Math.max(0, Math.cos(uL * Math.PI * 2))) * DEG,
+        armK, shX, shY, shZ, elX, wrX, wrY, wrZ,
+        rShX: -0.28 * Math.sin(uR * Math.PI * 2),
+        rElX: -0.22 - 0.12 * Math.max(0, Math.sin(uR * Math.PI * 2)),
         grfShift: th.afo === "df" ? -0.11 : (th.afo === "pf" || kneeL < -1.5 ? 0.14 : -0.02)
       };
     }
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#1B2329");
-    scene.add(new THREE.HemisphereLight("#dcecf5", "#2d241e", 1.0));
-    const keyL = new THREE.DirectionalLight("#fff2e0", 1.35);
-    keyL.position.set(2.8, 5.2, 3.6); keyL.castShadow = true; scene.add(keyL);
-    const rimL = new THREE.DirectionalLight("#7cc7e8", 0.95);
-    rimL.position.set(-2.6, 3.0, -3.5); scene.add(rimL);
+    scene.add(new THREE.HemisphereLight("#FFF3EB", "#3A2221", 0.92));
+    const keyL = new THREE.DirectionalLight("#FFF5EC", 0.95);
+    keyL.position.set(2.2, 4.6, 3.8); keyL.castShadow = true;
+    keyL.shadow.mapSize.width = 1024; keyL.shadow.mapSize.height = 1024;
+    scene.add(keyL);
+    const rimL = new THREE.DirectionalLight("#B4685E", 0.42);
+    rimL.position.set(-2.5, 2.2, -3.0); scene.add(rimL);
 
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), new THREE.MeshStandardMaterial({ color: "#212A32", roughness: 0.92 }));
+    // 暗木地板質感（CanvasTexture）
+    const woodCanvas = document.createElement("canvas");
+    woodCanvas.width = 512; woodCanvas.height = 512;
+    const wctx = woodCanvas.getContext("2d");
+    wctx.fillStyle = "#241D1E";
+    wctx.fillRect(0, 0, 512, 512);
+    wctx.strokeStyle = "#140E0F";
+    wctx.lineWidth = 3;
+    for (let y = 0; y < 512; y += 64) {
+      wctx.beginPath(); wctx.moveTo(0, y); wctx.lineTo(512, y); wctx.stroke();
+    }
+    wctx.strokeStyle = "rgba(255,235,220,0.03)";
+    wctx.lineWidth = 1;
+    for (let y = 16; y < 512; y += 32) {
+      wctx.beginPath(); wctx.moveTo(0, y); wctx.lineTo(512, y); wctx.stroke();
+    }
+    const woodTex = new THREE.CanvasTexture(woodCanvas);
+    woodTex.wrapS = THREE.RepeatWrapping; woodTex.wrapT = THREE.RepeatWrapping;
+    woodTex.repeat.set(8, 8);
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(18, 18),
+      new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.9, metalness: 0.04 })
+    );
     floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-    const grid = new THREE.GridHelper(16, 32, "#4A5A66", "#2D3A44");
-    grid.position.y = 0.002; scene.add(grid);
 
-    const camFront = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-    camFront.position.set(0, 1.0, 3.7); camFront.lookAt(0, 0.9, 0);
-    const camLeft = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-    camLeft.position.set(3.5, 0.95, 0); camLeft.lookAt(0, 0.88, 0);
-    const camRight = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
-    camRight.position.set(-3.5, 0.95, 0); camRight.lookAt(0, 0.88, 0);
-    const camOrbit = new THREE.PerspectiveCamera(35, 1, 0.1, 40);
-    const orb = { th: 0.6, phi: 1.24, r: 3.6, drag: false, lx: 0, ly: 0 };
+    const camFront = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
+    camFront.position.set(0, 1.0, 3.65); camFront.lookAt(0, 0.88, 0);
+    const camLeft = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
+    camLeft.position.set(3.45, 0.95, 0); camLeft.lookAt(0, 0.86, 0);
+    const camRight = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
+    camRight.position.set(-3.45, 0.95, 0); camRight.lookAt(0, 0.86, 0);
+    const camOrbit = new THREE.PerspectiveCamera(33, 1, 0.1, 40);
+    const orb = { th: 0.52, phi: 1.24, r: 3.55, drag: false, lx: 0, ly: 0 };
     const updOrb = () => {
       camOrbit.position.set(orb.r * Math.sin(orb.phi) * Math.sin(orb.th), 0.9 + orb.r * Math.cos(orb.phi), orb.r * Math.sin(orb.phi) * Math.cos(orb.th));
-      camOrbit.lookAt(0, 0.88, 0);
+      camOrbit.lookAt(0, 0.86, 0);
     };
     updOrb();
 
@@ -2349,135 +2422,294 @@ tr:last-child td { border-bottom: none; }
       orb.lx = e.clientX; orb.ly = e.clientY; updOrb();
     });
     canvas.addEventListener("pointerup", () => { orb.drag = false; });
-    canvas.addEventListener("dblclick", () => { orb.th = 0.6; orb.phi = 1.24; orb.r = 3.6; updOrb(); });
+    canvas.addEventListener("dblclick", () => { orb.th = 0.52; orb.phi = 1.24; orb.r = 3.55; updOrb(); });
     canvas.addEventListener("wheel", e => { e.preventDefault(); orb.r = clamp(orb.r + e.deltaY * 0.003, 1.5, 7.5); updOrb(); }, { passive: false });
 
-    function cap(r, len, mat) {
-      const g = new THREE.Group();
-      const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 12), mat); c.castShadow = true; g.add(c);
-      const t = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), mat); t.position.y = len / 2; g.add(t);
-      const b = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), mat); b.position.y = -len / 2; g.add(b);
-      return g;
-    }
     function belly(len, r) {
       const pts = [];
       for (let i = 0; i <= 10; i++) { const t = i / 10; pts.push(new THREE.Vector2(Math.max(0.002, Math.sin(t * Math.PI) * r), (t - 0.5) * len)); }
       return new THREE.LatheGeometry(pts, 12);
     }
 
-    const CAT_HEX = { active: "#C53030", tight: "#5B4B8A", comp: "#D97706", weak: "#64748B", idle: "#475569" };
+    const CAT_HEX = { active: "#C53030", tight: "#5B4B8A", comp: "#D97706", weak: "#64748B", idle: "#5C4D4F" };
 
     function buildRig(isAff) {
       const root = new THREE.Group();
-      const skinMat = new THREE.MeshStandardMaterial({ color: isAff ? "#E8C4A8" : "#C6D4DB", transparent: true, opacity: 0.34, depthWrite: false, roughness: 0.55 });
-      const boneMat = new THREE.MeshStandardMaterial({ color: "#EAE4DA", roughness: 0.45 });
+      const skinMat = new THREE.MeshToonMaterial({
+        color: isAff ? "#F3E8E1" : "#DDE5E8",
+        gradientMap: toonTex,
+        transparent: true, opacity: 0.36, depthWrite: false
+      });
+      const outlineMat = new THREE.MeshBasicMaterial({
+        color: "#1D1516", side: THREE.BackSide, transparent: true, opacity: 0.78
+      });
+      const boneMat = new THREE.MeshBasicMaterial({ color: "#EDE4DC" });
       const bones = [];
       const mMeshes = {};
+
+      function addBodyPart(geo, parent, y, x, z, outlineThick) {
+        const mesh = new THREE.Mesh(geo, skinMat);
+        mesh.position.set(x || 0, y || 0, z || 0);
+        mesh.castShadow = true;
+        addInkOutline(mesh, outlineThick || 0.0044, outlineMat);
+        parent.add(mesh);
+        return mesh;
+      }
       function addM(id, parent, geo, x, y, z, sx, sy, sz) {
-        const mat = new THREE.MeshStandardMaterial({ color: CAT_HEX.idle, emissive: CAT_HEX.idle, emissiveIntensity: 0.08, transparent: true, opacity: 0.06 });
-        const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx||1, sy||1, sz||1);
+        const mat = new THREE.MeshToonMaterial({
+          color: CAT_HEX.idle, emissive: CAT_HEX.idle, emissiveIntensity: 0.15,
+          gradientMap: toonTex, transparent: true, opacity: 0.05
+        });
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(x, y, z); m.scale.set(sx||1, sy||1, sz||1);
         parent.add(m); mMeshes[id] = m; return m;
       }
 
+      // 骨盆（無縫雕塑）
       const pel = new THREE.Group(); pel.position.set(0, 0.96, 0); root.add(pel);
-      const shorts = cap(0.115, 0.14, new THREE.MeshStandardMaterial({ color: "#4A5568", transparent: true, opacity: 0.55, depthWrite: false }));
-      shorts.rotation.z = Math.PI / 2; shorts.scale.set(1, 1, 0.8); pel.add(shorts);
-      const pBone = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.014, 8, 18), boneMat); pBone.rotation.x = Math.PI / 2; pBone.scale.set(1.18, 0.78, 1); pel.add(pBone); bones.push(pBone);
-      const pLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.32,0.04,0.14), new THREE.Vector3(0.32,0.04,0.14)]), new THREE.LineDashedMaterial({ color:"#FFD43B", dashSize:0.03, gapSize:0.02 }));
+      const pelGeo = createLoftedBody([
+        [-0.085, 0.125, 0.085],
+        [-0.035, 0.158, 0.112, 0, -0.008],
+        [ 0.025, 0.162, 0.114, 0, -0.006],
+        [ 0.075, 0.138, 0.098, 0,  0.002],
+        [ 0.105, 0.124, 0.090, 0,  0.004]
+      ], 22);
+      addBodyPart(pelGeo, pel, 0, 0, 0, 0.0048);
+
+      const pBone = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.012, 8, 18), boneMat);
+      pBone.rotation.x = Math.PI / 2; pBone.scale.set(1.18, 0.78, 1); pel.add(pBone); bones.push(pBone);
+
+      const pLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.30, 0.04, 0.15), new THREE.Vector3(0.30, 0.04, 0.15)]),
+        new THREE.LineDashedMaterial({ color: "#FFD43B", dashSize: 0.03, gapSize: 0.02 })
+      );
       pLine.computeLineDistances(); pel.add(pLine);
-      const plumb = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0.18), new THREE.Vector3(0,1.72,0.18)]), new THREE.LineDashedMaterial({ color:"#7ED0B6", dashSize:0.04, gapSize:0.025 }));
+
+      const plumb = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0.20), new THREE.Vector3(0, 1.72, 0.20)]),
+        new THREE.LineDashedMaterial({ color: "#7ED0B6", dashSize: 0.04, gapSize: 0.025 })
+      );
       plumb.computeLineDistances(); root.add(plumb);
 
+      // 軀幹（腰 → 胸廓 → 圓潤肩峰 → 平滑斜方肌 → 頸部，無縫銜接絕不凸肩）
       const trk = new THREE.Group(); trk.position.set(0, 0.08, 0); pel.add(trk);
-      const abd = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.108, 0.22, 14), skinMat); abd.position.y = 0.11; abd.scale.set(1.04, 1, 0.72); trk.add(abd);
-      const chs = cap(0.132, 0.16, skinMat); chs.position.y = 0.34; chs.scale.set(1.05, 1, 0.74); trk.add(chs);
-      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.014, 0.44, 8), boneMat); sp.position.set(0, 0.24, -0.02); trk.add(sp); bones.push(sp);
-      const hd = new THREE.Mesh(new THREE.SphereGeometry(0.102, 16, 12), skinMat); hd.position.set(0, 0.62, 0.01); hd.scale.set(0.92, 1.12, 1); trk.add(hd);
-      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.022, 0.03), new THREE.MeshStandardMaterial({ color: isAff ? "#2B5D5A" : "#4A5568" })); visor.position.set(0, 0.64, 0.10); trk.add(visor);
+      const torsoGeo = createLoftedBody([
+        [0.00, 0.124, 0.090, 0,  0.004],
+        [0.08, 0.118, 0.088, 0,  0.005],
+        [0.18, 0.132, 0.098, 0,  0.002],
+        [0.29, 0.158, 0.114, 0, -0.004],
+        [0.37, 0.178, 0.116, 0, -0.006],
+        [0.41, 0.190, 0.108, 0, -0.006],
+        [0.45, 0.145, 0.086, 0, -0.004],
+        [0.49, 0.062, 0.060, 0,  0.004]
+      ], 24);
+      addBodyPart(torsoGeo, trk, 0, 0, 0, 0.0048);
 
-      addM("quadLumbL", trk, belly(0.18, 0.035), 0.11, 0.12, -0.02);
-      addM("trunkR", trk, belly(0.24, 0.036), -0.115, 0.18, 0);
-      addM("gluteMedL", pel, belly(0.13, 0.045), 0.14, 0.02, -0.02, 0.7, 1, 1.1);
-      addM("gluteMaxL", pel, belly(0.15, 0.055), 0.09, -0.02, -0.08, 0.9, 1, 0.8);
-      addM("gluteMedR", pel, belly(0.13, 0.045), -0.14, 0.02, -0.02, 0.7, 1, 1.1);
+      // 頸部銜接
+      const neckGeo = createLoftedBody([
+        [0.47, 0.062, 0.060, 0, 0.004],
+        [0.54, 0.052, 0.052, 0, 0.010],
+        [0.58, 0.055, 0.056, 0, 0.014]
+      ], 16);
+      addBodyPart(neckGeo, trk, 0, 0, 0, 0.0038);
 
-      // 手臂（左患側 ZXY 內轉貼腹握拳）
-      const shL = new THREE.Group(); shL.position.set(0.195, 0.43, 0); shL.rotation.order = "ZXY"; trk.add(shL);
-      shL.add(cap(0.034, 0.22, skinMat)).children.forEach(c => {});
-      const uaL = cap(0.034, 0.22, skinMat); uaL.position.y = -0.14; shL.add(uaL);
-      addM("upperFlexL", shL, belly(0.16, 0.026), 0, -0.14, 0.025);
-      const elL = new THREE.Group(); elL.position.set(0, -0.28, 0); shL.add(elL);
-      const foL = new THREE.Group(); elL.add(foL);
-      const fmL = cap(0.028, 0.19, skinMat); fmL.position.y = -0.12; foL.add(fmL);
-      const wrL = new THREE.Group(); wrL.position.set(0, -0.24, 0); foL.add(wrL);
-      const fist = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.068, 0.034), skinMat); fist.position.set(0, -0.03, 0.01); wrL.add(fist);
+      // 乾淨無面罩鵝蛋頭（微前傾 5°）
+      const headGeo = new THREE.SphereGeometry(0.098, 22, 18);
+      headGeo.scale(0.88, 1.12, 0.96);
+      const headMesh = addBodyPart(headGeo, trk, 0.67, 0, 0.018, 0.0044);
+      headMesh.rotation.x = 0.085;
 
-      const shR = new THREE.Group(); shR.position.set(-0.195, 0.43, 0); trk.add(shR);
-      const uaR = cap(0.034, 0.22, skinMat); uaR.position.y = -0.14; shR.add(uaR);
-      const elR = new THREE.Group(); elR.position.set(0, -0.28, 0); shR.add(elR);
-      const fmR = cap(0.028, 0.19, skinMat); fmR.position.y = -0.12; elR.add(fmR);
-      // 簡易拐杖（預設隱藏）
-      const cane = new THREE.Group(); cane.visible = false;
-      const cStick = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.86, 8), new THREE.MeshStandardMaterial({ color: "#A85B32" }));
-      cStick.position.set(-0.02, -0.42, 0.04); cane.add(cStick);
-      const cHandle = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.025, 0.12), new THREE.MeshStandardMaterial({ color: "#333" }));
-      cHandle.position.set(-0.02, 0.01, 0.05); cane.add(cHandle);
-      elR.add(cane);
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.013, 0.44, 8), boneMat);
+      sp.position.set(0, 0.24, -0.02); trk.add(sp); bones.push(sp);
 
-      // 雙腿
-      function buildLeg(sign, isL) {
-        const hip = new THREE.Group(); hip.position.set(sign * 0.105, -0.015, 0); pel.add(hip);
-        const th = cap(0.07, 0.29, skinMat); th.position.y = -0.21; hip.add(th);
-        const fe = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.013, 0.41, 8), boneMat); fe.position.y = -0.21; hip.add(fe); bones.push(fe);
+      // 肌肉：軀幹與臀部
+      addM("quadLumbL", trk, belly(0.18, 0.032), 0.105, 0.13, -0.02);
+      addM("trunkR", trk, belly(0.24, 0.034), -0.11, 0.18, 0);
+      addM("gluteMedL", pel, belly(0.13, 0.042), 0.138, 0.02, -0.02, 0.7, 1, 1.1);
+      addM("gluteMaxL", pel, belly(0.14, 0.052), 0.085, -0.02, -0.075, 0.9, 1, 0.8);
+      addM("gluteMedR", pel, belly(0.13, 0.042), -0.138, 0.02, -0.02, 0.7, 1, 1.1);
+
+      // 手臂建構（肩窩完全內嵌於斜方肌／三角肌下方，絕不凸出！）
+      function buildArm(side, isL) {
+        const sh = new THREE.Group();
+        sh.position.set(side * 0.162, 0.405, 0);
+        sh.rotation.order = "YXZ";
+        trk.add(sh);
+
+        // 三角肌蓋帽（中心 y = -0.016, r = 0.054 → 頂端完全包覆於軀幹輪廓下）
+        const deltGeo = new THREE.SphereGeometry(0.054, 16, 12);
+        addBodyPart(deltGeo, sh, -0.016, 0, 0, 0.0038);
+
+        // 上臂（嚴格沿 -Y 延伸）
+        const uaGeo = createLoftedBody([
+          [ 0.00, 0.046, 0.046],
+          [-0.08, 0.043, 0.044],
+          [-0.18, 0.038, 0.040],
+          [-0.27, 0.033, 0.034]
+        ], 16);
+        addBodyPart(uaGeo, sh, 0, 0, 0, 0.0036);
+        if (isL) addM("upperFlexL", sh, belly(0.15, 0.024), 0, -0.14, 0.022);
+
+        const el = new THREE.Group(); el.position.set(0, -0.27, 0); sh.add(el);
+        addBodyPart(new THREE.SphereGeometry(0.032, 12, 10), el, 0, 0, 0, 0.003);
+
+        // 前臂（嚴格沿 -Y 延伸）
+        const faGeo = createLoftedBody([
+          [ 0.00, 0.034, 0.034],
+          [-0.07, 0.035, 0.034],
+          [-0.17, 0.027, 0.026],
+          [-0.24, 0.022, 0.020]
+        ], 16);
+        addBodyPart(faGeo, el, 0, 0, 0, 0.0034);
+
+        const wr = new THREE.Group(); wr.position.set(0, -0.24, 0); el.add(wr);
+        // 雕塑手掌與握拳／放鬆手指
+        const palmGeo = new THREE.SphereGeometry(0.032, 12, 10);
+        palmGeo.scale(0.88, 1.25, 0.56);
+        addBodyPart(palmGeo, wr, -0.026, 0, 0.006, 0.0028);
+
         if (isL) {
-          addM("quadL", hip, belly(0.26, 0.044), 0, -0.20, 0.03, 1, 1, 0.65);
-          addM("rectFemL", hip, belly(0.30, 0.026), 0, -0.19, 0.052);
-          addM("hamL", hip, belly(0.27, 0.038), 0, -0.21, -0.036, 0.9, 1, 0.7);
-          addM("iliopsoasL", hip, belly(0.16, 0.03), -0.02, -0.06, 0.048);
-        }
-        const knee = new THREE.Group(); knee.position.set(0, -0.43, 0); hip.add(knee);
-        const kj = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), boneMat); knee.add(kj); bones.push(kj);
-        const sn = cap(0.05, 0.28, skinMat); sn.position.y = -0.20; knee.add(sn);
-        const tb = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.011, 0.40, 8), boneMat); tb.position.y = -0.20; knee.add(tb); bones.push(tb);
-        if (isL) {
-          addM("tibAntL", knee, belly(0.24, 0.025), 0.018, -0.17, 0.035);
-          addM("calfL", knee, belly(0.25, 0.04), 0, -0.16, -0.036);
-          addM("tibPostL", knee, belly(0.22, 0.022), -0.022, -0.18, -0.018);
-          addM("peroneusL", knee, belly(0.22, 0.02), 0.036, -0.17, 0);
+          // 患側軟握拳指節輪廓
+          const fistGeo = new THREE.SphereGeometry(0.028, 12, 10);
+          fistGeo.scale(0.95, 0.85, 0.85);
+          addBodyPart(fistGeo, wr, -0.056, 0, 0.018, 0.0026);
         } else {
-          addM("calfR", knee, belly(0.25, 0.04), 0, -0.16, -0.036);
+          // 健側微彎放鬆手指
+          const fingGeo = createLoftedBody([
+            [ 0.00, 0.024, 0.012],
+            [-0.04, 0.020, 0.010],
+            [-0.07, 0.013, 0.007]
+          ], 10);
+          const fg = addBodyPart(fingGeo, wr, -0.045, 0, 0.008, 0.0024);
+          fg.rotation.x = 0.2;
         }
+        return { sh, el, wr };
+      }
+
+      const armL = buildArm(1, true);
+      const armR = buildArm(-1, false);
+
+      // 簡易拐杖（健側右，預設隱藏）
+      const cane = new THREE.Group(); cane.visible = false;
+      const cStick = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.86, 8), new THREE.MeshBasicMaterial({ color: "#A85B32" }));
+      cStick.position.set(-0.02, -0.42, 0.04); cane.add(cStick);
+      const cHandle = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.024, 0.11), new THREE.MeshBasicMaterial({ color: "#2D2122" }));
+      cHandle.position.set(-0.02, 0.01, 0.05); cane.add(cHandle);
+      armR.el.add(cane);
+
+      // 雙腿（無縫有機大腿／小腿／雕塑腳掌）
+      function buildLeg(side, isL) {
+        const hip = new THREE.Group(); hip.position.set(side * 0.095, -0.02, 0); pel.add(hip);
+        const thighGeo = createLoftedBody([
+          [ 0.02, 0.082, 0.084],
+          [-0.08, 0.079, 0.082],
+          [-0.21, 0.071, 0.073, 0, 0.004],
+          [-0.34, 0.058, 0.058],
+          [-0.42, 0.052, 0.053]
+        ], 18);
+        addBodyPart(thighGeo, hip, 0, 0, 0, 0.0044);
+
+        const fe = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.40, 8), boneMat);
+        fe.position.y = -0.21; hip.add(fe); bones.push(fe);
+
+        if (isL) {
+          addM("quadL", hip, belly(0.25, 0.040), 0, -0.20, 0.028, 1, 1, 0.65);
+          addM("rectFemL", hip, belly(0.29, 0.024), 0, -0.19, 0.048);
+          addM("hamL", hip, belly(0.26, 0.035), 0, -0.21, -0.034, 0.9, 1, 0.7);
+          addM("iliopsoasL", hip, belly(0.15, 0.028), -0.02, -0.06, 0.044);
+        }
+
+        const knee = new THREE.Group(); knee.position.set(0, -0.43, 0); hip.add(knee);
+        addBodyPart(new THREE.SphereGeometry(0.050, 14, 10), knee, 0, 0, 0, 0.0038);
+        const kj = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), boneMat); knee.add(kj); bones.push(kj);
+
+        const shinGeo = createLoftedBody([
+          [ 0.00, 0.050, 0.052],
+          [-0.10, 0.056, 0.060, 0, -0.008],
+          [-0.22, 0.048, 0.050, 0, -0.006],
+          [-0.34, 0.037, 0.039],
+          [-0.41, 0.034, 0.036]
+        ], 18);
+        addBodyPart(shinGeo, knee, 0, 0, 0, 0.0040);
+
+        const tb = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.010, 0.39, 8), boneMat);
+        tb.position.y = -0.20; knee.add(tb); bones.push(tb);
+
+        if (isL) {
+          addM("tibAntL", knee, belly(0.22, 0.022), 0.016, -0.17, 0.032);
+          addM("calfL", knee, belly(0.24, 0.036), 0, -0.16, -0.034);
+          addM("tibPostL", knee, belly(0.20, 0.020), -0.020, -0.18, -0.016);
+          addM("peroneusL", knee, belly(0.20, 0.018), 0.032, -0.17, 0);
+        } else {
+          addM("calfR", knee, belly(0.24, 0.036), 0, -0.16, -0.034);
+        }
+
+        // 雕塑腳掌（0.245m 長，跟 -0.055 到趾 +0.190，寬 0.088）
         const ank = new THREE.Group(); ank.position.set(0, -0.42, 0); knee.add(ank);
-        const fMat = new THREE.MeshStandardMaterial({ color: isL && isAff ? "#D96B27" : "#4A5568", roughness: 0.78 });
-        const fH = new THREE.Mesh(new THREE.BoxGeometry(0.076, 0.042, 0.088), fMat); fH.position.set(0, -0.035, -0.022); ank.add(fH);
-        const fF = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.036, 0.148), fMat); fF.position.set(0, -0.038, 0.088); ank.add(fF);
+        const footShape = new THREE.Shape();
+        footShape.moveTo(-0.055, 0.00);
+        footShape.quadraticCurveTo(-0.062, -0.048, -0.015, -0.056);
+        footShape.lineTo(0.175, -0.056);
+        footShape.quadraticCurveTo(0.198, -0.052, 0.190, -0.022);
+        footShape.quadraticCurveTo(0.135, 0.004, 0.055, 0.012);
+        footShape.quadraticCurveTo(0.015, 0.026, -0.028, 0.026);
+        footShape.quadraticCurveTo(-0.055, 0.020, -0.055, 0.00);
+        const footGeo = new THREE.ExtrudeGeometry(footShape, { depth: 0.072, bevelEnabled: true, bevelThickness: 0.009, bevelSize: 0.008, bevelSegments: 3 });
+        footGeo.rotateY(-Math.PI / 2);
+        footGeo.translate(0.036, 0, 0);
+        footGeo.computeVertexNormals();
+        addBodyPart(footGeo, ank, 0, 0, 0, 0.0032);
+
         const pts = [
-          [-0.032,-0.058,"足跟"], [0.032,-0.058,"足跟"], [-0.036,0.022,"全足底"], [0.036,0.022,"外側緣"],
-          [-0.038,0.105,"前足先踩"], [0.038,0.105,"外側先踩"], [-0.034,0.158,"前足先踩"], [0.034,0.158,"外側先踩"]
-        ].map(([x,z,lbl]) => { const o = new THREE.Object3D(); o.position.set(x, -0.056, z); ank.add(o); return { o, lbl }; });
+          [-0.032, -0.045, "足跟"], [0.032, -0.045, "足跟"],
+          [-0.036,  0.035, "全腳掌"], [0.036,  0.035, "外側緣"],
+          [-0.038,  0.115, "前足著地"], [0.038,  0.115, "外側先踩"],
+          [-0.032,  0.180, "前足著地"], [0.032,  0.180, "外側先踩"]
+        ].map(([x, z, lbl]) => {
+          const o = new THREE.Object3D(); o.position.set(x, -0.062, z); ank.add(o);
+          return { o, lbl };
+        });
         return { hip, knee, ank, pts };
       }
 
       const legL = buildLeg(1, true);
       const legR = buildLeg(-1, false);
-      const grfArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.105, 0, 0), 0.98, 0x7ED0B6, 0.12, 0.07);
+
+      // 緊湊清晰的 GRF 力線箭頭
+      const grfArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.095, 0, 0), 0.88, 0x7ED0B6, 0.11, 0.065);
       root.add(grfArrow);
-      const dragRing = new THREE.Mesh(new THREE.RingGeometry(0.09, 0.135, 24), new THREE.MeshBasicMaterial({ color: "#FF4757", side: THREE.DoubleSide, transparent: true, opacity: 0 }));
+
+      // 拖地警示環
+      const dragRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.08, 0.125, 24),
+        new THREE.MeshBasicMaterial({ color: "#FF4757", side: THREE.DoubleSide, transparent: true, opacity: 0 })
+      );
       dragRing.rotation.x = -Math.PI / 2; dragRing.position.y = 0.008; root.add(dragRing);
 
       const tv = new THREE.Vector3();
       return {
         root,
         apply(k, opts, focus) {
-          skinMat.opacity = opts.opacity; skinMat.depthWrite = opts.opacity > 0.88;
+          // 視覺風格控制
+          if (opts.vstyle === "toon-solid") {
+            skinMat.opacity = 1.0; skinMat.transparent = false; skinMat.depthWrite = true;
+            outlineMat.opacity = 0.96;
+          } else if (opts.vstyle === "sheer") {
+            skinMat.opacity = 0.14; skinMat.transparent = true; skinMat.depthWrite = false;
+            outlineMat.opacity = 0.58;
+          } else {
+            skinMat.opacity = opts.opacity; skinMat.transparent = opts.opacity < 0.98;
+            skinMat.depthWrite = opts.opacity >= 0.95;
+            outlineMat.opacity = 0.78;
+          }
           bones.forEach(b => { b.visible = opts.showBones; });
           pLine.visible = opts.showGuides; plumb.visible = opts.showGuides;
           cane.visible = opts.showCane;
 
           pel.rotation.set(0, k.pelYaw * DEG, k.pelRoll * DEG);
           trk.rotation.set(0, -k.pelYaw * DEG * 0.6, (k.trkRoll - k.pelRoll) * DEG);
-          legL.hip.position.x = 0.105 + k.stepW;
-          legR.hip.position.x = -0.105 - k.stepW;
+          legL.hip.position.x = 0.095 + k.stepW;
+          legR.hip.position.x = -0.095 - k.stepW;
           legL.hip.rotation.set(-k.hipL * DEG, 0, k.hipAbdL * DEG);
           legL.knee.rotation.set(k.kneeL * DEG, 0, 0);
           legL.ank.rotation.set(k.ankL * DEG, 0, k.ankInvL * DEG);
@@ -2485,28 +2717,32 @@ tr:last-child td { border-bottom: none; }
           legR.knee.rotation.set(k.kneeR * DEG, 0, 0);
           legR.ank.rotation.set(k.ankR * DEG, 0, 0);
 
-          shL.rotation.set(k.shX, k.shY, k.shZ);
-          elL.rotation.set(k.elX, 0, 0);
-          foL.rotation.set(0, k.foY, 0);
-          wrL.rotation.set(k.wrX, 0, -0.15 * k.armK);
-          shR.rotation.set(k.rShX, 0, 0);
-          elR.rotation.set(k.rElX, 0, 0);
+          // 左患側手臂 YXZ 內轉橫貼腹部
+          armL.sh.rotation.set(k.shX, k.shY, k.shZ);
+          armL.el.rotation.set(k.elX, 0, 0);
+          armL.wr.rotation.set(k.wrX, k.wrY, k.wrZ);
+          // 右健側自然擺臂
+          armR.sh.rotation.set(k.rShX, 0, -0.08);
+          armR.el.rotation.set(k.rElX, 0, 0);
 
-          // 肌肉語意著色與分類開關
+          // 肌肉語意著色
           Object.keys(mMeshes).forEach(id => {
             const m = mMeshes[id];
-            m.visible = opts.showMuscles;
-            if (!opts.showMuscles) return;
+            m.visible = opts.showMuscles && opts.vstyle !== "toon-solid";
+            if (!m.visible) return;
             let cat = "idle";
             if (focus.tight.includes(id)) cat = "tight";
             else if (focus.comp.includes(id)) cat = "comp";
             else if (focus.weak.includes(id)) cat = "weak";
             else if (focus.active.includes(id)) cat = "active";
             const on = cat !== "idle" && opts.mCats[cat];
-            m.material.color.set(on ? CAT_HEX[cat] : CAT_HEX.idle);
-            m.material.emissive.set(on ? CAT_HEX[cat] : CAT_HEX.idle);
-            m.material.emissiveIntensity = on ? (cat === "weak" ? 0.35 : 0.95) : 0.02;
-            m.material.opacity = on ? (cat === "weak" ? 0.45 : 0.92) : 0.06;
+            m.visible = on;
+            if (on) {
+              m.material.color.set(CAT_HEX[cat]);
+              m.material.emissive.set(CAT_HEX[cat]);
+              m.material.emissiveIntensity = cat === "weak" ? 0.18 : 0.38;
+              m.material.opacity = cat === "weak" ? 0.42 : 0.90;
+            }
           });
 
           // 16 點貼地
@@ -2534,7 +2770,7 @@ tr:last-child td { border-bottom: none; }
             grfArrow.setColor(k.grfShift > 0.05 ? 0x5B4B8A : 0x7ED0B6);
           }
 
-          return { contact: minLY < 0.018 ? minLbl : "擺盪淨空", drag };
+          return { contact: minLY < 0.02 ? minLbl : "擺盪淨空", drag };
         }
       };
     }
@@ -2553,6 +2789,9 @@ tr:last-child td { border-bottom: none; }
       renderer.setSize(w, h, false);
     }
     window.addEventListener("resize", resize);
+    if (typeof ResizeObserver !== "undefined") {
+      try { new ResizeObserver(resize).observe(wrap); } catch (_) {}
+    }
     resize();
 
     let last = performance.now();
@@ -2562,8 +2801,7 @@ tr:last-child td { border-bottom: none; }
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (labState.playing) {
         labState.phase = (labState.phase + dt * 0.65 * labState.speed) % 1;
-        grid.position.z -= dt * 1.0 * labState.speed;
-        if (grid.position.z <= -0.5) grid.position.z += 0.5;
+        woodTex.offset.y -= dt * 0.25 * labState.speed;
       }
 
       const af = getActiveFocus();
@@ -2573,14 +2811,15 @@ tr:last-child td { border-bottom: none; }
       else mainRig.root.position.x = 0;
 
       const info = mainRig.apply(k, {
-        opacity: labState.params.opacity, showMuscles: labState.showMuscles,
-        showBones: labState.showBones, showGuides: labState.showGuides,
-        showGRF: labState.showGRF, showCane: labState.theory.cane, mCats: labState.mCats
+        vstyle: labState.vstyle, opacity: labState.params.opacity,
+        showMuscles: labState.showMuscles, showBones: labState.showBones,
+        showGuides: labState.showGuides, showGRF: labState.showGRF,
+        showCane: labState.theory.cane, mCats: labState.mCats
       }, af.focus);
 
       if (labState.compare) {
         const kn = computeK(labState.phase, LAB_PRESETS.norm.params, { heel:"normal", ankle:"normal", forefoot:"normal", push:"normal", pull:"smooth", afo:"none", cane:false, vault:false, arm:false, rhythm:"50" });
-        normRig.apply(kn, { opacity: labState.params.opacity, showMuscles: labState.showMuscles, showBones: labState.showBones, showGuides: labState.showGuides, showGRF: labState.showGRF, showCane: false, mCats: labState.mCats }, LAB_PRESETS.norm.focus);
+        normRig.apply(kn, { vstyle: labState.vstyle, opacity: labState.params.opacity, showMuscles: labState.showMuscles, showBones: labState.showBones, showGuides: labState.showGuides, showGRF: labState.showGRF, showCane: false, mCats: labState.mCats }, LAB_PRESETS.norm.focus);
       }
 
       const sc = document.getElementById("labScrubber"); if (sc) sc.value = (labState.phase * 100).toFixed(1);
@@ -2613,37 +2852,12 @@ tr:last-child td { border-bottom: none; }
       const cr = document.getElementById("labCornerRight"); if (cr) cr.style.display = labState.camMode === "dual" ? "inline-block" : "none";
     }
 
-    function buildExportJson() {
-      const af = getActiveFocus();
-      const kfs = [];
-      for (let i = 0; i <= 20; i++) {
-        const p = i / 20;
-        const k = computeK(p, labState.params, labState.theory);
-        kfs.push({ percent: i * 5, hipL: +k.hipL.toFixed(2), kneeL: +k.kneeL.toFixed(2), ankleL: +k.ankL.toFixed(2), invL: +k.ankInvL.toFixed(2), pelvisRoll: +k.pelRoll.toFixed(2), trunkRoll: +k.trkRoll.toFixed(2), armShY: +k.shY.toFixed(3), armElX: +k.elX.toFixed(3) });
-      }
-      return JSON.stringify({
-        schemaVersion: "2.0",
-        presetId: labState.preset,
-        presetLabel: LAB_PRESETS[labState.preset].label,
-        causeId: labState.causeId,
-        causeLabel: af.causeLabel,
-        coordinateSystem: "Right-handed Y-up +Z-forward (Left/Affected=+X)",
-        theoryState: labState.theory,
-        muscleDisplay: { showMuscles: labState.showMuscles, categories: labState.mCats },
-        muscleFocus: af.focus,
-        clinicalSummary: { upstreamPhases: af.upstream, quickTests: af.tests, familyCueOk: af.cue, props: af.props },
-        fineTuneParams: labState.params,
-        phaseTable: GAIT_PHASES.map(g => ({ id: g.id, name: g.name, pct: g.pct })),
-        keyframes: kfs
-      }, null, 2);
-    }
-
     window.__GaitLab = {
+      computeK,
       refreshSide: renderLabSideContent,
       pauseLoop() { labState.running = false; if (labState.rafId) cancelAnimationFrame(labState.rafId); },
       resume() { if (!labState.running) { labState.running = true; last = performance.now(); resize(); loop(last); } },
       syncCamBtns,
-      buildExportJson,
       canvas
     };
 
@@ -2667,7 +2881,7 @@ tr:last-child td { border-bottom: none; }
     document.getElementById("savedCount").textContent = String(state.saved.length);
     const listEl = document.getElementById("savedList");
     if (!state.saved.length) {
-      listEl.innerHTML = `<p style="font-size:13.5px;color:var(--ink-muted);margin:6px 0 12px;">尚未收藏項目。點選任一張知識卡右上角的「☆ 加入複習」即可快速收藏。</p>`;
+      listEl.innerHTML = `<p style="font-size:13.5px;color:var(--ink-muted);margin:6px 0 12px;">尚未收藏項目。</p>`;
     } else {
       listEl.innerHTML = state.saved.map(item => `<div class="saved-item"><div><button class="saved-item-link" type="button" data-drawer-jump="${item.id}">${item.title}</button><span class="saved-item-meta">${TAB_LABELS[item.tab] || item.tab}</span></div><button class="remove-item-btn" type="button" data-remove-id="${item.id}">移除</button></div>`).join("");
     }
@@ -2686,10 +2900,7 @@ tr:last-child td { border-bottom: none; }
     else if (state.tab === "m3") root.innerHTML = renderM3();
     else if (state.tab === "m4") root.innerHTML = renderM4();
     else if (state.tab === "m5") root.innerHTML = renderM5();
-    else if (state.tab === "lab") {
-      root.innerHTML = renderLabPlaceholder();
-      ensureLabReady();
-    }
+    else if (state.tab === "lab") { root.innerHTML = renderLabPlaceholder(); ensureLabReady(); }
     renderDrawer();
   }
   function openDrawer() { document.getElementById("drawerBackdrop").classList.add("open"); document.getElementById("drawerPanel").classList.add("open"); }
@@ -2706,6 +2917,43 @@ tr:last-child td { border-bottom: none; }
     if (t.id === "closeDrawerBtn") { closeDrawer(); return; }
     if (t.id === "quickSwitchMode") { setMode(state.mode === "therapist" ? "family" : "therapist"); return; }
     if (t.hasAttribute("data-set-mode")) { setMode(t.getAttribute("data-set-mode")); return; }
+
+    if (t.id === "exportModalClose" || t.id === "exportModalDone") {
+      document.getElementById("exportModalBackdrop").classList.remove("open");
+      return;
+    }
+    if (t.id === "exportModalCopy") {
+      const ta = document.getElementById("exportTextarea");
+      const fb = document.getElementById("exportFeedback");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(() => {
+          fb.textContent = "✓ 已複製完整 Blender JSON 到剪貼簿！";
+          showToast("已複製 JSON");
+        }).catch(() => {
+          ta.focus(); ta.select();
+          try { document.execCommand("copy"); fb.textContent = "✓ 已複製完整 Blender JSON 到剪貼簿！"; showToast("已複製 JSON"); } catch (_) {}
+        });
+      } else {
+        ta.focus(); ta.select();
+        try { document.execCommand("copy"); fb.textContent = "✓ 已複製完整 Blender JSON 到剪貼簿！"; showToast("已複製 JSON"); } catch (_) {}
+      }
+      return;
+    }
+    if (t.id === "exportModalDownload") {
+      const fb = document.getElementById("exportFeedback");
+      try {
+        const blob = new Blob([currentExportJsonStr || document.getElementById("exportTextarea").value], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `stroke_gait_${labState.preset}_v2.1.json`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1800);
+        fb.textContent = "✓ 已觸發下載！若預覽環境封鎖自動下載，請改用「一鍵複製 JSON」。";
+      } catch (err) {
+        fb.textContent = "此環境封鎖自動下載，請直接點擊「一鍵複製 JSON」貼到記事本存檔。";
+      }
+      return;
+    }
 
     if (t.id === "returnBtn") {
       const prev = state.historyStack.pop();
@@ -2735,12 +2983,21 @@ tr:last-child td { border-bottom: none; }
       return;
     }
 
-    // 3D 實驗室控制事件
+    // 3D 實驗室按鈕
+    if (t.id === "labJsonBtn") { openExportModal(); return; }
     if (t.id === "labRetryBtn") { document.getElementById("labError").style.display = "none"; document.getElementById("labLoading").style.display = "flex"; loadThreeFallback(0); return; }
     if (t.id === "labViewSingle") { labState.compare = false; t.classList.add("active"); document.getElementById("labViewCompare").classList.remove("active"); return; }
     if (t.id === "labViewCompare") { labState.compare = true; t.classList.add("active"); document.getElementById("labViewSingle").classList.remove("active"); return; }
     if (t.hasAttribute("data-lab-cam")) { labState.camMode = t.getAttribute("data-lab-cam"); if (window.__GaitLab) window.__GaitLab.syncCamBtns(); return; }
-    if (t.id === "labTogMuscles") { labState.showMuscles = !labState.showMuscles; t.classList.toggle("on", labState.showMuscles); return; }
+    if (t.hasAttribute("data-vstyle")) { labState.vstyle = t.getAttribute("data-vstyle"); syncTheoryChipButtons(); return; }
+    if (t.id === "labTogMuscles") {
+      labState.showMuscles = !labState.showMuscles;
+      t.classList.toggle("on", labState.showMuscles);
+      if (!labState.showMuscles && labState.vstyle === "toon-xray") labState.vstyle = "toon-solid";
+      else if (labState.showMuscles && labState.vstyle === "toon-solid") labState.vstyle = "toon-xray";
+      syncTheoryChipButtons();
+      return;
+    }
     if (t.id === "labTogBones") { labState.showBones = !labState.showBones; t.classList.toggle("on", labState.showBones); return; }
     if (t.id === "labTogGuides") { labState.showGuides = !labState.showGuides; t.classList.toggle("on", labState.showGuides); return; }
     if (t.id === "labTogGRF") { labState.showGRF = !labState.showGRF; t.classList.toggle("on", labState.showGRF); return; }
@@ -2756,36 +3013,17 @@ tr:last-child td { border-bottom: none; }
     }
     if (t.hasAttribute("data-lab-preset")) { applyPresetToLab(t.getAttribute("data-lab-preset")); return; }
     if (t.hasAttribute("data-lab-cause")) { labState.causeId = t.getAttribute("data-lab-cause"); renderLabSideContent(); return; }
-    if (t.hasAttribute("data-th")) {
-      labState.theory[t.getAttribute("data-th")] = t.getAttribute("data-tv");
-      renderLabSideContent(); syncTheoryChipButtons();
-      return;
-    }
+    if (t.hasAttribute("data-th")) { labState.theory[t.getAttribute("data-th")] = t.getAttribute("data-tv"); renderLabSideContent(); syncTheoryChipButtons(); return; }
     if (t.id === "labTogCane") { labState.theory.cane = !labState.theory.cane; syncTheoryChipButtons(); return; }
     if (t.id === "labTogVault") { labState.theory.vault = !labState.theory.vault; syncTheoryChipButtons(); return; }
     if (t.id === "labTogArm") { labState.theory.arm = !labState.theory.arm; syncTheoryChipButtons(); return; }
     if (t.id === "labResetSliders") { applyPresetToLab(labState.preset); return; }
 
-    if (t.id === "labJsonBtn" && window.__GaitLab) {
-      const card = document.getElementById("labJsonCard");
-      card.style.display = card.style.display === "none" ? "block" : "none";
-      document.getElementById("labJsonPre").textContent = window.__GaitLab.buildExportJson();
-      return;
-    }
-    if (t.id === "labCopyJson" && window.__GaitLab) { copyTextSafe(window.__GaitLab.buildExportJson(), "已複製 Blender JSON v2.0"); return; }
-    if (t.id === "labDlJson" && window.__GaitLab) {
-      const blob = new Blob([window.__GaitLab.buildExportJson()], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = `stroke_gait_${labState.preset}.json`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      return;
-    }
     if (t.id === "labRecBtn" && window.__GaitLab) {
       const note = document.getElementById("labRecNote");
       const cv = window.__GaitLab.canvas;
       if (!cv.captureStream || typeof MediaRecorder === "undefined") {
-        note.style.display = "block"; note.textContent = "目前瀏覽器不支援 MediaRecorder，建議下載本 HTML 至 Chrome/Edge 開啟或使用 Win+G / OBS 錄影。";
+        note.style.display = "block"; note.textContent = "目前預覽環境不支援 MediaRecorder，建議下載本 HTML 至 Chrome/Edge 開啟或使用 Win+G / OBS 錄影。";
         return;
       }
       try {
@@ -2797,15 +3035,15 @@ tr:last-child td { border-bottom: none; }
           const url = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
           const a = document.createElement("a"); a.href = url; a.download = `stroke_gait_${labState.preset}.webm`;
           document.body.appendChild(a); a.click(); document.body.removeChild(a);
-          t.classList.remove("recording"); t.textContent = "● 錄製 WebM 影片";
-          note.textContent = "✓ 錄製完成，已下載 .webm 影片！";
+          t.classList.remove("recording"); t.textContent = "● 錄製 1 週期 WebM";
+          note.textContent = "✓ 錄製完成，已觸發下載 .webm 影片！";
         };
         t.classList.add("recording"); t.textContent = "■ 錄製中 (約3秒)…";
         note.style.display = "block"; note.textContent = "正在錄製 3D 步態週期…";
         rec.start();
         setTimeout(() => { if (rec.state === "recording") rec.stop(); }, 3200);
       } catch (err) {
-        note.style.display = "block"; note.textContent = "預覽環境限制直接下載，請下載本 HTML 至本機用 Chrome/Edge 開啟。";
+        note.style.display = "block"; note.textContent = "沙盒預覽環境限制直接錄製下載，請下載本 HTML 至本機以 Chrome/Edge 開啟。";
       }
       return;
     }
@@ -2838,6 +3076,10 @@ tr:last-child td { border-bottom: none; }
       if (state.notes.trim()) lines.push("", "隨手補充：", state.notes.trim());
       copyTextSafe(lines.join("\n"), "已複製重點文字");
     }
+  });
+
+  document.getElementById("exportModalBackdrop").addEventListener("click", function(e) {
+    if (e.target === this) this.classList.remove("open");
   });
 
   document.addEventListener("input", function(e) {
